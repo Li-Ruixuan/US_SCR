@@ -207,6 +207,12 @@ Options of `anchoring.py evaluate`: `--start anchor` (no ground-truth pose at th
 
 Every number in `summary.md` names its run folder in `runs/`; `runs/README.md` explains the files, and each folder's `config.json` / `map.json` / `scr_track.json` records the command's settings. Training is not bit-exact across machines (cuDNN), so a retrained model lands within the seed spread (3XX 1.85–2.12 mm over three seeds); tracking a given checkpoint is deterministic (RANSAC seeded per frame).
 
+**Paper numbers (2 s window, final code).** `paper_runs.md` lists every number of the paper's experiments with its run folder. The commands below run from the repo root:
+- `python tools/paper/paper_runs.py --check` recomputes all of them and writes `runs/paper/check/check.md`.
+- `python tools/paper/paper_runs.py --run oracle-phantom` trains and tracks the oracle maps of the phantom sets into `runs/paper/`.
+- `python tools/paper/run_ablations.py` runs the F1-test ablations.
+- `python tools/paper/table_stats.py --out runs/paper_final/tables` builds the ablation table.
+
 Code history: `dataloader.py`, `geometry.py`, `scr.py` and the files in `baselines/` (except `anchoring_kabsch.py`) are copies of rgbd-us commit a5bf2ce; changed here: `anchoring.py` (`--gate-recover`, `--scr-frames`; its unused `train` command removed), `scr.py` (its own `train` / `eval` commands removed: `scr_anchor.py` replaced them). Moved on 3 Nov 2026 (older run folders record the old paths): `anchoring.py`, `eval.py`, `poses.py`, `trajectory.py`, `model.py`, `loss.py`, `tools/anchoring_kabsch.py`, `tools/anchor_classical.py`, `tools/anchor_saliency.py` → `baselines/`; `scr_render.py`, `tools/li_baseline.py` → `studies/`. Renamed on 28 Oct 2026: `tools/us_inplane.py`, `us_speckle.py`, `shape_error.py` → `tools/us_analysis.py inplane / speckle / shape`; `tools/li_repro.py`, `li_transfer.py` → `li_baseline.py repro / transfer`; `tools/scr_track.py` → `scr_anchor.py track`. Runs made before 23 Oct 2026 used options removed then (Huber loss, one-cycle schedule, Kabsch refinement); commit `3599239` has that code.
 
 

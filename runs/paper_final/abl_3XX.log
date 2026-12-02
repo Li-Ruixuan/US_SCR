@@ -1,0 +1,3 @@
+nohup: ignoring input
+2026-11-23 11:12:49 python /data2/u0137815/conda/envs/usrgbd/bin/python; repo /data2/u0137815/US_SCR; variants e20 e40 e80 aug fullres
+2026-11-23 11:12:49 e20 train: start (log runs/abl-3XX-e20/train.log)

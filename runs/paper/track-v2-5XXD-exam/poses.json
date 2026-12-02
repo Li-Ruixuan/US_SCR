@@ -1,0 +1,1 @@
+{"ckpt": "runs/paper/v2-5XXC-exam/best.pt", "every": 2, "gate": 400, "weighted": false, "occlude": null, "cam_calib": null}

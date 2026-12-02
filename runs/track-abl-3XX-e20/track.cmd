@@ -1,0 +1,1 @@
+/data2/u0137815/conda/envs/free/bin/python scr_anchor.py track --ckpt runs/abl-3XX-e20/best.pt --test-root /data2/u0137815/rgbd-us/data/train_3XX --every 2 --gate 400 --windows 0.25 0.5 1.0 2.0 --lags 0.25 0.0 --calib /data2/u0137815/US_SCR/calib_matrix.csv --cam-calib /data2/u0137815/US_SCR/runs/repro/map-3XX/map.json --export-window 2.0 --out runs/track-abl-3XX-e20

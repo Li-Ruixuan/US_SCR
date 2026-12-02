@@ -1,0 +1,1 @@
+/data2/u0137815/conda/envs/free/bin/python tools/us_analysis.py shape --json runs/paper/track-v2-5XXE-exam/poses/fold0_run-529_scr-track.json runs/paper/track-v2-5XXE-exam/poses/fold0_run-530_scr-track.json runs/paper/track-v2-5XXE-exam/poses/fold0_run-531_scr-track.json runs/paper/track-v2-5XXE-exam/poses/fold0_run-532_scr-track.json --out runs/paper/track-v2-5XXE-exam/shape.md

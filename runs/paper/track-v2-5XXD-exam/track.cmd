@@ -1,0 +1,1 @@
+/data2/u0137815/conda/envs/free/bin/python scr_anchor.py track --ckpt runs/paper/v2-5XXC-exam/best.pt --test-root /data2/u0137815/rgbd-us/data/test_5XXD --every 2 --gate 400 --windows 0.25 0.5 1.0 2.0 --calib /data2/u0137815/US_SCR/calib_matrix.csv --export-window 2.0 --out runs/paper/track-v2-5XXD-exam

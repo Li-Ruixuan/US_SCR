@@ -1,0 +1,3225 @@
+[
+ [
+  "E1 Accuracy with covering room scans (Table II, Results A)",
+  [
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 2.2618904419348906,
+     "sd": 0.3773493505512828,
+     "worst": 2.7789264253367763,
+     "p90": 4.750660635213858,
+     "jitter": 0.6489210057575538,
+     "posed_raw": 99.94397672947132,
+     "shape": 1.8994617302498473,
+     "out8": 0.2674570695055946,
+     "out30": 0.5578959715590924,
+     "inliers": 1818.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-501": 2.24,
+      "run-502": 1.96,
+      "run-503": 2.22,
+      "run-504": 2.74,
+      "run-505": 2.78,
+      "run-506": 2.32,
+      "run-507": 2.2,
+      "run-508": 1.63
+     },
+     "per_sweep_shape": {
+      "run-501": 1.95,
+      "run-502": 1.59,
+      "run-503": 2.37,
+      "run-504": 2.41,
+      "run-505": 1.88,
+      "run-506": 1.6,
+      "run-507": 2.34,
+      "run-508": 1.07
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e1-pref",
+    "label": "P-ref, exam-view, self-made",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXA-exam",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "2.26",
+     "sd": "0.38",
+     "shape": "1.90"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 4.412881347380256,
+     "sd": 0.9182111931241973,
+     "worst": 6.340747837424202,
+     "p90": 7.5094531238474715,
+     "jitter": 0.7039326163990277,
+     "posed_raw": 99.98595505617978,
+     "shape": 2.806622321555259,
+     "out8": 0.2788569967191816,
+     "out30": 0.6187050941418197,
+     "inliers": 1846.0,
+     "code": "c601104c",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-509": 4.28,
+      "run-510": 4.39,
+      "run-511": 3.11,
+      "run-512": 6.34,
+      "run-513": 3.89,
+      "run-514": 4.49,
+      "run-515": 4.71,
+      "run-516": 4.1
+     },
+     "per_sweep_shape": {
+      "run-509": 3.87,
+      "run-510": 2.36,
+      "run-511": 1.55,
+      "run-512": 2.79,
+      "run-513": 1.92,
+      "run-514": 2.85,
+      "run-515": 3.92,
+      "run-516": 3.19
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok",
+     "worst": "ok"
+    },
+    "id": "e1-rearr1",
+    "label": "P-rearr1, exam-view, self-made",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXB-exam",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "4.41",
+     "sd": "0.92",
+     "shape": "2.81",
+     "worst": "6.34"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 3.085765043383877,
+     "sd": 0.928430347246494,
+     "worst": 5.003709433159994,
+     "p90": 5.0300082539372415,
+     "jitter": 0.44545686434824716,
+     "posed_raw": 100.0,
+     "shape": 1.7582784230783803,
+     "out8": 0.19521536799351058,
+     "out30": 0.3579368527525466,
+     "inliers": 2213.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-517": 3.58,
+      "run-518": 2.49,
+      "run-519": 2.59,
+      "run-520": 5.0,
+      "run-521": 2.7,
+      "run-522": 1.96,
+      "run-523": 3.38,
+      "run-524": 2.98
+     },
+     "per_sweep_shape": {
+      "run-517": 2.17,
+      "run-518": 0.86,
+      "run-519": 1.64,
+      "run-520": 3.08,
+      "run-521": 0.97,
+      "run-522": 1.12,
+      "run-523": 2.36,
+      "run-524": 1.86
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok",
+     "worst": "ok"
+    },
+    "id": "e1-rearr2",
+    "label": "P-rearr2, exam-view, self-made",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXC-exam",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "3.09",
+     "sd": "0.93",
+     "shape": "1.76",
+     "worst": "5.00"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 2.1885903965881983,
+     "sd": 0.2464857916027692,
+     "worst": 2.4699832686155645,
+     "p90": 3.630267184417486,
+     "jitter": 0.7104308428497672,
+     "posed_raw": 99.80374825421191,
+     "shape": 1.698086379638094,
+     "out8": 0.3405629695928265,
+     "out30": 0.5661053014999136,
+     "inliers": 1823.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-525": 2.32,
+      "run-526": 1.98,
+      "run-527": 1.98,
+      "run-528": 2.47
+     },
+     "per_sweep_shape": {
+      "run-525": 1.81,
+      "run-526": 1.58,
+      "run-527": 1.46,
+      "run-528": 1.94
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e1-people",
+    "label": "P-people, P-rearr2's exam-view map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXD-exam",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "2.19",
+     "sd": "0.25",
+     "shape": "1.70"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 5.8618210138815225,
+     "sd": 1.0632077978502865,
+     "worst": 7.440195583856514,
+     "p90": 9.376317934487998,
+     "jitter": 0.6441172563529289,
+     "posed_raw": 99.8157997854477,
+     "shape": 3.0380963752433994,
+     "out8": 0.2548506016989295,
+     "out30": 0.6316573437529176,
+     "inliers": 1371.0,
+     "code": "c601104c",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-529": 5.15,
+      "run-530": 5.52,
+      "run-531": 7.44,
+      "run-532": 5.33
+     },
+     "per_sweep_shape": {
+      "run-529": 4.2,
+      "run-530": 2.78,
+      "run-531": 2.72,
+      "run-532": 2.46
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e1-empty",
+    "label": "P-empty, exam-view, self-made",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXE-exam",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "5.86",
+     "sd": "1.06",
+     "shape": "3.04"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "abs": 3.562189648633749,
+     "shape": 2.240109045952996,
+     "jitter": 0.6305717171415048,
+     "sd": 1.5665658395832611
+    },
+    "verdicts": {
+     "abs": "ok",
+     "sd": "ok"
+    },
+    "id": "e1-phantom",
+    "label": "Phantom, mean over the five sets",
+    "type": "group",
+    "note": "",
+    "paper": {
+     "abs": "3.56",
+     "sd": "1.57"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.3392039874576898,
+     "sd": 0.4674962527853135,
+     "worst": 2.974268717029674,
+     "p90": 4.229477696015815,
+     "jitter": 0.899075172002008,
+     "posed_raw": 100.0,
+     "shape": 1.7241253818307225,
+     "out8": 0.365153151153792,
+     "out30": 0.6231297773120492,
+     "inliers": 2654.5,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-313": 2.97,
+      "run-314": 2.52,
+      "run-315": 2.1,
+      "run-316": 1.72,
+      "run-317": 2.38
+     },
+     "per_sweep_shape": {
+      "run-313": 1.28,
+      "run-314": 1.82,
+      "run-315": 2.07,
+      "run-316": 1.44,
+      "run-317": 2.0
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok",
+     "jitter": "ok",
+     "out8": "ok",
+     "out30": "ok"
+    },
+    "id": "e1-f1test",
+    "label": "F1-test, self-made (final code, runs/repro)",
+    "type": "track",
+    "note": "",
+    "folder": "runs/repro/track-v2map-3XX",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "2.34",
+     "sd": "0.47",
+     "shape": "1.72",
+     "jitter": "0.90",
+     "out8": "0.37",
+     "out30": "0.62"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 1.8084716600040456,
+     "sd": 0.5060168617810604,
+     "worst": 2.416063859923093,
+     "p90": 3.5218861984111833,
+     "jitter": 0.6167814675525491,
+     "posed_raw": 99.93001024902438,
+     "shape": 1.6692707141155805,
+     "out8": 0.2509900762563456,
+     "out30": 0.4874509502822196,
+     "inliers": 1818.0,
+     "code": "ad7dee36",
+     "date": "2026-11-07",
+     "per_sweep": {
+      "run-501": 2.42,
+      "run-502": 1.82,
+      "run-503": 2.26,
+      "run-504": 1.81,
+      "run-505": 2.2,
+      "run-506": 1.74,
+      "run-507": 1.29,
+      "run-508": 0.92
+     },
+     "per_sweep_shape": {
+      "run-501": 2.2,
+      "run-502": 1.66,
+      "run-503": 1.97,
+      "run-504": 1.69,
+      "run-505": 2.08,
+      "run-506": 1.72,
+      "run-507": 1.16,
+      "run-508": 0.88
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e1-pref-or",
+    "label": "P-ref, exam-view, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2-5XXA-exam",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "1.81",
+     "shape": "1.67"
+    }
+   },
+   {
+    "status": "new",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 2.825778860443714,
+     "sd": 0.5452068838885843,
+     "worst": 3.2872909149798755,
+     "p90": 6.186753808353766,
+     "jitter": 0.7220237126246689,
+     "posed_raw": 99.97191011235955,
+     "shape": 2.547101910282641,
+     "out8": 0.29088973430529685,
+     "out30": 0.6153736704416664,
+     "inliers": 1830.0,
+     "code": "7431cfba",
+     "date": "2026-12-02",
+     "per_sweep": {
+      "run-509": 3.02,
+      "run-510": 2.62,
+      "run-511": 1.7,
+      "run-512": 3.29,
+      "run-513": 2.45,
+      "run-514": 3.23,
+      "run-515": 3.17,
+      "run-516": 3.12
+     },
+     "per_sweep_shape": {
+      "run-509": 2.62,
+      "run-510": 2.01,
+      "run-511": 1.49,
+      "run-512": 3.56,
+      "run-513": 2.27,
+      "run-514": 3.02,
+      "run-515": 3.06,
+      "run-516": 2.36
+     }
+    },
+    "verdicts": {},
+    "id": "e1-rearr1-or",
+    "label": "P-rearr1, exam-view, oracle map (NEW)",
+    "type": "track",
+    "note": "job oracle-phantom",
+    "folder": "runs/paper/track-v2-5XXB-exam",
+    "key": "smoothed 2 s",
+    "paper": {}
+   },
+   {
+    "status": "new",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 1.5986914881656111,
+     "sd": 0.5834003646634275,
+     "worst": 2.661318735591789,
+     "p90": 3.259394425099128,
+     "jitter": 0.4317340088493549,
+     "posed_raw": 100.0,
+     "shape": 1.3831136922011766,
+     "out8": 0.2000454133087965,
+     "out30": 0.3984537759959582,
+     "inliers": 2206.0,
+     "code": "7431cfba",
+     "date": "2026-12-02",
+     "per_sweep": {
+      "run-517": 1.29,
+      "run-518": 1.16,
+      "run-519": 1.62,
+      "run-520": 1.57,
+      "run-521": 1.12,
+      "run-522": 1.09,
+      "run-523": 2.66,
+      "run-524": 2.29
+     },
+     "per_sweep_shape": {
+      "run-517": 1.2,
+      "run-518": 0.78,
+      "run-519": 1.52,
+      "run-520": 1.95,
+      "run-521": 1.06,
+      "run-522": 0.86,
+      "run-523": 2.11,
+      "run-524": 1.57
+     }
+    },
+    "verdicts": {},
+    "id": "e1-rearr2-or",
+    "label": "P-rearr2, exam-view, oracle map (NEW)",
+    "type": "track",
+    "note": "job oracle-phantom",
+    "folder": "runs/paper/track-v2-5XXC-exam",
+    "key": "smoothed 2 s",
+    "paper": {}
+   },
+   {
+    "status": "new",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 2.589294399915965,
+     "sd": 0.40446428509479604,
+     "worst": 3.018023082304322,
+     "p90": 3.945356282493567,
+     "jitter": 0.6858539206555553,
+     "posed_raw": 99.80374825421191,
+     "shape": 1.4673636151796758,
+     "out8": 0.33899863196549274,
+     "out30": 0.5522192785961897,
+     "inliers": 1813.0,
+     "code": "7431cfba",
+     "date": "2026-12-02",
+     "per_sweep": {
+      "run-525": 3.02,
+      "run-526": 2.48,
+      "run-527": 2.08,
+      "run-528": 2.78
+     },
+     "per_sweep_shape": {
+      "run-525": 1.44,
+      "run-526": 1.34,
+      "run-527": 1.42,
+      "run-528": 1.67
+     }
+    },
+    "verdicts": {},
+    "id": "e1-people-or",
+    "label": "P-people, P-rearr2's oracle map (NEW)",
+    "type": "track",
+    "note": "job oracle-phantom",
+    "folder": "runs/paper/track-v2-5XXD-exam",
+    "key": "smoothed 2 s",
+    "paper": {}
+   },
+   {
+    "status": "new",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 3.430450654473695,
+     "sd": 0.5754729213079025,
+     "worst": 4.27072880811504,
+     "p90": 8.776100610077654,
+     "jitter": 0.6177935241927938,
+     "posed_raw": 99.75204434937336,
+     "shape": 2.825297526920381,
+     "out8": 0.23326815222642616,
+     "out30": 0.5405006287796443,
+     "inliers": 1376.5,
+     "code": "7431cfba",
+     "date": "2026-12-02",
+     "per_sweep": {
+      "run-529": 3.07,
+      "run-530": 3.34,
+      "run-531": 4.27,
+      "run-532": 3.04
+     },
+     "per_sweep_shape": {
+      "run-529": 3.31,
+      "run-530": 2.93,
+      "run-531": 2.71,
+      "run-532": 2.35
+     }
+    },
+    "verdicts": {},
+    "id": "e1-empty-or",
+    "label": "P-empty, exam-view, oracle map (NEW)",
+    "type": "track",
+    "note": "job oracle-phantom",
+    "folder": "runs/paper/track-v2-5XXE-exam",
+    "key": "smoothed 2 s",
+    "paper": {}
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 1.8546975616885581,
+     "sd": 0.318301422089193,
+     "worst": 2.106984247083401,
+     "p90": 3.4139781285038113,
+     "jitter": 0.9314567237476284,
+     "posed_raw": 100.0,
+     "shape": 1.565310646200797,
+     "out8": 0.36840542010686367,
+     "out30": 0.6231392971940308,
+     "inliers": 2644.5,
+     "code": "d993558",
+     "date": "2026-10-24",
+     "per_sweep": {
+      "run-313": 1.67,
+      "run-314": 2.08,
+      "run-315": 2.04,
+      "run-316": 1.38,
+      "run-317": 2.11
+     },
+     "per_sweep_shape": {
+      "run-313": 1.23,
+      "run-314": 1.72,
+      "run-315": 1.72,
+      "run-316": 1.22,
+      "run-317": 1.93
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok",
+     "jitter": "ok"
+    },
+    "id": "e1-f1test-or",
+    "label": "F1-test, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-3XX",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "1.85",
+     "shape": "1.57",
+     "jitter": "0.93"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 3,
+     "n_unposed": 0,
+     "abs": 2.941593406386886,
+     "sd": 0.66982337364723,
+     "worst": 3.540985354372572,
+     "p90": 5.47967351321059,
+     "jitter": 1.1654071238047385,
+     "posed_raw": 100.0,
+     "shape": 2.1821894310225605,
+     "out8": 0.43178444731479076,
+     "out30": 0.7955410194722758,
+     "inliers": 2543.0,
+     "code": "8a03668",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-315": 3.54,
+      "run-316": 2.22,
+      "run-317": 3.07
+     },
+     "per_sweep_shape": {
+      "run-315": 2.29,
+      "run-316": 1.73,
+      "run-317": 2.53
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e1-strict",
+    "label": "F1-test strict protocol (room-301 only), self-made",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-3XX-room301",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "3",
+     "abs": "2.94",
+     "sd": "0.67",
+     "shape": "2.18"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 3,
+     "n_unposed": 0,
+     "abs": 2.9812524494518864,
+     "sd": 0.6541166400789298,
+     "worst": 3.657691806516637,
+     "p90": 5.340387511396955,
+     "jitter": 1.1751590719350486,
+     "posed_raw": 100.0,
+     "shape": 2.2554389254654432,
+     "out8": 0.42152506465776646,
+     "out30": 0.6866692969663403,
+     "inliers": 2531.0,
+     "code": "948da33",
+     "date": "2026-10-28",
+     "per_sweep": {
+      "run-315": 3.66,
+      "run-316": 2.35,
+      "run-317": 2.93
+     },
+     "per_sweep_shape": {
+      "run-315": 2.66,
+      "run-316": 1.62,
+      "run-317": 2.49
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok"
+    },
+    "id": "e1-strict-or",
+    "label": "F1-test strict protocol, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-3XX-room301",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "3",
+     "abs": "2.98"
+    }
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "runs/sys-classical-3XX-room301",
+     "value": "3.0"
+    },
+    "id": "e1-strict-cl",
+    "label": "F1-test strict protocol, classical pipeline 3.0",
+    "type": "file",
+    "note": "baseline, kept"
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.3383044552876333,
+     "sd": 0.47023177461241883,
+     "worst": 2.9661332398424625,
+     "p90": 4.1623893938320835,
+     "jitter": 0.8953578972836986,
+     "posed_raw": 100.0,
+     "shape": 1.736146183383602,
+     "inliers": 2654.5,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-313": 2.97,
+      "run-314": 2.55,
+      "run-315": 2.07,
+      "run-316": 1.73,
+      "run-317": 2.38
+     },
+     "per_sweep_shape": {
+      "run-313": 1.27,
+      "run-314": 1.84,
+      "run-315": 2.09,
+      "run-316": 1.46,
+      "run-317": 2.02
+     }
+    },
+    "verdicts": {
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e1-rt",
+    "label": "F1-test real-time smoothing (1 s, delay 0.25 s)",
+    "type": "track",
+    "note": "",
+    "folder": "runs/repro/track-v2map-3XX",
+    "key": "real time 1 s, delay 0.25 s",
+    "paper": {
+     "abs": "2.34",
+     "sd": "0.47",
+     "shape": "1.74"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.4243691750276533,
+     "sd": 0.40688223570728665,
+     "worst": 2.998335527438666,
+     "p90": 4.276320991557705,
+     "jitter": 1.1310839747376442,
+     "posed_raw": 100.0,
+     "shape": 1.8862120189361165,
+     "inliers": 2654.5,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-313": 3.0,
+      "run-314": 2.57,
+      "run-315": 2.08,
+      "run-316": 1.99,
+      "run-317": 2.48
+     },
+     "per_sweep_shape": {
+      "run-313": 1.32,
+      "run-314": 2.02,
+      "run-315": 2.1,
+      "run-316": 1.83,
+      "run-317": 2.17
+     }
+    },
+    "verdicts": {
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e1-causal",
+    "label": "F1-test causal smoothing (0.25 s, no delay)",
+    "type": "track",
+    "note": "",
+    "folder": "runs/repro/track-v2map-3XX",
+    "key": "real time 0.25 s, delay 0 s",
+    "paper": {
+     "abs": "2.42",
+     "sd": "0.41",
+     "shape": "1.89"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.3609950483987254,
+     "sd": 0.440573218935161,
+     "worst": 2.9582851699174024,
+     "p90": 4.185362580439174,
+     "jitter": 0.9806396885230193,
+     "posed_raw": 100.0,
+     "shape": 1.7435695775615865,
+     "inliers": 2654.5,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-313": 2.96,
+      "run-314": 2.52,
+      "run-315": 2.12,
+      "run-316": 1.78,
+      "run-317": 2.42
+     },
+     "per_sweep_shape": {
+      "run-313": 1.23,
+      "run-314": 1.87,
+      "run-315": 2.14,
+      "run-316": 1.49,
+      "run-317": 2.0
+     }
+    },
+    "verdicts": {
+     "abs": "ok"
+    },
+    "id": "e1-1s",
+    "label": "F1-test, 1 s instead of 2 s window",
+    "type": "track",
+    "note": "",
+    "folder": "runs/repro/track-v2map-3XX",
+    "key": "smoothed 1 s",
+    "paper": {
+     "abs": "2.36"
+    }
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "tracking logs",
+     "value": "60-70 ms"
+    },
+    "id": "e1-time",
+    "label": "Localising one frame 60-70 ms (GPU)",
+    "type": "file",
+    "note": "not recomputed"
+   }
+  ]
+ ],
+ [
+  "E2 Ablations (Table S1, Results B)",
+  [
+   {
+    "status": "file",
+    "values": {
+     "path": "runs/repro/map-3XX/map_report.md",
+     "value": "see report"
+    },
+    "id": "e2-map",
+    "label": "Self-mapping F1-test: 3356 frames, 92 % / 100 %, map error 2.0 / 2.6 mm, 0.19 deg, 1.5 mm",
+    "type": "file",
+    "note": ""
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 5.761324992907814,
+     "sd": 1.42161998560513,
+     "worst": 7.72940672040262,
+     "p90": 8.9502140801732,
+     "jitter": 1.049533868872914,
+     "posed_raw": 100.0,
+     "shape": 3.184759630867428,
+     "out8": 0.395855016462351,
+     "out30": 0.7003474685362517,
+     "inliers": 2640.0,
+     "code": "6bc268c",
+     "date": "2026-11-04",
+     "per_sweep": {
+      "run-313": 6.8,
+      "run-314": 7.73,
+      "run-315": 4.71,
+      "run-316": 4.54,
+      "run-317": 5.04
+     },
+     "per_sweep_shape": {
+      "run-313": 2.16,
+      "run-314": 2.98,
+      "run-315": 3.91,
+      "run-316": 2.94,
+      "run-317": 3.93
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-noloops",
+    "label": "Without loop closures",
+    "type": "track",
+    "note": "",
+    "folder": "runs/repro/track-v2map-3XX-noloops",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "5.76",
+     "sd": "1.42",
+     "shape": "3.18"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 11.494111976431345,
+     "sd": 0.7900251624070352,
+     "worst": 12.557938667339243,
+     "p90": 13.403053350291703,
+     "jitter": 1.0638523498838133,
+     "posed_raw": 100.0,
+     "shape": 4.084812379283575,
+     "out8": 0.4786068896594842,
+     "out30": 1.179074655871042,
+     "inliers": 2655.5,
+     "code": "6bc268c",
+     "date": "2026-11-04",
+     "per_sweep": {
+      "run-313": 11.95,
+      "run-314": 10.86,
+      "run-315": 11.48,
+      "run-316": 10.63,
+      "run-317": 12.56
+     },
+     "per_sweep_shape": {
+      "run-313": 1.63,
+      "run-314": 2.42,
+      "run-315": 3.81,
+      "run-316": 3.74,
+      "run-317": 8.82
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-nocalib",
+    "label": "Without camera correction Tcorr",
+    "type": "track",
+    "note": "",
+    "folder": "runs/repro/track-v2map-3XX-nocalib",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "11.49",
+     "sd": "0.79",
+     "shape": "4.08"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.515689975670327,
+     "sd": 0.5934044580578021,
+     "worst": 3.2975167261208775,
+     "p90": 4.352254458653126,
+     "jitter": 0.9484186735065798,
+     "posed_raw": 100.0,
+     "shape": 1.8291864980889154,
+     "out8": 0.37626919207275833,
+     "out30": 0.618165300650223,
+     "inliers": 2593.5,
+     "code": "7431cfba",
+     "date": "2026-11-23",
+     "per_sweep": {
+      "run-313": 3.3,
+      "run-314": 2.55,
+      "run-315": 2.48,
+      "run-316": 1.63,
+      "run-317": 2.61
+     },
+     "per_sweep_shape": {
+      "run-313": 1.42,
+      "run-314": 2.01,
+      "run-315": 2.2,
+      "run-316": 1.53,
+      "run-317": 1.99
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-e20",
+    "label": "20 epochs",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-abl-3XX-e20",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "2.52",
+     "sd": "0.59",
+     "shape": "1.83"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.452416072923637,
+     "sd": 0.5731026036509814,
+     "worst": 3.2448179937781148,
+     "p90": 4.47819730357882,
+     "jitter": 0.913197552443304,
+     "posed_raw": 100.0,
+     "shape": 1.8101765239070704,
+     "out8": 0.36905472760651686,
+     "out30": 0.6013080487841103,
+     "inliers": 2636.5,
+     "code": "7431cfba",
+     "date": "2026-11-23",
+     "per_sweep": {
+      "run-313": 3.24,
+      "run-314": 2.55,
+      "run-315": 2.03,
+      "run-316": 1.78,
+      "run-317": 2.66
+     },
+     "per_sweep_shape": {
+      "run-313": 1.41,
+      "run-314": 2.27,
+      "run-315": 1.87,
+      "run-316": 1.59,
+      "run-317": 1.9
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-e40",
+    "label": "40 epochs",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-abl-3XX-e40",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "2.45",
+     "sd": "0.57",
+     "shape": "1.81"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.3564066382555215,
+     "sd": 0.5941227048467697,
+     "worst": 3.2589698493463297,
+     "p90": 4.481953163766694,
+     "jitter": 0.9110466585022857,
+     "posed_raw": 100.0,
+     "shape": 1.7151744418975767,
+     "out8": 0.36535880709266827,
+     "out30": 0.6137860528536632,
+     "inliers": 2648.5,
+     "code": "7431cfba",
+     "date": "2026-11-23",
+     "per_sweep": {
+      "run-313": 3.26,
+      "run-314": 2.5,
+      "run-315": 1.86,
+      "run-316": 1.78,
+      "run-317": 2.39
+     },
+     "per_sweep_shape": {
+      "run-313": 1.13,
+      "run-314": 2.06,
+      "run-315": 1.86,
+      "run-316": 1.56,
+      "run-317": 1.97
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-e80",
+    "label": "80 epochs",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-abl-3XX-e80",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "2.36",
+     "sd": "0.59",
+     "shape": "1.72"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 3.2452981858277306,
+     "sd": 0.5549842787023047,
+     "worst": 3.914906079967549,
+     "p90": 6.105044036077075,
+     "jitter": 0.9366734415979303,
+     "posed_raw": 100.0,
+     "shape": 2.098861611531581,
+     "out8": 0.3943099474045889,
+     "out30": 0.6830501478487371,
+     "inliers": 2617.0,
+     "code": "7431cfba",
+     "date": "2026-11-23",
+     "per_sweep": {
+      "run-313": 3.12,
+      "run-314": 3.38,
+      "run-315": 3.91,
+      "run-316": 2.4,
+      "run-317": 3.41
+     },
+     "per_sweep_shape": {
+      "run-313": 1.18,
+      "run-314": 2.61,
+      "run-315": 2.65,
+      "run-316": 1.54,
+      "run-317": 2.51
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-aug",
+    "label": "Geometric augmentation",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-abl-3XX-aug",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "3.25",
+     "sd": "0.55",
+     "shape": "2.10"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.525407993414189,
+     "sd": 0.5138316619528751,
+     "worst": 3.1325861249586127,
+     "p90": 4.07282126250409,
+     "jitter": 0.8855829123296155,
+     "posed_raw": 100.0,
+     "shape": 1.7188810016801852,
+     "out8": 0.3647777581898305,
+     "out30": 0.6136402935847292,
+     "inliers": 10595.0,
+     "code": "7431cfba",
+     "date": "2026-11-23",
+     "per_sweep": {
+      "run-313": 3.13,
+      "run-314": 2.82,
+      "run-315": 2.38,
+      "run-316": 1.76,
+      "run-317": 2.53
+     },
+     "per_sweep_shape": {
+      "run-313": 1.32,
+      "run-314": 1.62,
+      "run-315": 2.1,
+      "run-316": 1.39,
+      "run-317": 2.17
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-fullres",
+    "label": "Full-resolution input",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-abl-3XX-fullres",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "2.53",
+     "sd": "0.51",
+     "shape": "1.72"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.500998239204004,
+     "sd": 0.42832975199649415,
+     "worst": 2.9615363180120813,
+     "p90": 4.506621296122201,
+     "jitter": 1.604362980408423,
+     "posed_raw": 100.0,
+     "shape": 1.9107824018890338,
+     "inliers": 2654.5,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-313": 2.96,
+      "run-314": 2.52,
+      "run-315": 2.34,
+      "run-316": 1.87,
+      "run-317": 2.81
+     },
+     "per_sweep_shape": {
+      "run-313": 1.42,
+      "run-314": 2.0,
+      "run-315": 2.35,
+      "run-316": 1.6,
+      "run-317": 2.19
+     }
+    },
+    "verdicts": {
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-raw",
+    "label": "No smoothing (shape on tracked frames)",
+    "type": "track",
+    "note": "",
+    "folder": "runs/repro/track-v2map-3XX",
+    "key": "raw",
+    "paper": {
+     "abs": "2.50",
+     "sd": "0.43",
+     "shape": "1.91"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.027728173839916,
+     "sd": 0.3048823892293336,
+     "worst": 2.2846904105012564,
+     "p90": 3.766043434508709,
+     "jitter": 1.6652853140266515,
+     "posed_raw": 100.0,
+     "inliers": 2644.5,
+     "code": "d993558",
+     "date": "2026-10-24",
+     "per_sweep": {
+      "run-313": 1.8,
+      "run-314": 2.28,
+      "run-315": 2.16,
+      "run-316": 1.61,
+      "run-317": 2.28
+     },
+     "per_sweep_shape": {}
+    },
+    "verdicts": {
+     "abs": "ok",
+     "jitter": "ok"
+    },
+    "id": "e2-smooth-or",
+    "label": "Oracle map, no smoothing (paper: 2.03, jitter 1.67)",
+    "type": "track",
+    "note": "Results B sentence uses the oracle map, Table S1 the self-made map: one of them",
+    "folder": "runs/track-3XX",
+    "key": "raw",
+    "paper": {
+     "abs": "2.03",
+     "jitter": "1.67"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 9.404766542400928,
+     "sd": 1.6173588935065513,
+     "worst": 11.68963594758996,
+     "p90": 13.150067976686236,
+     "jitter": 0.7389214309171805,
+     "posed_raw": 100.0,
+     "shape": 2.053211545563583,
+     "out8": 0.2839641872107831,
+     "out30": 0.5503818996856948,
+     "inliers": 1794.0,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-413": 7.89,
+      "run-414": 11.69,
+      "run-415": 9.15,
+      "run-416": 8.89
+     },
+     "per_sweep_shape": {
+      "run-413": 1.24,
+      "run-414": 2.27,
+      "run-415": 2.43,
+      "run-416": 2.27
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-tc-large",
+    "label": "Tcorr from F1-test, on F2-large",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-4XXC",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "9.40",
+     "sd": "1.62",
+     "shape": "2.05"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 7.838252712677519,
+     "sd": 1.2347372441391211,
+     "worst": 9.45566940898894,
+     "p90": 11.39258638132195,
+     "jitter": 0.735262742673722,
+     "posed_raw": 100.0,
+     "shape": 2.166652308617956,
+     "out8": 0.29257159158002405,
+     "out30": 0.5414267074643138,
+     "inliers": 1797.0,
+     "code": "7adc9b9",
+     "date": "2026-11-05",
+     "per_sweep": {
+      "run-413": 6.46,
+      "run-414": 9.46,
+      "run-415": 7.82,
+      "run-416": 7.62
+     },
+     "per_sweep_shape": {
+      "run-413": 1.7,
+      "run-414": 1.91,
+      "run-415": 2.57,
+      "run-416": 2.49
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-tc-large-re",
+    "label": "Tcorr refitted on F2-large, on F2-large",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-4XXC-owncalib",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "7.84",
+     "sd": "1.23",
+     "shape": "2.17"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 6,
+     "n_unposed": 0,
+     "abs": 11.539884517361259,
+     "sd": 2.3015766596610168,
+     "worst": 15.081755682869941,
+     "p90": 16.697276402060297,
+     "jitter": 1.12410621544891,
+     "posed_raw": 96.63171171963495,
+     "shape": 3.1030928696943865,
+     "out8": 0.40074743011552766,
+     "out30": 0.6642904958056342,
+     "inliers": 1589.0,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-418": 11.84,
+      "run-419": 11.7,
+      "run-420": 15.08,
+      "run-421": 12.16,
+      "run-423": 8.05,
+      "run-424": 10.4
+     },
+     "per_sweep_shape": {
+      "run-418": 3.03,
+      "run-419": 2.4,
+      "run-420": 3.77,
+      "run-421": 3.51,
+      "run-423": 4.67,
+      "run-424": 1.24
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-tc-subj",
+    "label": "Tcorr from F1-test, on F2-subj2",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-4XXD",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "6",
+     "abs": "11.54",
+     "sd": "2.30",
+     "shape": "3.10"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 6,
+     "n_unposed": 0,
+     "abs": 9.578674439304681,
+     "sd": 2.115048568394083,
+     "worst": 12.609103489421813,
+     "p90": 15.172370659514492,
+     "jitter": 1.1904118348653363,
+     "posed_raw": 96.91664718718023,
+     "shape": 3.128982616184473,
+     "out8": 0.3958779041444837,
+     "out30": 0.6642672360461163,
+     "inliers": 1576.0,
+     "code": "7adc9b9",
+     "date": "2026-11-05",
+     "per_sweep": {
+      "run-418": 10.01,
+      "run-419": 10.58,
+      "run-420": 12.61,
+      "run-421": 8.98,
+      "run-423": 6.21,
+      "run-424": 9.08
+     },
+     "per_sweep_shape": {
+      "run-418": 3.1,
+      "run-419": 2.43,
+      "run-420": 3.56,
+      "run-421": 3.48,
+      "run-423": 5.03,
+      "run-424": 1.17
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok"
+    },
+    "id": "e2-tc-subj-re",
+    "label": "Tcorr refitted on F2-large, on F2-subj2",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-4XXD-owncalib",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "6",
+     "abs": "9.58",
+     "sd": "2.12",
+     "shape": "3.13"
+    }
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "runs/map-3XX-room301, runs/map-4XXC-owncalib (map_report.md)",
+     "value": "see reports"
+    },
+    "id": "e2-tc-scan",
+    "label": "Tcorr per F1-test scan: 1.8 mm, 0.05 deg, scene points 2.9 mm; F2 rotation ~0.5 deg",
+    "type": "file",
+    "note": "source to confirm"
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "summary.md section 4, runs/bigclean-2XX, runs/s1-*",
+     "value": "kept in the supplement"
+    },
+    "id": "e2-fval",
+    "label": "F1-val design studies: Kabsch vs PnP 5.1 -> 3.4, 11.1 -> 6.4; 15 vs 120 epochs 15.8 -> 5.1; odometry 6.48 -> 6.54",
+    "type": "file",
+    "note": "D3: supplement only"
+   }
+  ]
+ ],
+ [
+  "E3 Coverage (Table III, Fig. 5, Table S2, Results C)",
+  [
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 13.574465143284884,
+     "sd": 2.1585480340439265,
+     "worst": 16.25179546775344,
+     "p90": 19.141349421762023,
+     "jitter": 0.9517431734695985,
+     "posed_raw": 99.91598106832853,
+     "shape": 3.7918059192519764,
+     "out8": 0.30159886241272893,
+     "out30": 0.7034074411554526,
+     "inliers": 1456.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-501": 13.51,
+      "run-502": 15.42,
+      "run-503": 16.25,
+      "run-504": 9.77,
+      "run-505": 12.42,
+      "run-506": 11.92,
+      "run-507": 15.41,
+      "run-508": 13.89
+     },
+     "per_sweep_shape": {
+      "run-501": 3.22,
+      "run-502": 3.57,
+      "run-503": 6.66,
+      "run-504": 5.06,
+      "run-505": 3.82,
+      "run-506": 3.04,
+      "run-507": 2.46,
+      "run-508": 2.5
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-pref-gen",
+    "label": "P-ref, generic scan, self-made",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXA-generic",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "13.57",
+     "shape": "3.79"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 10.927598765418143,
+     "sd": 2.3705435642620745,
+     "worst": 13.787672284561548,
+     "p90": 18.1212047043,
+     "jitter": 0.9719658104445064,
+     "posed_raw": 99.85986434554515,
+     "shape": 3.9319830903268738,
+     "out8": 0.30644821945191614,
+     "out30": 0.675466990080946,
+     "inliers": 1424.0,
+     "code": "ad7dee36",
+     "date": "2026-11-07",
+     "per_sweep": {
+      "run-501": 11.51,
+      "run-502": 13.02,
+      "run-503": 13.79,
+      "run-504": 7.88,
+      "run-505": 8.44,
+      "run-506": 8.63,
+      "run-507": 13.32,
+      "run-508": 10.84
+     },
+     "per_sweep_shape": {
+      "run-501": 3.69,
+      "run-502": 3.08,
+      "run-503": 6.81,
+      "run-504": 3.68,
+      "run-505": 4.29,
+      "run-506": 3.72,
+      "run-507": 3.5,
+      "run-508": 2.69
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-pref-gen-or",
+    "label": "P-ref, generic scan, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2-5XXA-generic",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "10.93",
+     "shape": "3.93"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 3.110193309017701,
+     "sd": 0.3938784389097583,
+     "worst": 3.6667533218778265,
+     "p90": 5.151936616318775,
+     "jitter": 0.6397061196770629,
+     "posed_raw": 99.94397672947132,
+     "shape": 1.8132320813936311,
+     "out8": 0.26404631569301323,
+     "out30": 0.5655313112203133,
+     "inliers": 1824.0,
+     "code": "ad7dee36",
+     "date": "2026-11-07",
+     "per_sweep": {
+      "run-501": 3.24,
+      "run-502": 2.69,
+      "run-503": 3.46,
+      "run-504": 3.21,
+      "run-505": 3.67,
+      "run-506": 3.25,
+      "run-507": 2.87,
+      "run-508": 2.5
+     },
+     "per_sweep_shape": {
+      "run-501": 1.72,
+      "run-502": 1.65,
+      "run-503": 2.06,
+      "run-504": 2.46,
+      "run-505": 1.79,
+      "run-506": 1.63,
+      "run-507": 2.01,
+      "run-508": 1.17
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-pref-both",
+    "label": "P-ref, both scans in one map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXA-both",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "3.11",
+     "shape": "1.81"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "diff": 11.3125,
+     "lo": 9.636218750000001,
+     "hi": 12.78003125,
+     "p": 0.0078125,
+     "lower": 8.0
+    },
+    "verdicts": {
+     "p": "ok",
+     "lower": "ok"
+    },
+    "id": "e3-pref-paired",
+    "label": "P-ref exam-view vs generic (Wilcoxon)",
+    "type": "paired",
+    "note": "",
+    "paper": {
+     "p": "0.0078",
+     "lower": "8"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 3.3546049646783063,
+     "sd": 0.5684628882436173,
+     "worst": 4.2661762265436085,
+     "p90": 7.407251592715795,
+     "jitter": 0.6755352451593416,
+     "posed_raw": 100.0,
+     "shape": 2.460332667128269,
+     "out8": 0.2625505694379821,
+     "out30": 0.5308986946594291,
+     "inliers": 1889.0,
+     "code": "c601104c",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-509": 4.27,
+      "run-510": 2.47,
+      "run-511": 2.69,
+      "run-512": 3.25,
+      "run-513": 3.45,
+      "run-514": 3.46,
+      "run-515": 3.74,
+      "run-516": 3.51
+     },
+     "per_sweep_shape": {
+      "run-509": 2.02,
+      "run-510": 1.96,
+      "run-511": 1.35,
+      "run-512": 3.38,
+      "run-513": 1.71,
+      "run-514": 2.9,
+      "run-515": 3.67,
+      "run-516": 2.68
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-rearr1-gen",
+    "label": "P-rearr1, generic",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXB-generic",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "3.35",
+     "shape": "2.46"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 6.322488103657532,
+     "sd": 0.8824406764395446,
+     "worst": 7.417223509727666,
+     "p90": 8.27103920904537,
+     "jitter": 0.466350403349401,
+     "posed_raw": 100.0,
+     "shape": 1.7631137132120882,
+     "out8": 0.21585899070418182,
+     "out30": 0.46214380985053094,
+     "inliers": 2166.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-517": 7.42,
+      "run-518": 6.98,
+      "run-519": 6.34,
+      "run-520": 6.88,
+      "run-521": 6.78,
+      "run-522": 5.8,
+      "run-523": 5.69,
+      "run-524": 4.7
+     },
+     "per_sweep_shape": {
+      "run-517": 1.84,
+      "run-518": 1.09,
+      "run-519": 1.95,
+      "run-520": 2.54,
+      "run-521": 1.51,
+      "run-522": 1.39,
+      "run-523": 2.15,
+      "run-524": 1.64
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-rearr2-gen",
+    "label": "P-rearr2, generic",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXC-generic",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "6.32",
+     "shape": "1.76"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 5.090781162618834,
+     "sd": 0.47783858892181136,
+     "worst": 5.450906247143697,
+     "p90": 6.325933057187102,
+     "jitter": 0.6965992662995347,
+     "posed_raw": 99.80374825421191,
+     "shape": 1.277911472217567,
+     "out8": 0.35333747208258,
+     "out30": 0.5848641060594645,
+     "inliers": 1857.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-525": 4.43,
+      "run-526": 5.44,
+      "run-527": 5.45,
+      "run-528": 5.04
+     },
+     "per_sweep_shape": {
+      "run-525": 1.09,
+      "run-526": 1.03,
+      "run-527": 1.23,
+      "run-528": 1.75
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-people-gen",
+    "label": "P-people, generic",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXD-generic",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "5.09",
+     "shape": "1.28"
+    }
+   },
+   {
+    "status": "DIFF",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 13.073392660212589,
+     "sd": 1.5908885587422206,
+     "worst": 15.050096811508553,
+     "p90": 15.086928177489224,
+     "jitter": 0.5871258083817517,
+     "posed_raw": 100.0,
+     "shape": 2.8286963171744706,
+     "out8": 0.2460034305244853,
+     "out30": 0.5600721970319725,
+     "inliers": 1439.0,
+     "code": "c601104c",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-529": 15.05,
+      "run-530": 11.72,
+      "run-531": 11.85,
+      "run-532": 13.67
+     },
+     "per_sweep_shape": {
+      "run-529": 4.16,
+      "run-530": 1.5,
+      "run-531": 3.3,
+      "run-532": 2.36
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "DIFF",
+     "shape": "ok"
+    },
+    "id": "e3-empty-gen",
+    "label": "P-empty, generic",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXE-generic",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "13.08",
+     "shape": "2.83"
+    }
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "rgbd-us/tools/check_coverage.py; runs/map-5XX*/map_report.md",
+     "value": "see files"
+    },
+    "id": "e3-cov",
+    "label": "Coverage % and map errors of Table III / Table I",
+    "type": "file",
+    "note": ""
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "runs/paper_final/coverage_error.md",
+     "value": "see file"
+    },
+    "id": "e3-anchor",
+    "label": "Anchor error near / far: 1.8-4.5 / 2.7-6.0, pooled 2.8 / 6.6 (Kabsch)",
+    "type": "file",
+    "note": ""
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 3.004256123559716,
+     "sd": 0.4606315858542603,
+     "worst": 3.8087578836314107,
+     "p90": 5.331043479240376,
+     "jitter": 1.034322628475223,
+     "posed_raw": 100.0,
+     "inliers": 2507.0,
+     "code": "e44e9a5",
+     "date": "2026-10-29",
+     "per_sweep": {
+      "run-313": 2.73,
+      "run-314": 2.88,
+      "run-315": 3.81,
+      "run-316": 2.68,
+      "run-317": 2.92
+     },
+     "per_sweep_shape": {}
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok"
+    },
+    "id": "e3-scan20",
+    "label": "F1-test, first 20 s of each scan, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2-3XX-scan20",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "3.00"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 2.0313020838541287,
+     "sd": 0.3914937354562314,
+     "worst": 2.6195038548302363,
+     "p90": 4.060308573079974,
+     "jitter": 0.9428031216754167,
+     "posed_raw": 100.0,
+     "inliers": 2627.0,
+     "code": "e44e9a5",
+     "date": "2026-10-29",
+     "per_sweep": {
+      "run-313": 1.81,
+      "run-314": 2.62,
+      "run-315": 1.87,
+      "run-316": 1.64,
+      "run-317": 2.22
+     },
+     "per_sweep_shape": {}
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok"
+    },
+    "id": "e3-scan40",
+    "label": "F1-test, first 40 s of each scan, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2-3XX-scan40",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "2.03"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "n_unposed": 0,
+     "abs": 1.8546975616885581,
+     "sd": 0.318301422089193,
+     "worst": 2.106984247083401,
+     "p90": 3.4139781285038113,
+     "jitter": 0.9314567237476284,
+     "posed_raw": 100.0,
+     "inliers": 2644.5,
+     "code": "d993558",
+     "date": "2026-10-24",
+     "per_sweep": {
+      "run-313": 1.67,
+      "run-314": 2.08,
+      "run-315": 2.04,
+      "run-316": 1.38,
+      "run-317": 2.11
+     },
+     "per_sweep_shape": {}
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok"
+    },
+    "id": "e3-scan60",
+    "label": "F1-test, 'first 60 s' = the full scans (~56 s each), oracle map",
+    "type": "track",
+    "note": "not a separate run: the text should say 'full scans (about 60 s)'",
+    "folder": "runs/track-3XX",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "5",
+     "abs": "1.85"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 5.035045163343094,
+     "sd": 1.5119857178001523,
+     "worst": 7.023855192850452,
+     "p90": 8.965338438209606,
+     "jitter": 1.070788388107352,
+     "posed_raw": 99.84702797202797,
+     "shape": 2.936446591319425,
+     "out8": 0.3511940606289995,
+     "out30": 0.6178228761589304,
+     "inliers": 1863.0,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-401": 4.36,
+      "run-402": 7.02,
+      "run-403": 4.02,
+      "run-404": 6.63,
+      "run-405": 6.5,
+      "run-406": 2.82,
+      "run-407": 4.09,
+      "run-408": 4.84
+     },
+     "per_sweep_shape": {
+      "run-401": 2.37,
+      "run-402": 2.15,
+      "run-403": 2.15,
+      "run-404": 3.67,
+      "run-405": 3.89,
+      "run-406": 1.91,
+      "run-407": 1.41,
+      "run-408": 5.94
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2new",
+    "label": "F2-new, self-made",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-4XXA",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "5.04",
+     "shape": "2.94"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 6.547380002076649,
+     "sd": 0.789740188646313,
+     "worst": 7.492872480264436,
+     "p90": 7.88514844623395,
+     "jitter": 0.870857782861507,
+     "posed_raw": 100.0,
+     "shape": 2.3955927617856756,
+     "out8": 0.3032967237406003,
+     "out30": 0.5191913719876925,
+     "inliers": 1486.0,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-409": 6.9,
+      "run-410": 5.92,
+      "run-411": 5.87,
+      "run-412": 7.49
+     },
+     "per_sweep_shape": {
+      "run-409": 1.93,
+      "run-410": 1.68,
+      "run-411": 2.49,
+      "run-412": 3.48
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2small",
+    "label": "F2-small, self-made",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-4XXB",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "6.55",
+     "shape": "2.40"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 9.404766542400928,
+     "sd": 1.6173588935065513,
+     "worst": 11.68963594758996,
+     "p90": 13.150067976686236,
+     "jitter": 0.7389214309171805,
+     "posed_raw": 100.0,
+     "shape": 2.053211545563583,
+     "out8": 0.2839641872107831,
+     "out30": 0.5503818996856948,
+     "inliers": 1794.0,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-413": 7.89,
+      "run-414": 11.69,
+      "run-415": 9.15,
+      "run-416": 8.89
+     },
+     "per_sweep_shape": {
+      "run-413": 1.24,
+      "run-414": 2.27,
+      "run-415": 2.43,
+      "run-416": 2.27
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2large",
+    "label": "F2-large, self-made",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-4XXC",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "9.40",
+     "shape": "2.05"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 6,
+     "n_unposed": 0,
+     "abs": 11.539884517361259,
+     "sd": 2.3015766596610168,
+     "worst": 15.081755682869941,
+     "p90": 16.697276402060297,
+     "jitter": 1.12410621544891,
+     "posed_raw": 96.63171171963495,
+     "shape": 3.1030928696943865,
+     "out8": 0.40074743011552766,
+     "out30": 0.6642904958056342,
+     "inliers": 1589.0,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-418": 11.84,
+      "run-419": 11.7,
+      "run-420": 15.08,
+      "run-421": 12.16,
+      "run-423": 8.05,
+      "run-424": 10.4
+     },
+     "per_sweep_shape": {
+      "run-418": 3.03,
+      "run-419": 2.4,
+      "run-420": 3.77,
+      "run-421": 3.51,
+      "run-423": 4.67,
+      "run-424": 1.24
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2subj",
+    "label": "F2-subj2, F2-large's map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-4XXD",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "6",
+     "abs": "11.54",
+     "shape": "3.10"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 7.074656040926843,
+     "sd": 3.265345934375557,
+     "worst": 11.69483502676125,
+     "p90": 10.69326665322387,
+     "jitter": 1.6354227210883066,
+     "posed_raw": 94.91349480968859,
+     "shape": 2.9760155435513704,
+     "out8": 0.5260345006389444,
+     "out30": 0.8075526213772048,
+     "inliers": 1477.0,
+     "code": "ebd87b2",
+     "date": "2026-11-03",
+     "per_sweep": {
+      "run-425": 5.28,
+      "run-426": 6.97,
+      "run-427": 11.69,
+      "run-428": 4.35
+     },
+     "per_sweep_shape": {
+      "run-425": 3.09,
+      "run-426": 3.61,
+      "run-427": 3.01,
+      "run-428": 2.19
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2arm",
+    "label": "F2-arm, F2-large's map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-4XXE",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "7.07",
+     "shape": "2.98"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "abs": 7.920346453221754,
+     "shape": 2.692871862382888,
+     "jitter": 1.0880193076846514,
+     "sd": 2.5607494743583583
+    },
+    "verdicts": {
+     "abs": "ok",
+     "sd": "ok",
+     "shape": "ok",
+     "jitter": "ok"
+    },
+    "id": "e3-f2",
+    "label": "F2, mean over the five sets, self-made",
+    "type": "group",
+    "note": "",
+    "paper": {
+     "abs": "7.92",
+     "sd": "2.56",
+     "shape": "2.69",
+     "jitter": "1.09"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 5.1448926465022105,
+     "sd": 1.8920992196172342,
+     "worst": 8.718481556930877,
+     "p90": 7.938950549714642,
+     "jitter": 0.9897777879667441,
+     "posed_raw": 99.97814685314685,
+     "shape": 2.920684999581572,
+     "out8": 0.36155343727984035,
+     "out30": 0.6772913860060896,
+     "inliers": 1822.0,
+     "code": "d993558",
+     "date": "2026-10-24",
+     "per_sweep": {
+      "run-401": 4.03,
+      "run-402": 6.32,
+      "run-403": 5.51,
+      "run-404": 8.72,
+      "run-405": 6.02,
+      "run-406": 2.76,
+      "run-407": 3.89,
+      "run-408": 3.92
+     },
+     "per_sweep_shape": {
+      "run-401": 2.85,
+      "run-402": 2.47,
+      "run-403": 2.84,
+      "run-404": 3.77,
+      "run-405": 3.15,
+      "run-406": 2.2,
+      "run-407": 2.47,
+      "run-408": 3.62
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2new-or",
+    "label": "F2-new, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-4XXA",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "5.14",
+     "shape": "2.92"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 5.773641386558419,
+     "sd": 1.251320269245783,
+     "worst": 6.79719803162118,
+     "p90": 7.477766634521272,
+     "jitter": 0.9222875072470711,
+     "posed_raw": 100.0,
+     "shape": 2.660109727616584,
+     "out8": 0.30945244081306944,
+     "out30": 0.5874652379246346,
+     "inliers": 1377.0,
+     "code": "d993558",
+     "date": "2026-10-24",
+     "per_sweep": {
+      "run-409": 6.8,
+      "run-410": 5.33,
+      "run-411": 4.2,
+      "run-412": 6.76
+     },
+     "per_sweep_shape": {
+      "run-409": 1.86,
+      "run-410": 2.36,
+      "run-411": 3.15,
+      "run-412": 3.27
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2small-or",
+    "label": "F2-small, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-4XXB",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "5.77",
+     "shape": "2.66"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 5.627413766487361,
+     "sd": 1.5986320892262131,
+     "worst": 7.868662170879747,
+     "p90": 10.758765456759845,
+     "jitter": 0.8235739091031964,
+     "posed_raw": 100.0,
+     "shape": 2.961055916201921,
+     "out8": 0.31435856996775174,
+     "out30": 0.6757148907276644,
+     "inliers": 1744.0,
+     "code": "d993558",
+     "date": "2026-10-24",
+     "per_sweep": {
+      "run-413": 4.14,
+      "run-414": 7.87,
+      "run-415": 4.98,
+      "run-416": 5.52
+     },
+     "per_sweep_shape": {
+      "run-413": 1.53,
+      "run-414": 3.86,
+      "run-415": 2.74,
+      "run-416": 3.71
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2large-or",
+    "label": "F2-large, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-4XXC",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "5.63",
+     "shape": "2.96"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 6,
+     "n_unposed": 0,
+     "abs": 9.628589800141963,
+     "sd": 2.2334362158723517,
+     "worst": 12.796068558529257,
+     "p90": 15.017143359012815,
+     "jitter": 1.3448017565708124,
+     "posed_raw": 96.06674433343073,
+     "shape": 3.164769998882676,
+     "out8": 0.4197245113835169,
+     "out30": 0.756690097519598,
+     "inliers": 1541.0,
+     "code": "d993558",
+     "date": "2026-10-24",
+     "per_sweep": {
+      "run-418": 7.42,
+      "run-419": 7.66,
+      "run-420": 12.8,
+      "run-421": 9.09,
+      "run-423": 11.93,
+      "run-424": 8.88
+     },
+     "per_sweep_shape": {
+      "run-418": 3.09,
+      "run-419": 2.49,
+      "run-420": 4.29,
+      "run-421": 4.35,
+      "run-423": 3.4,
+      "run-424": 1.36
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2subj-or",
+    "label": "F2-subj2, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-4XXD",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "6",
+     "abs": "9.63",
+     "shape": "3.16"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 6.245375828606496,
+     "sd": 2.463500474308146,
+     "worst": 8.116090647290662,
+     "p90": 11.929395640686923,
+     "jitter": 1.680353788620202,
+     "posed_raw": 93.5242214532872,
+     "shape": 4.163025045620682,
+     "out8": 0.5700800402297029,
+     "out30": 1.0144561490189798,
+     "inliers": 1417.0,
+     "code": "d993558",
+     "date": "2026-10-24",
+     "per_sweep": {
+      "run-425": 6.93,
+      "run-426": 7.31,
+      "run-427": 8.12,
+      "run-428": 2.62
+     },
+     "per_sweep_shape": {
+      "run-425": 3.83,
+      "run-426": 4.45,
+      "run-427": 5.1,
+      "run-428": 3.27
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2arm-or",
+    "label": "F2-arm, oracle map",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-4XXE",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "6.25",
+     "shape": "4.16"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 5,
+     "abs": 6.4839826856592895,
+     "shape": 3.1739291375806866,
+     "jitter": 1.1521589499016052,
+     "sd": 1.8011763062063806
+    },
+    "verdicts": {
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e3-f2-or",
+    "label": "F2, mean over the five sets, oracle map",
+    "type": "group",
+    "note": "",
+    "paper": {
+     "abs": "6.48",
+     "shape": "3.17"
+    }
+   }
+  ]
+ ],
+ [
+  "E4 Scene changes (Table S3, Fig. 6, Results D)",
+  [
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 2.482066246620491,
+     "sd": 0.7951134065629496,
+     "worst": 3.964835787024417,
+     "p90": 5.23573124305921,
+     "jitter": 0.6716241719439731,
+     "posed_raw": 99.94397672947132,
+     "shape": 1.9627951900118568,
+     "out8": 0.2616251673460686,
+     "out30": 0.5405477680131077,
+     "inliers": 1732.0,
+     "code": "c601104c",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-501": 1.94,
+      "run-502": 1.76,
+      "run-503": 2.6,
+      "run-504": 3.96,
+      "run-505": 2.63,
+      "run-506": 1.62,
+      "run-507": 3.2,
+      "run-508": 2.15
+     },
+     "per_sweep_shape": {
+      "run-501": 1.52,
+      "run-502": 1.24,
+      "run-503": 2.86,
+      "run-504": 2.77,
+      "run-505": 2.43,
+      "run-506": 1.35,
+      "run-507": 1.88,
+      "run-508": 1.66
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e4-after",
+    "label": "P-ref, room scan after the sweeps",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXA-after",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "2.48",
+     "shape": "1.96"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 4.227460423023076,
+     "sd": 1.4025486618010434,
+     "worst": 7.222688641752569,
+     "p90": 8.250724117802442,
+     "jitter": 0.9238065126838305,
+     "posed_raw": 100.0,
+     "shape": 3.0037219061353317,
+     "out8": 0.3173394638288608,
+     "out30": 0.6933750158580272,
+     "inliers": 1126.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-509": 4.69,
+      "run-510": 3.28,
+      "run-511": 2.7,
+      "run-512": 7.22,
+      "run-513": 3.29,
+      "run-514": 4.02,
+      "run-515": 4.77,
+      "run-516": 3.85
+     },
+     "per_sweep_shape": {
+      "run-509": 3.9,
+      "run-510": 2.33,
+      "run-511": 1.62,
+      "run-512": 3.47,
+      "run-513": 2.74,
+      "run-514": 3.13,
+      "run-515": 3.95,
+      "run-516": 2.89
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "shape": "ok"
+    },
+    "id": "e4-a-on-b",
+    "label": "P-ref's map on P-rearr1",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXB-oldA",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "4.23",
+     "shape": "3.00"
+    }
+   },
+   {
+    "status": "DIFF",
+    "values": {
+     "n": 2,
+     "n_unposed": 6,
+     "abs": 58.719662354588124,
+     "sd": 37.14085054441715,
+     "worst": 84.98220963358156,
+     "p90": NaN,
+     "jitter": 3.5194487141837403,
+     "posed_raw": 5.202180480021174,
+     "shape": 47.65381949643351,
+     "out8": 1.4790491913417456,
+     "out30": 5.320633589081515,
+     "inliers": 23.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-523": 32.46,
+      "run-524": 84.98
+     },
+     "per_sweep_shape": {
+      "run-523": 26.05,
+      "run-524": 69.26
+     }
+    },
+    "verdicts": {
+     "n": "DIFF",
+     "abs": "ok"
+    },
+    "id": "e4-a-on-c",
+    "label": "P-ref's map on P-rearr2 (21 % posed)",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXC-oldA",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "58.7"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 40.698301441029315,
+     "sd": 22.406786272648006,
+     "worst": 67.76847778984572,
+     "p90": 83.77487126790757,
+     "jitter": 3.0576718219268026,
+     "posed_raw": 18.439359410114132,
+     "shape": 29.244074849934993,
+     "out8": 1.3649253232922087,
+     "out30": 5.033736467611612,
+     "inliers": 102.0,
+     "code": "c601104c",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-517": 34.96,
+      "run-518": 63.94,
+      "run-519": 26.88,
+      "run-520": 44.41,
+      "run-521": 67.77,
+      "run-522": 61.94,
+      "run-523": 13.24,
+      "run-524": 12.44
+     },
+     "per_sweep_shape": {
+      "run-517": 33.86,
+      "run-518": 28.68,
+      "run-519": 31.76,
+      "run-520": 41.28,
+      "run-521": 32.0,
+      "run-522": 34.93,
+      "run-523": 10.69,
+      "run-524": 20.74
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok"
+    },
+    "id": "e4-b-on-c",
+    "label": "P-rearr1's map on P-rearr2 (96 % posed)",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXC-oldB",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "40.7"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 4,
+     "n_unposed": 0,
+     "abs": 13.611019607964966,
+     "sd": 4.143722357865691,
+     "worst": 18.467827906689333,
+     "p90": 46.41621143321338,
+     "jitter": 3.0657344599065963,
+     "posed_raw": 56.2417920534783,
+     "shape": 14.606504260059653,
+     "out8": 0.9382218400525397,
+     "out30": 3.2392252863686646,
+     "inliers": 450.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-529": 9.83,
+      "run-530": 15.63,
+      "run-531": 10.52,
+      "run-532": 18.47
+     },
+     "per_sweep_shape": {
+      "run-529": 5.65,
+      "run-530": 17.62,
+      "run-531": 18.23,
+      "run-532": 16.92
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok"
+    },
+    "id": "e4-c-on-e",
+    "label": "P-rearr2's map on P-empty (p90 46.4)",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXE-oldC",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "4",
+     "abs": "13.6"
+    }
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "column 'inliers' of this check (median over the tracked sweep frames of a set)",
+     "value": "compare by eye"
+    },
+    "id": "e4-inliers",
+    "label": "Median inliers: current 1371-2213, P-ref's map on P-rearr1 1126, failing 23-450; Fig. 6 2321 / 122",
+    "type": "file",
+    "note": ""
+   }
+  ]
+ ],
+ [
+  "E5 Occlusion (Table IV, Results E)",
+  [
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 5.146355111764171,
+     "sd": 1.1388230636483774,
+     "worst": 7.458385126755612,
+     "p90": 9.004126741491072,
+     "jitter": 0.9629919160764766,
+     "posed_raw": 99.64887640449439,
+     "shape": 3.378459581605565,
+     "out8": 0.34280023093925066,
+     "out30": 0.8289538981999004,
+     "inliers": 1705.0,
+     "code": "c601104c",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-509": 4.67,
+      "run-510": 5.46,
+      "run-511": 3.65,
+      "run-512": 7.46,
+      "run-513": 4.17,
+      "run-514": 5.21,
+      "run-515": 5.59,
+      "run-516": 4.97
+     },
+     "per_sweep_shape": {
+      "run-509": 3.85,
+      "run-510": 2.92,
+      "run-511": 2.55,
+      "run-512": 3.24,
+      "run-513": 2.45,
+      "run-514": 3.22,
+      "run-515": 4.74,
+      "run-516": 4.05
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "worst": "ok",
+     "shape": "ok"
+    },
+    "id": "e5-r1-30",
+    "label": "P-rearr1, 30 % occluder",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXB-exam-occ30",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "5.15",
+     "worst": "7.46",
+     "shape": "3.38"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 5.2502560379552214,
+     "sd": 1.4319352655116833,
+     "worst": 8.378127695608491,
+     "p90": 10.922654218714797,
+     "jitter": 1.5954621813905132,
+     "posed_raw": 86.53494616282764,
+     "shape": 3.8760920530461034,
+     "out8": 0.43225700555446434,
+     "out30": 1.154296536504661,
+     "inliers": 1692.0,
+     "code": "c601104c",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-509": 4.6,
+      "run-510": 5.29,
+      "run-511": 3.51,
+      "run-512": 8.38,
+      "run-513": 4.25,
+      "run-514": 5.32,
+      "run-515": 5.56,
+      "run-516": 5.09
+     },
+     "per_sweep_shape": {
+      "run-509": 4.04,
+      "run-510": 3.33,
+      "run-511": 2.59,
+      "run-512": 4.23,
+      "run-513": 3.31,
+      "run-514": 3.83,
+      "run-515": 4.95,
+      "run-516": 4.72
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "worst": "ok",
+     "shape": "ok"
+    },
+    "id": "e5-r1-60",
+    "label": "P-rearr1, 60 % occluder",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXB-exam-occ60",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "5.25",
+     "worst": "8.38",
+     "shape": "3.88"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 3.5254341274146292,
+     "sd": 1.1255802767456873,
+     "worst": 6.033387610371317,
+     "p90": 6.996869160347966,
+     "jitter": 0.6292811378665996,
+     "posed_raw": 100.0,
+     "shape": 2.2728836488042736,
+     "out8": 0.24352007087242358,
+     "out30": 0.5315889454937395,
+     "inliers": 2029.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-517": 3.9,
+      "run-518": 2.79,
+      "run-519": 2.99,
+      "run-520": 6.03,
+      "run-521": 3.04,
+      "run-522": 2.46,
+      "run-523": 3.84,
+      "run-524": 3.15
+     },
+     "per_sweep_shape": {
+      "run-517": 2.51,
+      "run-518": 1.4,
+      "run-519": 2.17,
+      "run-520": 3.39,
+      "run-521": 1.48,
+      "run-522": 1.58,
+      "run-523": 3.05,
+      "run-524": 2.61
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "worst": "ok",
+     "shape": "ok"
+    },
+    "id": "e5-r2-30",
+    "label": "P-rearr2, 30 % occluder",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXC-exam-occ30",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "3.53",
+     "worst": "6.03",
+     "shape": "2.27"
+    }
+   },
+   {
+    "status": "ok",
+    "values": {
+     "n": 8,
+     "n_unposed": 0,
+     "abs": 3.863679764707286,
+     "sd": 1.2781767261222872,
+     "worst": 6.577731808838021,
+     "p90": 10.338625353313045,
+     "jitter": 1.091319583319259,
+     "posed_raw": 97.61649921320601,
+     "shape": 2.801332732060387,
+     "out8": 0.28755651629811174,
+     "out30": 0.6744791972100144,
+     "inliers": 2029.0,
+     "code": "5c44c5df",
+     "date": "2026-11-06",
+     "per_sweep": {
+      "run-517": 4.64,
+      "run-518": 3.06,
+      "run-519": 3.21,
+      "run-520": 6.58,
+      "run-521": 3.18,
+      "run-522": 2.66,
+      "run-523": 4.27,
+      "run-524": 3.32
+     },
+     "per_sweep_shape": {
+      "run-517": 3.47,
+      "run-518": 1.9,
+      "run-519": 2.57,
+      "run-520": 4.12,
+      "run-521": 2.07,
+      "run-522": 1.76,
+      "run-523": 3.67,
+      "run-524": 2.85
+     }
+    },
+    "verdicts": {
+     "n": "ok",
+     "abs": "ok",
+     "worst": "ok",
+     "shape": "ok"
+    },
+    "id": "e5-r2-60",
+    "label": "P-rearr2, 60 % occluder",
+    "type": "track",
+    "note": "",
+    "folder": "runs/track-v2map-5XXC-exam-occ60",
+    "key": "smoothed 2 s",
+    "paper": {
+     "n": "8",
+     "abs": "3.86",
+     "worst": "6.58",
+     "shape": "2.80"
+    }
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "runs/paper_final/slam-5XX*-occ*, numbers/missing_numbers_report.md M11",
+     "value": "frozen (D5)"
+    },
+    "id": "e5-orb",
+    "label": "ORB-SLAM3 under occlusion (single runs)",
+    "type": "file",
+    "note": ""
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "per-sweep list of e3-f2arm; paper_final/slam-4XXE-loc*",
+     "value": "see per sweep"
+    },
+    "id": "e5-arm",
+    "label": "F2-arm sweep with the arm: proposed 6.9, ORB-SLAM3 81.5 / 28.2",
+    "type": "file",
+    "note": ""
+   }
+  ]
+ ],
+ [
+  "E6 Comparison with other trackers (Table V, Tables S4-S6, Results F)",
+  [
+   {
+    "status": "file",
+    "values": {
+     "path": "runs/sys-classical-r-*, sys-learned-*, sys-v2r-*, shape-final.json",
+     "value": "kept (D2)"
+    },
+    "id": "e6-baselines",
+    "label": "Odometry 9.43 / 12.2, pose regression 8.5 / 44.2, classical 3.11 / 4.76, hybrid 2.6 / 6.54",
+    "type": "file",
+    "note": ""
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "runs/shape-classical-ourmap.json, runs/sys-classical-trackerfree-*",
+     "value": "kept (D2)"
+    },
+    "id": "e6-classical-self",
+    "label": "Classical on the self-made map 3.65 / 2.66 (F1-test), 5.78 (F2); proposed same frames 2.35 / 1.73",
+    "type": "file",
+    "note": ""
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "runs/li-*, runs/us-*",
+     "value": "kept (D2)"
+    },
+    "id": "e6-us",
+    "label": "US-only (Li et al.), speckle, US networks",
+    "type": "file",
+    "note": ""
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "runs/track-v2pool-4XX*, runs/sys-classical-pool-4XX*",
+     "value": "kept (D2)"
+    },
+    "id": "e6-pooled",
+    "label": "Pooled room scans (Table S5)",
+    "type": "file",
+    "note": ""
+   },
+   {
+    "status": "file",
+    "values": {
+     "path": "runs/paper_final/numbers/missing_numbers_report.md",
+     "value": "frozen (D5)"
+    },
+    "id": "e6-orb",
+    "label": "ORB-SLAM3: 1.85 / 8.37 / 2.35; paired 51 / 63, 1.95 [1.28, 2.61]",
+    "type": "file",
+    "note": ""
+   }
+  ]
+ ]
+]

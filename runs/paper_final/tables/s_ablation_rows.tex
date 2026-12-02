@@ -1,0 +1,25 @@
+    Full system & \Ftest{} & 5 & 2.34 $\pm$ 0.47 & 1.72 $\pm$ 0.35\\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Protocol and smoothing}}\\
+    Scan before the sweeps only & \Ftest{} & 3 & 2.94 $\pm$ 0.67 & 2.18 $\pm$ 0.41\\
+    Real-time smoothing & \Ftest{} & 5 & 2.34 $\pm$ 0.47 & 1.74 $\pm$ 0.36\\
+    Causal smoothing & \Ftest{} & 5 & 2.42 $\pm$ 0.41 & 1.89 $\pm$ 0.34\\
+    No smoothing & \Ftest{} & 5 & 2.50 $\pm$ 0.43 & 1.91 $\pm$ 0.40\\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Mapping}}\\
+    Without loop closures & \Ftest{} & 5 & 5.76 $\pm$ 1.42 & 3.18 $\pm$ 0.75\\
+    Without correction $\Tcorr$ & \Ftest{} & 5 & 11.49 $\pm$ 0.79 & 4.08 $\pm$ 2.80\\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Training and localisation}}\\
+    20 epochs & \Ftest{} & 5 & 2.52 $\pm$ 0.59 & 1.83 $\pm$ 0.34\\
+    40 epochs & \Ftest{} & 5 & 2.45 $\pm$ 0.57 & 1.81 $\pm$ 0.33\\
+    80 epochs & \Ftest{} & 5 & 2.36 $\pm$ 0.59 & 1.72 $\pm$ 0.38\\
+    PnP instead of Kabsch & \Ftest{} & -- & \NQ & \NQ\\  % no source: scr_anchor.py track has no PnP option
+    Geometric augmentation & \Ftest{} & 5 & 3.25 $\pm$ 0.55 & 2.10 $\pm$ 0.69\\
+    Full-resolution input & \Ftest{} & 5 & 2.53 $\pm$ 0.51 & 1.72 $\pm$ 0.40\\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Camera correction across sessions}}\\
+    $\Tcorr$ from \Ftest{} & \Flarge{} & 4 & 9.40 $\pm$ 1.62 & 2.05 $\pm$ 0.55\\
+    $\Tcorr$ refitted & \Flarge{} & 4 & 7.84 $\pm$ 1.23 & 2.17 $\pm$ 0.43\\
+    $\Tcorr$ from \Ftest{} & \Fsubj{} & 6 & 11.54 $\pm$ 2.30 & 3.10 $\pm$ 1.19\\
+    $\Tcorr$ refitted & \Fsubj{} & 6 & 9.58 $\pm$ 2.12 & 3.13 $\pm$ 1.29\\

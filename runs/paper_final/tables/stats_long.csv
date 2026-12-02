@@ -1,0 +1,79 @@
+row,block,configuration,data,folder,smoothing,sweep,absolute_mm,shape_mm
+0,,Full system,\Ftest{},runs/repro/track-v2map-3XX,smoothed 2 s,run-313,2.9743,1.2846
+0,,Full system,\Ftest{},runs/repro/track-v2map-3XX,smoothed 2 s,run-314,2.5156,1.8245
+0,,Full system,\Ftest{},runs/repro/track-v2map-3XX,smoothed 2 s,run-315,2.1034,2.0721
+0,,Full system,\Ftest{},runs/repro/track-v2map-3XX,smoothed 2 s,run-316,1.7209,1.4415
+0,,Full system,\Ftest{},runs/repro/track-v2map-3XX,smoothed 2 s,run-317,2.3819,1.9978
+1,Protocol and smoothing,Scan before the sweeps only,\Ftest{},runs/track-v2map-3XX-room301,smoothed 2 s,run-315,3.5410,2.2916
+1,Protocol and smoothing,Scan before the sweeps only,\Ftest{},runs/track-v2map-3XX-room301,smoothed 2 s,run-316,2.2186,1.7269
+1,Protocol and smoothing,Scan before the sweeps only,\Ftest{},runs/track-v2map-3XX-room301,smoothed 2 s,run-317,3.0652,2.5280
+2,Protocol and smoothing,Real-time smoothing,\Ftest{},runs/repro/track-v2map-3XX,"real time 1 s, delay 0.25 s",run-313,2.9661,1.2750
+2,Protocol and smoothing,Real-time smoothing,\Ftest{},runs/repro/track-v2map-3XX,"real time 1 s, delay 0.25 s",run-314,2.5466,1.8365
+2,Protocol and smoothing,Real-time smoothing,\Ftest{},runs/repro/track-v2map-3XX,"real time 1 s, delay 0.25 s",run-315,2.0744,2.0926
+2,Protocol and smoothing,Real-time smoothing,\Ftest{},runs/repro/track-v2map-3XX,"real time 1 s, delay 0.25 s",run-316,1.7254,1.4564
+2,Protocol and smoothing,Real-time smoothing,\Ftest{},runs/repro/track-v2map-3XX,"real time 1 s, delay 0.25 s",run-317,2.3789,2.0203
+3,Protocol and smoothing,Causal smoothing,\Ftest{},runs/repro/track-v2map-3XX,"real time 0.25 s, delay 0 s",run-313,2.9983,1.3205
+3,Protocol and smoothing,Causal smoothing,\Ftest{},runs/repro/track-v2map-3XX,"real time 0.25 s, delay 0 s",run-314,2.5717,2.0181
+3,Protocol and smoothing,Causal smoothing,\Ftest{},runs/repro/track-v2map-3XX,"real time 0.25 s, delay 0 s",run-315,2.0832,2.0964
+3,Protocol and smoothing,Causal smoothing,\Ftest{},runs/repro/track-v2map-3XX,"real time 0.25 s, delay 0 s",run-316,1.9869,1.8251
+3,Protocol and smoothing,Causal smoothing,\Ftest{},runs/repro/track-v2map-3XX,"real time 0.25 s, delay 0 s",run-317,2.4817,2.1709
+4,Protocol and smoothing,No smoothing,\Ftest{},runs/repro/track-v2map-3XX,raw,run-313,2.9615,1.4161
+4,Protocol and smoothing,No smoothing,\Ftest{},runs/repro/track-v2map-3XX,raw,run-314,2.5246,1.9981
+4,Protocol and smoothing,No smoothing,\Ftest{},runs/repro/track-v2map-3XX,raw,run-315,2.3374,2.3521
+4,Protocol and smoothing,No smoothing,\Ftest{},runs/repro/track-v2map-3XX,raw,run-316,1.8700,1.5959
+4,Protocol and smoothing,No smoothing,\Ftest{},runs/repro/track-v2map-3XX,raw,run-317,2.8114,2.1917
+5,Mapping,Without loop closures,\Ftest{},runs/repro/track-v2map-3XX-noloops,smoothed 2 s,run-313,6.7973,2.1561
+5,Mapping,Without loop closures,\Ftest{},runs/repro/track-v2map-3XX-noloops,smoothed 2 s,run-314,7.7294,2.9831
+5,Mapping,Without loop closures,\Ftest{},runs/repro/track-v2map-3XX-noloops,smoothed 2 s,run-315,4.7058,3.9146
+5,Mapping,Without loop closures,\Ftest{},runs/repro/track-v2map-3XX-noloops,smoothed 2 s,run-316,4.5370,2.9390
+5,Mapping,Without loop closures,\Ftest{},runs/repro/track-v2map-3XX-noloops,smoothed 2 s,run-317,5.0371,3.9310
+6,Mapping,Without correction $\Tcorr$,\Ftest{},runs/repro/track-v2map-3XX-nocalib,smoothed 2 s,run-313,11.9491,1.6295
+6,Mapping,Without correction $\Tcorr$,\Ftest{},runs/repro/track-v2map-3XX-nocalib,smoothed 2 s,run-314,10.8595,2.4159
+6,Mapping,Without correction $\Tcorr$,\Ftest{},runs/repro/track-v2map-3XX-nocalib,smoothed 2 s,run-315,11.4787,3.8144
+6,Mapping,Without correction $\Tcorr$,\Ftest{},runs/repro/track-v2map-3XX-nocalib,smoothed 2 s,run-316,10.6253,3.7398
+6,Mapping,Without correction $\Tcorr$,\Ftest{},runs/repro/track-v2map-3XX-nocalib,smoothed 2 s,run-317,12.5579,8.8245
+7,Training and localisation,20 epochs,\Ftest{},runs/track-abl-3XX-e20,smoothed 2 s,run-313,3.2975,1.4202
+7,Training and localisation,20 epochs,\Ftest{},runs/track-abl-3XX-e20,smoothed 2 s,run-314,2.5538,2.0111
+7,Training and localisation,20 epochs,\Ftest{},runs/track-abl-3XX-e20,smoothed 2 s,run-315,2.4849,2.1979
+7,Training and localisation,20 epochs,\Ftest{},runs/track-abl-3XX-e20,smoothed 2 s,run-316,1.6294,1.5283
+7,Training and localisation,20 epochs,\Ftest{},runs/track-abl-3XX-e20,smoothed 2 s,run-317,2.6128,1.9884
+8,Training and localisation,40 epochs,\Ftest{},runs/track-abl-3XX-e40,smoothed 2 s,run-313,3.2448,1.4121
+8,Training and localisation,40 epochs,\Ftest{},runs/track-abl-3XX-e40,smoothed 2 s,run-314,2.5451,2.2719
+8,Training and localisation,40 epochs,\Ftest{},runs/track-abl-3XX-e40,smoothed 2 s,run-315,2.0331,1.8699
+8,Training and localisation,40 epochs,\Ftest{},runs/track-abl-3XX-e40,smoothed 2 s,run-316,1.7763,1.5926
+8,Training and localisation,40 epochs,\Ftest{},runs/track-abl-3XX-e40,smoothed 2 s,run-317,2.6628,1.9044
+9,Training and localisation,80 epochs,\Ftest{},runs/track-abl-3XX-e80,smoothed 2 s,run-313,3.2590,1.1257
+9,Training and localisation,80 epochs,\Ftest{},runs/track-abl-3XX-e80,smoothed 2 s,run-314,2.4955,2.0634
+9,Training and localisation,80 epochs,\Ftest{},runs/track-abl-3XX-e80,smoothed 2 s,run-315,1.8613,1.8640
+9,Training and localisation,80 epochs,\Ftest{},runs/track-abl-3XX-e80,smoothed 2 s,run-316,1.7802,1.5569
+9,Training and localisation,80 epochs,\Ftest{},runs/track-abl-3XX-e80,smoothed 2 s,run-317,2.3860,1.9658
+11,Training and localisation,Geometric augmentation,\Ftest{},runs/track-abl-3XX-aug,smoothed 2 s,run-313,3.1189,1.1803
+11,Training and localisation,Geometric augmentation,\Ftest{},runs/track-abl-3XX-aug,smoothed 2 s,run-314,3.3847,2.6106
+11,Training and localisation,Geometric augmentation,\Ftest{},runs/track-abl-3XX-aug,smoothed 2 s,run-315,3.9149,2.6534
+11,Training and localisation,Geometric augmentation,\Ftest{},runs/track-abl-3XX-aug,smoothed 2 s,run-316,2.3964,1.5407
+11,Training and localisation,Geometric augmentation,\Ftest{},runs/track-abl-3XX-aug,smoothed 2 s,run-317,3.4116,2.5093
+12,Training and localisation,Full-resolution input,\Ftest{},runs/track-abl-3XX-fullres,smoothed 2 s,run-313,3.1326,1.3184
+12,Training and localisation,Full-resolution input,\Ftest{},runs/track-abl-3XX-fullres,smoothed 2 s,run-314,2.8170,1.6157
+12,Training and localisation,Full-resolution input,\Ftest{},runs/track-abl-3XX-fullres,smoothed 2 s,run-315,2.3824,2.1021
+12,Training and localisation,Full-resolution input,\Ftest{},runs/track-abl-3XX-fullres,smoothed 2 s,run-316,1.7626,1.3910
+12,Training and localisation,Full-resolution input,\Ftest{},runs/track-abl-3XX-fullres,smoothed 2 s,run-317,2.5325,2.1673
+13,Camera correction across sessions,$\Tcorr$ from \Ftest{},\Flarge{},runs/track-v2map-4XXC,smoothed 2 s,run-413,7.8897,1.2415
+13,Camera correction across sessions,$\Tcorr$ from \Ftest{},\Flarge{},runs/track-v2map-4XXC,smoothed 2 s,run-414,11.6896,2.2705
+13,Camera correction across sessions,$\Tcorr$ from \Ftest{},\Flarge{},runs/track-v2map-4XXC,smoothed 2 s,run-415,9.1524,2.4332
+13,Camera correction across sessions,$\Tcorr$ from \Ftest{},\Flarge{},runs/track-v2map-4XXC,smoothed 2 s,run-416,8.8873,2.2676
+14,Camera correction across sessions,$\Tcorr$ refitted,\Flarge{},runs/track-v2map-4XXC-owncalib,smoothed 2 s,run-413,6.4558,1.6987
+14,Camera correction across sessions,$\Tcorr$ refitted,\Flarge{},runs/track-v2map-4XXC-owncalib,smoothed 2 s,run-414,9.4557,1.9080
+14,Camera correction across sessions,$\Tcorr$ refitted,\Flarge{},runs/track-v2map-4XXC-owncalib,smoothed 2 s,run-415,7.8182,2.5664
+14,Camera correction across sessions,$\Tcorr$ refitted,\Flarge{},runs/track-v2map-4XXC-owncalib,smoothed 2 s,run-416,7.6233,2.4935
+15,Camera correction across sessions,$\Tcorr$ from \Ftest{},\Fsubj{},runs/track-v2map-4XXD,smoothed 2 s,run-418,11.8404,3.0340
+15,Camera correction across sessions,$\Tcorr$ from \Ftest{},\Fsubj{},runs/track-v2map-4XXD,smoothed 2 s,run-419,11.7021,2.3996
+15,Camera correction across sessions,$\Tcorr$ from \Ftest{},\Fsubj{},runs/track-v2map-4XXD,smoothed 2 s,run-420,15.0818,3.7706
+15,Camera correction across sessions,$\Tcorr$ from \Ftest{},\Fsubj{},runs/track-v2map-4XXD,smoothed 2 s,run-421,12.1584,3.5062
+15,Camera correction across sessions,$\Tcorr$ from \Ftest{},\Fsubj{},runs/track-v2map-4XXD,smoothed 2 s,run-423,8.0545,4.6716
+15,Camera correction across sessions,$\Tcorr$ from \Ftest{},\Fsubj{},runs/track-v2map-4XXD,smoothed 2 s,run-424,10.4022,1.2366
+16,Camera correction across sessions,$\Tcorr$ refitted,\Fsubj{},runs/track-v2map-4XXD-owncalib,smoothed 2 s,run-418,10.0139,3.0957
+16,Camera correction across sessions,$\Tcorr$ refitted,\Fsubj{},runs/track-v2map-4XXD-owncalib,smoothed 2 s,run-419,10.5837,2.4260
+16,Camera correction across sessions,$\Tcorr$ refitted,\Fsubj{},runs/track-v2map-4XXD-owncalib,smoothed 2 s,run-420,12.6091,3.5634
+16,Camera correction across sessions,$\Tcorr$ refitted,\Fsubj{},runs/track-v2map-4XXD-owncalib,smoothed 2 s,run-421,8.9835,3.4837
+16,Camera correction across sessions,$\Tcorr$ refitted,\Fsubj{},runs/track-v2map-4XXD-owncalib,smoothed 2 s,run-423,6.2056,5.0346
+16,Camera correction across sessions,$\Tcorr$ refitted,\Fsubj{},runs/track-v2map-4XXD-owncalib,smoothed 2 s,run-424,9.0764,1.1705
