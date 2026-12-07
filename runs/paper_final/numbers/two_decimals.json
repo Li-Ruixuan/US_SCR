@@ -1,0 +1,1038 @@
+[
+ {
+  "id": "A1",
+  "where": "Table II, III, S2; l. 496",
+  "what": "Map err., P-ref exam-view",
+  "printed": "2.7",
+  "source": "runs/map-5XXA-exam/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.653132504907045
+  ],
+  "n": 1,
+  "new": "2.65"
+ },
+ {
+  "id": "A2",
+  "where": "Table II, III",
+  "what": "Map err., P-rearr1 exam-view",
+  "printed": "2.4",
+  "source": "runs/map-5XXB-exam/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.4096459481694503
+  ],
+  "n": 1,
+  "new": "2.41"
+ },
+ {
+  "id": "A3",
+  "where": "Table II, III",
+  "what": "Map err., P-rearr2 exam-view (also P-people)",
+  "printed": "2.2",
+  "source": "runs/map-5XXC-exam/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.169783699405906
+  ],
+  "n": 1,
+  "new": "2.17"
+ },
+ {
+  "id": "A4",
+  "where": "Table II, III; l. 498",
+  "what": "Map err., P-empty exam-view",
+  "printed": "4.3",
+  "source": "runs/map-5XXE-exam/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   4.316292535424009
+  ],
+  "n": 1,
+  "new": "4.32"
+ },
+ {
+  "id": "A5",
+  "where": "Table II, S2; l. 463",
+  "what": "Map err., F1-test (camera centre)",
+  "printed": "2.0",
+  "source": "runs/repro/map-3XX/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   1.962970650948695
+  ],
+  "n": 1,
+  "new": "1.96"
+ },
+ {
+  "id": "A6",
+  "where": "Table III, S2",
+  "what": "Map err., P-ref generic",
+  "printed": "6.5",
+  "source": "runs/map-5XXA-generic/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   6.460804793520222
+  ],
+  "n": 1,
+  "new": "6.46"
+ },
+ {
+  "id": "A7",
+  "where": "Table III; l. 496",
+  "what": "Map err., P-ref both scans",
+  "printed": "3.4",
+  "source": "runs/map-5XXA-both/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   3.4458782633991056
+  ],
+  "n": 1,
+  "new": "3.45"
+ },
+ {
+  "id": "A8",
+  "where": "Table III",
+  "what": "Map err., P-rearr1 generic",
+  "printed": "2.2",
+  "source": "runs/map-5XXB-generic/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.1657675231912705
+  ],
+  "n": 1,
+  "new": "2.17"
+ },
+ {
+  "id": "A9",
+  "where": "Table III",
+  "what": "Map err., P-rearr2 generic (also P-people: same map, A10)",
+  "printed": "5.2",
+  "source": "runs/map-5XXC-generic/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   5.157615012169113
+  ],
+  "n": 1,
+  "new": "5.16"
+ },
+ {
+  "id": "A11",
+  "where": "Table III; l. 498",
+  "what": "Map err., P-empty generic",
+  "printed": "10.9",
+  "source": "runs/map-5XXE-generic/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   10.90350900601587
+  ],
+  "n": 1,
+  "new": "10.90"
+ },
+ {
+  "id": "A12",
+  "where": "l. 463",
+  "what": "F1-test map: scene points 1 m in front",
+  "printed": "2.6",
+  "source": "runs/repro/map-3XX/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.6369860675736847
+  ],
+  "n": 1,
+  "new": "2.64"
+ },
+ {
+  "id": "A13",
+  "where": "l. 463",
+  "what": "F1-test map: relative motion over 1 s",
+  "printed": "1.5",
+  "source": "runs/repro/map-3XX/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   1.4778583248734916
+  ],
+  "n": 1,
+  "new": "1.48"
+ },
+ {
+  "id": "A14a",
+  "where": "Table IV, S2",
+  "what": "Map err., F2-new",
+  "printed": "4.8",
+  "source": "runs/map-4XXA/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   4.8206046638941835
+  ],
+  "n": 1,
+  "new": "4.82"
+ },
+ {
+  "id": "A14b",
+  "where": "Table IV, S2",
+  "what": "Map err., F2-small",
+  "printed": "3.0",
+  "source": "runs/map-4XXB/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.993104972889836
+  ],
+  "n": 1,
+  "new": "2.99"
+ },
+ {
+  "id": "A14c",
+  "where": "Table IV, S2",
+  "what": "Map err., F2-large (also F2-subj2, F2-arm)",
+  "printed": "3.4",
+  "source": "runs/map-4XXC/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   3.3595088204079517
+  ],
+  "n": 1,
+  "new": "3.36"
+ },
+ {
+  "id": "A14d",
+  "where": "Table IV, S2 (supp l. 125)",
+  "what": "Map err., F2 mean of 5 sets (D, E use C's map)",
+  "printed": "3.6",
+  "source": "runs/map-4XX{A,B,C}/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   3.578447219601575
+  ],
+  "n": 5,
+  "new": "3.58"
+ },
+ {
+  "id": "A16",
+  "where": "l. 518; supp l. 137",
+  "what": "Map err., P-ref scanned after the sweeps",
+  "printed": "2.0",
+  "source": "runs/map-5XXA-after/map.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   1.954418825036003
+  ],
+  "n": 1,
+  "new": "1.95"
+ },
+ {
+  "id": "A15",
+  "where": "l. 602",
+  "what": "Joint refinement (ACE0-style), F1-test map camera",
+  "printed": "8.4 to 8.9",
+  "source": "summary.md Table E",
+  "status": "no source",
+  "note": "run removed (earlier code, 2 Nov.); keep one decimal or drop the sentence",
+  "value": null,
+  "n": null,
+  "new": ""
+ },
+ {
+  "id": "R1",
+  "where": "abstract l. 63; l. 446",
+  "what": "Furnished-room range, abs (P-ref, P-rearr2, P-people, F1-test)",
+  "printed": "2.2--3.1",
+  "source": "track-v2map-5XX{A,C,D}-exam, repro/track-v2map-3XX",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.1885903965881983,
+   3.085765043383877
+  ],
+  "n": 4,
+  "new": "2.19--3.09"
+ },
+ {
+  "id": "R2",
+  "where": "abstract l. 63",
+  "what": "Furnished-room range, shape (same sets)",
+  "printed": "1.7--1.9",
+  "source": "same, poses/*_scr-track.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   1.698086379638094,
+   1.8994617302498473
+  ],
+  "n": 4,
+  "new": "1.70--1.90"
+ },
+ {
+  "id": "B1",
+  "where": "l. 498; supp l. 131",
+  "what": "Anchors, same session, covered (F1-val, F1-test, F2-new, F2-small)",
+  "printed": "1.8--4.5",
+  "source": "runs/{bigclean-2XX,v2-3XX,v2-4XXA,v2-4XXB}/eval_*_kabsch",
+  "status": "ok",
+  "note": "",
+  "value": [
+   1.8122679854187889,
+   4.523023150852258
+  ],
+  "n": 4,
+  "new": "1.81--4.52"
+ },
+ {
+  "id": "B2",
+  "where": "l. 498; supp l. 131",
+  "what": "Anchors, same session, not covered",
+  "printed": "2.7--6.0",
+  "source": "same",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.662645192744403,
+   5.978454312133749
+  ],
+  "n": 4,
+  "new": "2.66--5.98"
+ },
+ {
+  "id": "B3",
+  "where": "l. 498, 605; supp l. 131",
+  "what": "Anchors, pooled over 10 evaluations: covered; not covered",
+  "printed": "2.8; 6.6",
+  "source": "the 10 eval files of runs/paper_final/coverage_error.md",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.755179805012599,
+   6.621623779248237
+  ],
+  "n": 1711,
+  "new": "2.76; 6.62"
+ },
+ {
+  "id": "B4a",
+  "where": "l. 585; supp l. 161",
+  "what": "SCR anchors (v2, Kabsch): F1-test; F2 mean of 5 sets",
+  "printed": "1.8; 6.0",
+  "source": "runs/v2-3XX, v2-4XX{A,B,C}/eval_*_kabsch",
+  "status": "ok",
+  "note": "",
+  "value": [
+   1.8398900660869564,
+   6.0201064319569175
+  ],
+  "n": 140,
+  "new": "1.84; 6.02"
+ },
+ {
+  "id": "B4b",
+  "where": "l. 585; supp l. 161",
+  "what": "Pose-regression anchors: F1-test; F2 mean",
+  "printed": "15.3; 49.0",
+  "source": "rgbd-us (RPR anchor network)",
+  "status": "external",
+  "note": "no per-frame file in this repository; keep one decimal",
+  "value": null,
+  "n": null,
+  "new": ""
+ },
+ {
+  "id": "B5",
+  "where": "l. 585; supp l. 161",
+  "what": "Classical anchors: F1-test; F2 mean of 5 sets",
+  "printed": "2.6; 5.3",
+  "source": "runs/sys-classical-r-*/anchor_eval_*.json (anchors)",
+  "status": "ok",
+  "note": "mean of sweep medians of the classical system's anchors (summary 4.2 values: 2.6; 5.3, 3.2, 5.9, 7.1, 5.2)",
+  "value": [
+   2.6431804209222607,
+   5.3437607907828015
+  ],
+  "n": 130,
+  "new": "2.64; 5.34"
+ },
+ {
+  "id": "B6a",
+  "where": "l. 465, 620",
+  "what": "F1-val, 120 epochs: PnP; Kabsch",
+  "printed": "5.1; 3.4",
+  "source": "runs/s1-e120-2XX/eval_*",
+  "status": "ok",
+  "note": "design study, old code (D3: supplement)",
+  "value": [
+   5.101022923309918,
+   3.4015965213536115
+  ],
+  "n": 77,
+  "new": "5.10; 3.40"
+ },
+ {
+  "id": "B6b",
+  "where": "l. 465",
+  "what": "F2 (v1): PnP; Kabsch, mean of 5 sets",
+  "printed": "11.1; 6.4",
+  "source": "runs/v1-4XX{A,B,C}/eval_*",
+  "status": "ok",
+  "note": "design study, old code",
+  "value": [
+   11.05377223148044,
+   6.433899649566402
+  ],
+  "n": 5,
+  "new": "11.05; 6.43"
+ },
+ {
+  "id": "B6c",
+  "where": "l. 465",
+  "what": "F1-val, first recipe (15 epochs), PnP",
+  "printed": "15.8",
+  "source": "runs/s1-base-2XX/eval_*",
+  "status": "ok",
+  "note": "design study, old code",
+  "value": [
+   15.819972173693138
+  ],
+  "n": 77,
+  "new": "15.82"
+ },
+ {
+  "id": "B7",
+  "where": "l. 467",
+  "what": "Tcorr per F1-test scan: difference of translation norms; of angles (deg); scene points scan 1; scan 2",
+  "printed": "1.8; 0.05; 2.9; 2.9",
+  "source": "runs/repro/map-3XX/map.json checks.calib_per_scan",
+  "status": "DIFF",
+  "note": "computed: difference of the translation norms and of the angles; the printed 1.8 may be the norm of the translation difference (per-scan transforms not stored): confirm the definition",
+  "value": [
+   1.8760791052726695,
+   0.043215691910375,
+   2.925667019777711,
+   2.8563048006256064
+  ],
+  "n": 2,
+  "new": "1.88; 0.04; 2.93; 2.86"
+ },
+ {
+  "id": "B8",
+  "where": "supp l. 131",
+  "what": "F2-new anchors, sweeps 405-408: room scans; + earlier sweeps (tracker labels)",
+  "printed": "5.6; 2.0",
+  "source": "runs/v1-4XXA, v1-4XXA-plus4",
+  "status": "DIFF",
+  "note": "median over frames (summary 4.3). The 2.0 reproduces; no file found that gives the 5.6 (v1-4XXA on these sweeps: median 5.99, mean of sweep medians 5.29)",
+  "value": [
+   5.991010445414099,
+   1.9608553269410396
+  ],
+  "n": 155,
+  "new": "5.99; 1.96"
+ },
+ {
+  "id": "B9",
+  "where": "supp l. 131",
+  "what": "Classical anchors, same: room scans; + earlier sweeps",
+  "printed": "5.9; 3.7",
+  "source": "runs/sys-classical-r-4XXA, sys-classical-4XXA-plus4",
+  "status": "ok",
+  "note": "source inferred",
+  "value": [
+   5.893614449207035,
+   3.6894014151170342
+  ],
+  "n": 148,
+  "new": "5.89; 3.69"
+ },
+ {
+  "id": "B10",
+  "where": "supp l. 131",
+  "what": "F2-subj2 anchors, sweeps 421, 423, 424: C's scans; + earlier sweeps",
+  "printed": "8.6; 3.3",
+  "source": "runs/v1-4XXC, v1-4XXD-plus3",
+  "status": "ok",
+  "note": "median over frames (summary 4.3)",
+  "value": [
+   8.637312294200532,
+   3.3289300967152444
+  ],
+  "n": 117,
+  "new": "8.64; 3.33"
+ },
+ {
+  "id": "B11",
+  "where": "supp l. 131",
+  "what": "F2-new, self-labelled added views: before; after",
+  "printed": "5.3; 5.0",
+  "source": "runs/v1-4XXA (room scans), v1-4XXA-plus2-est (+ 2 sweeps, own poses)",
+  "status": "ok",
+  "note": "mean of sweep medians; same definition gives F2-subj2 8.96 -> 7.85 (summary 9.0 -> 7.9)",
+  "value": [
+   5.285315294325226,
+   5.002025002190529
+  ],
+  "n": 155,
+  "new": "5.29; 5.00"
+ },
+ {
+  "id": "C1",
+  "where": "Table V; S4",
+  "what": "Odometry only, F2 mean (5 sets)",
+  "printed": "12.2",
+  "source": "runs/shape-final.json (classical-vo)",
+  "status": "ok",
+  "note": "",
+  "value": [
+   12.18763634616869
+  ],
+  "n": 5,
+  "new": "12.19"
+ },
+ {
+  "id": "C1A",
+  "where": "Table S4",
+  "what": "Odometry only, 4XXA",
+  "printed": "15.1",
+  "source": "runs/shape-final.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   15.093143947701467
+  ],
+  "n": 8,
+  "new": "15.09"
+ },
+ {
+  "id": "C1B",
+  "where": "Table S4",
+  "what": "Odometry only, 4XXB",
+  "printed": "11.3",
+  "source": "runs/shape-final.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   11.279490139946786
+  ],
+  "n": 4,
+  "new": "11.28"
+ },
+ {
+  "id": "C1C",
+  "where": "Table S4",
+  "what": "Odometry only, 4XXC",
+  "printed": "8.9",
+  "source": "runs/shape-final.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   8.894238395235977
+  ],
+  "n": 4,
+  "new": "8.89"
+ },
+ {
+  "id": "C1D",
+  "where": "Table S4",
+  "what": "Odometry only, 4XXD",
+  "printed": "12.7",
+  "source": "runs/shape-final.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   12.740170046503279
+  ],
+  "n": 6,
+  "new": "12.74"
+ },
+ {
+  "id": "C1E",
+  "where": "Table S4",
+  "what": "Odometry only, 4XXE",
+  "printed": "12.9",
+  "source": "runs/shape-final.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   12.931139201455942
+  ],
+  "n": 4,
+  "new": "12.93"
+ },
+ {
+  "id": "C1v",
+  "where": "supp l. 161",
+  "what": "Odometry only, F1-val; strict protocol",
+  "printed": "37.0; 9.8",
+  "source": "runs/shape-final.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   36.98017436989127,
+   9.766591207650107
+  ],
+  "n": 2,
+  "new": "36.98; 9.77"
+ },
+ {
+  "id": "C1t",
+  "where": "Table S4",
+  "what": "Odometry only, F1-test",
+  "printed": "9.4",
+  "source": "runs/shape-final.json",
+  "status": "ok",
+  "note": "Table V already prints 9.43",
+  "value": [
+   9.426434606773455
+  ],
+  "n": 5,
+  "new": "9.43"
+ },
+ {
+  "id": "C2",
+  "where": "Table V; S4",
+  "what": "Pose regression (anchors + odometry): F1-test; F2 per set and mean",
+  "printed": "8.5; 43.6; 30.0; 41.3; 57.8; 48.3; 44.2",
+  "source": "rgbd-us/note_RPR.md",
+  "status": "external",
+  "note": "medians from removed exports (note_RPR.md: 'the export was removed'); keep one decimal",
+  "value": null,
+  "n": null,
+  "new": ""
+ },
+ {
+  "id": "C3",
+  "where": "Table V; S4; l. 585",
+  "what": "Hybrid (SCR anchors + odometry, pose graph), F1-test",
+  "printed": "2.6",
+  "source": "runs/sys-v2r-3XX",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.5729350296499804
+  ],
+  "n": 5,
+  "new": "2.57"
+ },
+ {
+  "id": "C3A",
+  "where": "Table S4",
+  "what": "Hybrid, 4XXA",
+  "printed": "5.0",
+  "source": "runs/sys-v2r-4XXA",
+  "status": "ok",
+  "note": "",
+  "value": [
+   4.98658665783312
+  ],
+  "n": 8,
+  "new": "4.99"
+ },
+ {
+  "id": "C3B",
+  "where": "Table S4",
+  "what": "Hybrid, 4XXB",
+  "printed": "5.7",
+  "source": "runs/sys-v2r-4XXB",
+  "status": "ok",
+  "note": "",
+  "value": [
+   5.749424076179512
+  ],
+  "n": 4,
+  "new": "5.75"
+ },
+ {
+  "id": "C3C",
+  "where": "Table S4",
+  "what": "Hybrid, 4XXC",
+  "printed": "5.9",
+  "source": "runs/sys-v2r-4XXC",
+  "status": "ok",
+  "note": "",
+  "value": [
+   5.942030491786838
+  ],
+  "n": 4,
+  "new": "5.94"
+ },
+ {
+  "id": "C3D",
+  "where": "Table S4",
+  "what": "Hybrid, 4XXD",
+  "printed": "9.6",
+  "source": "runs/sys-v2r-4XXD",
+  "status": "ok",
+  "note": "",
+  "value": [
+   9.632281437973406
+  ],
+  "n": 6,
+  "new": "9.63"
+ },
+ {
+  "id": "C3E",
+  "where": "Table S4",
+  "what": "Hybrid, 4XXE",
+  "printed": "6.5",
+  "source": "runs/sys-v2r-4XXE",
+  "status": "ok",
+  "note": "",
+  "value": [
+   6.548062493465464
+  ],
+  "n": 4,
+  "new": "6.55"
+ },
+ {
+  "id": "C3m",
+  "where": "Table V; S4",
+  "what": "Hybrid, F2 mean",
+  "printed": "6.54",
+  "source": "runs/sys-v2r-4XX*",
+  "status": "DIFF",
+  "note": "mean of the 5 set means (6.56 over the 26 sweeps); the printed 6.54 is not reproduced by the current files",
+  "value": [
+   6.571677031447668
+  ],
+  "n": 5,
+  "new": "6.57"
+ },
+ {
+  "id": "C4",
+  "where": "l. 585, 587; supp l. 161, 163",
+  "what": "F1-val: hybrid; classical",
+  "printed": "4.2; 4.2",
+  "source": "runs/sys-v2r-2XX (no scrframes), sys-classical-final-2XX",
+  "status": "ok",
+  "note": "Table V has no F1-val column any more: decide whether the text keeps F1-val",
+  "value": [
+   4.239716689016435,
+   4.152945909879027
+  ],
+  "n": 2,
+  "new": "4.24; 4.15"
+ },
+ {
+  "id": "C5",
+  "where": "l. 450, 587; supp l. 91, 163",
+  "what": "Classical system, strict protocol",
+  "printed": "3.0",
+  "source": "runs/sys-classical-3XX-room301",
+  "status": "ok",
+  "note": "",
+  "value": [
+   2.978070827950605
+  ],
+  "n": 3,
+  "new": "2.98"
+ },
+ {
+  "id": "C5t",
+  "where": "Table S4; supp l. 163",
+  "what": "Classical system, F1-test",
+  "printed": "3.1",
+  "source": "runs/sys-classical-r-3XX",
+  "status": "ok",
+  "note": "Table V already prints 3.11",
+  "value": [
+   3.1195276981007773
+  ],
+  "n": 5,
+  "new": "3.12"
+ },
+ {
+  "id": "C5A",
+  "where": "Table S4, S5",
+  "what": "Classical system, 4XXA",
+  "printed": "4.2",
+  "source": "runs/sys-classical-r-4XXA",
+  "status": "ok",
+  "note": "",
+  "value": [
+   4.241316791695816
+  ],
+  "n": 8,
+  "new": "4.24"
+ },
+ {
+  "id": "C5B",
+  "where": "Table S4, S5",
+  "what": "Classical system, 4XXB",
+  "printed": "3.4",
+  "source": "runs/sys-classical-r-4XXB",
+  "status": "ok",
+  "note": "",
+  "value": [
+   3.4100325692674707
+  ],
+  "n": 4,
+  "new": "3.41"
+ },
+ {
+  "id": "C5C",
+  "where": "Table S4, S5",
+  "what": "Classical system, 4XXC",
+  "printed": "4.9",
+  "source": "runs/sys-classical-r-4XXC",
+  "status": "ok",
+  "note": "",
+  "value": [
+   4.899415428551832
+  ],
+  "n": 4,
+  "new": "4.90"
+ },
+ {
+  "id": "C5D",
+  "where": "Table S4, S5",
+  "what": "Classical system, 4XXD",
+  "printed": "6.3",
+  "source": "runs/sys-classical-r-4XXD",
+  "status": "ok",
+  "note": "",
+  "value": [
+   6.318551700990116
+  ],
+  "n": 6,
+  "new": "6.32"
+ },
+ {
+  "id": "C5E",
+  "where": "Table S4, S5",
+  "what": "Classical system, 4XXE",
+  "printed": "5.0",
+  "source": "runs/sys-classical-r-4XXE",
+  "status": "ok",
+  "note": "",
+  "value": [
+   4.952855114698394
+  ],
+  "n": 4,
+  "new": "4.95"
+ },
+ {
+  "id": "C7B",
+  "where": "Table S5",
+  "what": "Classical system, pooled scans, 4XXB",
+  "printed": "5.5",
+  "source": "runs/sys-classical-pool-4XXB",
+  "status": "ok",
+  "note": "",
+  "value": [
+   5.45734335872542
+  ],
+  "n": 4,
+  "new": "5.46"
+ },
+ {
+  "id": "C7C",
+  "where": "Table S5",
+  "what": "Classical system, pooled scans, 4XXC",
+  "printed": "21.1",
+  "source": "runs/sys-classical-pool-4XXC",
+  "status": "ok",
+  "note": "",
+  "value": [
+   21.065711251058683
+  ],
+  "n": 4,
+  "new": "21.07"
+ },
+ {
+  "id": "C7D",
+  "where": "Table S5",
+  "what": "Classical system, pooled scans, 4XXD",
+  "printed": "18.9",
+  "source": "runs/sys-classical-pool-4XXD",
+  "status": "ok",
+  "note": "",
+  "value": [
+   18.871630363906743
+  ],
+  "n": 6,
+  "new": "18.87"
+ },
+ {
+  "id": "C7E",
+  "where": "Table S5",
+  "what": "Classical system, pooled scans, 4XXE",
+  "printed": "10.2",
+  "source": "runs/sys-classical-pool-4XXE",
+  "status": "ok",
+  "note": "",
+  "value": [
+   10.177468618179176
+  ],
+  "n": 4,
+  "new": "10.18"
+ },
+ {
+  "id": "C6a",
+  "where": "l. 589; supp l. 225",
+  "what": "Li et al. reproduced on its own data (mean accumulated error)",
+  "printed": "21.4",
+  "source": "runs/li-repro-M2/li_repro_eval.json",
+  "status": "ok",
+  "note": "",
+  "value": [
+   21.36140849855211
+  ],
+  "n": 45,
+  "new": "21.36"
+ },
+ {
+  "id": "C6b",
+  "where": "l. 589; supp l. 225",
+  "what": "Li et al. published",
+  "printed": "22.8",
+  "source": "Li et al. 2024",
+  "status": "external",
+  "note": "published value; no second decimal exists",
+  "value": null,
+  "n": null,
+  "new": ""
+ },
+ {
+  "id": "D1",
+  "where": "l. 518; Table S3",
+  "what": "P-rearr1's map on P-rearr2 (8 sweeps)",
+  "printed": "40.7",
+  "source": "runs/track-v2map-5XXC-oldB",
+  "status": "ok",
+  "note": "",
+  "value": [
+   40.698301441029315
+  ],
+  "n": 8,
+  "new": "40.70"
+ },
+ {
+  "id": "D1b",
+  "where": "l. 518; Table S3",
+  "what": "P-ref's map on P-rearr2 (2 of 8 sweeps posed)",
+  "printed": "58.7",
+  "source": "runs/track-v2map-5XXC-oldA",
+  "status": "ok",
+  "note": "rewrite as '2 of 8 sweeps posed' (paper_runs.md 5.9)",
+  "value": [
+   58.719662354588124
+  ],
+  "n": 2,
+  "new": "58.72"
+ },
+ {
+  "id": "D2",
+  "where": "l. 518; Table S3",
+  "what": "P-rearr2's map on P-empty: mean; 90th percentile (mean of per-sweep p90)",
+  "printed": "13.6; 46.4",
+  "source": "runs/track-v2map-5XXE-oldC",
+  "status": "ok",
+  "note": "",
+  "value": [
+   13.611019607964966,
+   46.41621143321338
+  ],
+  "n": 4,
+  "new": "13.61; 46.42"
+ },
+ {
+  "id": "D3",
+  "where": "Fig. 6 caption (l. 523)",
+  "what": "Figure sweep run-517: own map; P-rearr1's map",
+  "printed": "3.6; 34.9",
+  "source": "runs/track-v2map-5XXC-exam, -oldB",
+  "status": "DIFF",
+  "note": "34.96 at 2 s (35.48 at 1 s): 34.9 was truncated",
+  "value": [
+   3.5822558246051233,
+   34.96081503455799
+  ],
+  "n": 1,
+  "new": "3.58; 34.96"
+ },
+ {
+  "id": "D4",
+  "where": "l. 531, 615; supp l. 241",
+  "what": "F2-arm sweep run-426, ORB-SLAM3 localisation only: run 1; run 2; run 3",
+  "printed": "81.5; 4.65; 28.2",
+  "source": "runs/paper_final/slam-4XXE-loc{,-r2,-r3}/slam_eval.json (2 s)",
+  "status": "DIFF",
+  "note": "the printed values are the original 1 s runs (runs/slam-4XXE-loc*: 81.54, 4.65, 28.24); at 2 s as everywhere else: see new value",
+  "value": [
+   81.58769948937267,
+   4.597650931345111,
+   25.396174772805733
+  ],
+  "n": 3,
+  "new": "81.59; 4.60; 25.40"
+ },
+ {
+  "id": "D5",
+  "where": "supp l. 241",
+  "what": "F2-arm set mean, ORB-SLAM3 localisation only: run 1; run 2; run 3",
+  "printed": "24.0; 5.0; 10.9",
+  "source": "same",
+  "status": "DIFF",
+  "note": "printed = 1 s originals (24.03, 5.00, 10.87)",
+  "value": [
+   23.99667844604288,
+   4.920352613546857,
+   10.152239976661642
+  ],
+  "n": 4,
+  "new": "24.00; 4.92; 10.15"
+ },
+ {
+  "id": "D6",
+  "where": "supp l. 241",
+  "what": "F2-arm, ORB-SLAM3 each frame relocalised: set mean (the text calls it the sweep)",
+  "printed": "5.03",
+  "source": "runs/paper_final/slam-4XXE-reloc/slam_eval.json",
+  "status": "ok",
+  "note": "5.03 is the set mean; the arm sweep run-426 itself gave 4.36 at 2 s (4.32 at 1 s): fix the wording",
+  "value": [
+   5.03365474008702
+  ],
+  "n": 4,
+  "new": "5.03"
+ },
+ {
+  "id": "D7",
+  "where": "l. 531, 610",
+  "what": "F2-arm sweep run-426, proposed system",
+  "printed": "6.9",
+  "source": "runs/track-v2map-4XXE",
+  "status": "DIFF",
+  "note": "6.97 at 2 s (6.92-6.97 at every window): 6.9 was truncated, not rounded",
+  "value": [
+   6.972352184177614
+  ],
+  "n": 1,
+  "new": "6.97"
+ },
+ {
+  "id": "E1",
+  "where": "l. 322",
+  "what": "Camera calibration, error at the ChArUco board corners",
+  "printed": "3.5",
+  "source": "calibration session (rgbd-us)",
+  "status": "external",
+  "note": "calibration result, not in runs/; keep, or add the second decimal from the calibration log",
+  "value": null,
+  "n": null,
+  "new": ""
+ }
+]
