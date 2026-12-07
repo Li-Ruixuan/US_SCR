@@ -1,6 +1,6 @@
 # US_SCR: working notes
 
-Status 7 Nov 2026; **update 2 Dec. 2026: paper numbers checked and oracle maps for every phantom set, see `paper_runs.md`** (RQ2, C0 and C8 below updated). Results: `summary.md`. Run index: `runs/README.md`. Setup and commands: `README.md`. Source project: `rgbd-us` (`note_RPR.md` there). The earlier, longer version of these notes (status tables, experiment log) is in git commit 870a144.
+Status 7 Nov 2026; **update 2 Dec. 2026: paper numbers checked and oracle maps for every phantom set, see `writing_handoff.md`** (RQ2, C0 and C8 below updated). Results: `summary.md`. Run index: `runs/README.md`. Setup and commands: `README.md`. Source project: `rgbd-us` (`note_RPR.md` there). The earlier, longer version of these notes (status tables, experiment log) is in git commit 870a144.
 
 ## 1. Objective, questions, claims (updated 3 Nov 2026)
 
@@ -13,7 +13,7 @@ Status 7 Nov 2026; **update 2 Dec. 2026: paper numbers checked and oracle maps f
 | | question | answer so far | evidence |
 |---|---|---|---|
 | RQ1 | Can a probe-mounted RGB-D camera and one learned model track freehand US with no tracker at any stage? | **Yes:** 3XX 2.34 mm at the US image, shape 1.72 mm (strict protocol 2.94); 4XX shape 2.69 mm, best of all systems; every frame mapped and tracked. 2XX validation is the exception (8.06 mm, poor map); 5XX (third session, phantom) 2.28 mm with a scan along the exam views | Results without a tracker, below |
-| RQ2 | What does removing the tracker cost? | 3XX about 0.5 mm (2.34 / 1.72 vs 1.85 / 1.57 with Polaris labels); 4XX nothing in shape (2.69 vs 3.17) but 1.4 mm in absolute placement (7.92 vs 6.48); 5XX with exam-view scans (2 Dec., 2 s, `paper_runs.md` 5.1): A 0.45 (2.26 vs 1.81), B 1.59 (4.41 vs 2.83), C 1.49 (3.09 vs 1.60), D −0.40 (2.19 vs 2.59), E 2.43 (5.86 vs 3.43); 5XX mean 3.56 vs 2.45 mm, shape 2.24 vs 1.98. **So 0.5 mm only on 5XX A and 3XX; mostly placement, not shape.** The network reproduces its labels, so the map is the bottleneck, not the network | below |
+| RQ2 | What does removing the tracker cost? | 3XX about 0.5 mm (2.34 / 1.72 vs 1.85 / 1.57 with Polaris labels); 4XX nothing in shape (2.69 vs 3.17) but 1.4 mm in absolute placement (7.92 vs 6.48); 5XX with exam-view scans (2 Dec., 2 s, `writing_handoff.md` item 5.1): A 0.45 (2.26 vs 1.81), B 1.59 (4.41 vs 2.83), C 1.49 (3.09 vs 1.60), D −0.40 (2.19 vs 2.59), E 2.43 (5.86 vs 3.43); 5XX mean 3.56 vs 2.45 mm, shape 2.24 vs 1.98. **So 0.5 mm only on 5XX A and 3XX; mostly placement, not shape.** The network reproduces its labels, so the map is the bottleneck, not the network | below |
 | RQ3 | Learned room coordinates vs the alternatives? | vs pose regression 8× better on anchors (strong); vs a classical SIFT pipeline on the same Polaris-posed map: better where the scan covers the sweeps, worse where not, shape better everywhere | Tables A–D |
 | RQ4 | What decides the accuracy? | room-scan coverage of the sweep viewpoints (5XX A, same sweeps: 2.28 vs 13.57 mm; with Polaris labels 1.85 vs 10.95), then the map quality (with ≥ 90 % coverage, error ≈ map camera error + 1 mm); without a tracker the map: each mapping component is needed (without loop closures 5.77 mm, without the camera calibration 11.49, without both and the graph 13.26, vs 2.34) | Tables C, F |
 | RQ5 | Do the US images help? | no (10 tests, Li et al. reproduced) | summary 6 |
@@ -30,7 +30,7 @@ Status 7 Nov 2026; **update 2 Dec. 2026: paper numbers checked and oracle maps f
 | C5 | Smoother tracking and better volume shape than classical | every split | strong / moderate | shape metric introduced after the 4XX gap |
 | C6 | The US images add nothing | 10 tests | strong (this setup) | |
 | C7 | Real time | 0.25 s delay = offline | moderate | replayed, not live |
-| C8 | Rescan after major changes; the inlier count flags an outdated map | 5XX: old map 4.23 after a large change, 13.6–58.7 after a very large one / emptied room (58.7: only 2 of 8 sweeps posed); median inliers 23–450 vs ≥ 1126 | moderate | one session, threshold not tuned; report the share passing the gate, not after smoothing (`paper_runs.md` 5.9) |
+| C8 | Rescan after major changes; the inlier count flags an outdated map | 5XX: old map 4.23 after a large change, 13.6–58.7 after a very large one / emptied room (58.7: only 2 of 8 sweeps posed); median inliers 23–450 vs ≥ 1126 | moderate | one session, threshold not tuned; report the share passing the gate, not after smoothing (`writing_handoff.md` 5.9) |
 
 **Not claimed:** one network trained end to end (one SCR network + exact geometry: Kabsch, ICP, pose graph; deliberate, pose regression failed; see "End to end?" below); as accurate as Polaris labels; better than classical in new sessions with short scans; generalisation to new rooms (trained per room by design); accuracy from any room scan (a scan that misses the exam views: 11–14 mm, even with Polaris labels); a fully Polaris-free workflow (the calibration). 
 

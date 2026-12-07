@@ -207,7 +207,7 @@ Options of `anchoring.py evaluate`: `--start anchor` (no ground-truth pose at th
 
 Every number in `summary.md` names its run folder in `runs/`; `runs/README.md` explains the files, and each folder's `config.json` / `map.json` / `scr_track.json` records the command's settings. Training is not bit-exact across machines (cuDNN), so a retrained model lands within the seed spread (3XX 1.85–2.12 mm over three seeds); tracking a given checkpoint is deterministic (RANSAC seeded per frame).
 
-**Paper numbers (2 s window, final code).** `paper_runs.md` lists every number of the paper's experiments with its run folder. The commands below run from the repo root:
+**Paper numbers (2 s window, final code).** `writing_handoff.md` (section 4) lists every number of the paper's experiments with its run folder, and is the single file for revising the paper. The commands below run from the repo root:
 - `python tools/paper/paper_runs.py --check` recomputes all of them and writes `runs/paper/check/check.md`.
 - `python tools/paper/paper_runs.py --run oracle-phantom` trains and tracks the oracle maps of the phantom sets into `runs/paper/`.
 - `python tools/paper/run_ablations.py` runs the F1-test ablations.

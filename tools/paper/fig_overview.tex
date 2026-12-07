@@ -19,6 +19,7 @@
 \definecolor{scan}{HTML}{9ECAE1}      % room-scan poses
 \definecolor{sweep}{HTML}{08306B}     % sweep poses
 
+\newcommand{\Tf}[2]{{}^{#1}\mathbf{T}_{#2}}  % as in main.tex
 \newcommand{\thumb}[4]{% file, width, height, fallback (schematic icon box)
   \IfFileExists{#1}{\includegraphics[width=#2,height=#3]{#1}}{#4}}
 
@@ -95,15 +96,11 @@
   \node[anchor=north west, inner sep=0] at (0.05,6.05) {\textbf{(a)}\enspace Before the examination --- once per room};
 
   % (1) probe with the RGB-D camera, moved in the air along the sweep paths
-  \begin{scope}[shift={(1.05,3.55)}, rotate=-15]
-    \draw[line width=0.6pt, fill=black!8, rounded corners=2pt] (-0.22,-0.75) rectangle (0.22,0.55);   % handle
-    \draw[line width=0.6pt, fill=black!25] (-0.30,-0.95) rectangle (0.30,-0.75);                       % transducer face
-    \draw[line width=0.6pt, fill=white, rounded corners=1pt] (0.22,0.0) rectangle (0.62,0.32);         % camera
-    \draw[line width=0.5pt] (0.47,0.16) circle (0.07);
-  \end{scope}
+  % probe with the RGB-D camera (tools/paper/thumbs/probe.png, 407 x 678 px, transparent)
+  \node[inner sep=0] at (1.15,3.5) {\includegraphics[height=2.3cm]{thumbs/probe.png}};
   \draw[darr, scan!70!black] (0.25,2.45) .. controls (0.6,2.0) and (1.5,2.0) .. (1.95,2.45);
   \draw[darr, scan!70!black] (0.30,4.75) .. controls (0.8,5.15) and (1.5,5.1) .. (1.95,4.65);
-  \node[small, align=center, anchor=north] at (1.1,2.05) {room scan, 1--2\,min,\\along the exam views};
+  \node[small, align=center, anchor=north] at (1.2,2.0) {RGB-D room scan,\\60--90\,s, along\\the exam views};
 
   % (2) self-mapping: camera frusta along a path, one loop closure
   \node[geobox, minimum width=2.05cm, minimum height=2.65cm] (map) at (3.45,3.35) {};
@@ -117,11 +114,11 @@
   \node[small, align=center, text=black!70] at (3.25,3.45) {loop\\closure};
 
   % (3) training on own labels
-  \node[geobox, minimum width=1.7cm, minimum height=1.35cm] (train) at (5.6,3.35)
-    {Train $f_\theta$ on\\own labels\\$Y_k(\mathbf{u})$};
+  \node[geobox, minimum width=1.7cm, minimum height=1.35cm] (train) at (5.9,3.35)
+    {Train $f_\theta$ on\\own labels\\$\mathbf{y}_k(\mathbf{u})$};
 
   % (4) learned room model
-  \begin{scope}[shift={(7.35,3.55)}]
+  \begin{scope}[shift={(7.6,3.55)}]
     \draw[learn, line width=0.7pt, fill=learn!15] (-0.55,0.35) -- (-0.05,0.18) -- (-0.05,-0.18) -- (-0.55,-0.35) -- cycle;
     \draw[learn, line width=0.7pt, fill=learn!35] (0.0,0.18) rectangle (0.25,-0.18);
     \draw[learn, line width=0.7pt, fill=learn!35] (0.3,0.18) rectangle (0.55,-0.18);
@@ -129,11 +126,12 @@
                         -0.38/-0.92, -0.05/-0.95, 0.25/-0.98, 0.5/-0.9, -0.22/-0.58, 0.08/-0.56, 0.38/-0.6}
       \fill[learn!70] (\px,\py) circle (0.028);
   \end{scope}
-  \node[small, align=center, anchor=north] at (7.35,2.45) {learned room\\model $f_\theta$};
+  \node[small, align=center, anchor=north] at (7.6,2.45) {learned room\\model $f_\theta$};
 
   \draw[arr] (2.05,3.35) -- (map.west);
   \draw[arr] (map.east) -- (train.west);
-  \draw[arr] (train.east) -- (6.75,3.55);
+  \node[small, anchor=south, inner sep=1pt] at ($(map.east)!0.5!(train.west)$) {$\{\mathbf{T}_k\}$};
+  \draw[arr] (train.east) -- (7.0,3.55);
 
   % ============================================================ (b) during the examination
   \node[anchor=north west, inner sep=0] at (8.45,6.05) {\textbf{(b)}\enspace During the examination --- every frame};
@@ -146,9 +144,9 @@
 
   \node[learnbox, minimum width=0.85cm, minimum height=0.75cm] (net) at (10.75,4.19) {$f_\theta$};
   \node[inner sep=0] (coords) at (12.55,4.19) {\thumb{thumbs/thumb_coords.png}{1.55cm}{0.872cm}{\usebox{\iconcoords}}};
-  \node[small, anchor=south, align=center] at (coords.north) {room coordinate\\per cell};
+  \node[small, anchor=south, align=center] at (coords.north) {room points\\$\hat{\mathbf{Y}}_t$, one per cell};
   \node[geobox, minimum width=1.75cm, minimum height=0.85cm] (kabsch) at (14.95,4.19) {Kabsch RANSAC\\with depth};
-  \node (That) at (16.6,4.19) {$\hat T_t$};
+  \node (That) at (16.75,4.19) {$(\hat{\mathbf{T}}_t,\,n_t)$};
 
   \draw[arr] (rgb.east) -- (net.west);
   \draw[arr] (net.east) -- (coords.west);
@@ -158,21 +156,24 @@
 
   % row 2 (right to left): smoothing -> US image pose -> compounding
   \node[geobox, minimum width=1.6cm, minimum height=0.75cm] (smooth) at (16.6,1.65) {Temporal\\smoothing};
-  \node (Tbar) at (14.75,1.65) {$\bar T_t$};
-  \node[geobox, minimum width=1.2cm, minimum height=0.75cm] (calib) at (13.35,1.65) {$\times\, X\,T^{C}_{U}\,S$};
-  \node[align=center] (Tus) at (11.75,1.65) {$T^{W}_{U}(t)$\\[-1pt]{\fontsize{6.5}{7.5}\selectfont US image pose}};
+  \node (Tbar) at (15.0,1.65) {$\bar{\mathbf{T}}_t$};
+  \node[geobox, minimum width=0.95cm, minimum height=0.75cm] (calib) at (13.85,1.65) {$\times\,\Tf{C}{U}$};
+  \node[align=center] (Tus) at (12.55,1.65) {$\Tf{W}{U}(t)$\\[-1pt]{\fontsize{6.5}{7.5}\selectfont US image pose}};
+  \node[geobox, minimum width=1.45cm, minimum height=0.75cm] (comp) at (10.75,1.65)
+    {Compounding\\[-1pt]$\Tf{W}{U}(t)\,\mathbf{S}$};
   % small compounded volume
-  \begin{scope}[shift={(9.65,1.42)}]
+  \begin{scope}[shift={(9.05,1.42)}]
     \foreach \i in {0,...,5}{
       \draw[sweep, line width=0.4pt, fill=black!6] ($(-0.45,-0.35)+(\i*0.11,\i*0.05)$) -- ++(0,0.55) -- ++(0.35,0.12) -- ++(0,-0.55) -- cycle;}
   \end{scope}
-  \node[small, anchor=north] at (9.85,0.98) {3D compounding};
+  \node[small, anchor=north] at (9.1,0.98) {3D US volume};
 
-  \draw[arr] (That.south) -- (smooth.north);
+  \draw[arr] (That.south -| smooth.north) -- (smooth.north);
   \draw[arr] (smooth.west) -- (Tbar.east);
   \draw[arr] (Tbar.west) -- (calib.east);
   \draw[arr] (calib.west) -- (Tus.east);
-  \draw[arr] (Tus.west) -- (10.35,1.65);
+  \draw[arr] (Tus.west) -- (comp.east);
+  \draw[arr] (comp.west) -- (9.55,1.65);
 
   \node[small, anchor=south east, font=\fontsize{7}{8.2}\selectfont\itshape, text=black!75] at (18.1,0.12)
     {no tracker, no odometry, no keypoints};
@@ -197,10 +198,11 @@
   \draw[learn, line width=0.7pt, fill=learn!15] (2.15,-1.05) -- (3.75,-1.4) -- (3.75,-2.1) -- (2.15,-2.45) -- cycle;
   \node[align=center, font=\fontsize{6.5}{7.5}\selectfont] at (2.92,-1.75) {EfficientNet-B0\\blocks 0--5\\ImageNet init.};
   \draw[arr] (rgbk.east) -- (2.15,-1.75);
+  \node[small, anchor=north, text=learn!80!black] at (2.95,-2.42) {encoder $E_\phi$};
 
   % features
-  \node[draw=learn, fill=learn!25, line width=0.6pt, inner sep=2pt, minimum width=2.05cm, font=\fontsize{6.5}{7.5}\selectfont] (f8) at (5.05,-1.32) {$F_{8}$: $40\times45\times80$};
-  \node[draw=learn, fill=learn!25, line width=0.6pt, inner sep=2pt, minimum width=2.05cm, font=\fontsize{6.5}{7.5}\selectfont] (f16) at (5.05,-2.18) {$F_{16}$: $112\times23\times40$, $\uparrow$};
+  \node[draw=learn, fill=learn!25, line width=0.6pt, inner sep=2pt, minimum width=2.05cm, font=\fontsize{6.5}{7.5}\selectfont] (f8) at (5.05,-1.32) {$\mathbf{F}_{8}$: $45\times80\times40$};
+  \node[draw=learn, fill=learn!25, line width=0.6pt, inner sep=2pt, minimum width=2.05cm, font=\fontsize{6.5}{7.5}\selectfont] (f16) at (5.05,-2.18) {$\mathbf{F}_{16}$: $23\times40\times112$, $\uparrow$};
   \draw[arr] (3.75,-1.5) -- (f8.west |- 0,-1.5) ;
   \draw[arr] (3.75,-2.0) -- (f16.west |- 0,-2.0);
   \node[draw=learn, line width=0.6pt, fill=white, circle, inner sep=0.5pt, font=\fontsize{6.5}{7.5}\selectfont] (cat) at (6.6,-1.75) {c};
@@ -215,31 +217,34 @@
     \draw[learn!80!black, line width=0.4pt, -{Stealth[length=1mm,width=0.8mm]}] (\x-0.05,-1.25) to[bend left=55] (\x+0.41,-1.25);}
   \fill[learn!35, draw=learn, line width=0.5pt] (9.75,-1.95) rectangle ++(0.16,0.4);
   \draw[arr] (cat.east) -- (7.05,-1.75);
-  \node[small, anchor=north, align=center, font=\fontsize{6.5}{7.5}\selectfont] at (8.3,-2.3) {concatenated (152 ch.), head: $1\times1$ convs, $152{\to}512$,\\4 residual blocks, $512{\to}3$; 3.0\,M parameters};
+  \node[small, anchor=north, align=center, font=\fontsize{6.5}{7.5}\selectfont] at (8.3,-2.3) {concatenated (152 ch.), head $H_\psi$: $1\times1$ convs, $152{\to}512$,\\4 residual blocks, $512{\to}3$; 3.0\,M parameters};
 
   % output
   \node[inner sep=0, anchor=west] (yk) at (10.4,-1.75) {\thumb{thumbs/thumb_coords.png}{1.55cm}{0.872cm}{\usebox{\iconcoords}}};
-  \node[small, anchor=south] at (yk.north) {$\hat{Y}_k$: room coordinates};
+  \node[small, anchor=south] at (yk.north) {$\hat{\mathbf{Y}}_k$: room points};
   \draw[arr] (9.91,-1.75) -- (yk.west);
 
   % loss
   \node[geobox, minimum width=3.7cm, minimum height=0.85cm] (loss) at (15.2,-1.75)
-    {$\mathcal{L}=\frac{1}{|\mathcal{M}|}\sum_{(k,\mathbf{u})\in\mathcal{M}}\big\|\hat{Y}_k(\mathbf{u})-Y_k(\mathbf{u})\big\|_2$};
+    {$\mathcal{L}=\frac{1}{|\mathcal{M}|}\sum_{(k,\mathbf{u})\in\mathcal{M}}\big\|\hat{\mathbf{y}}_k(\mathbf{u})-\mathbf{y}_k(\mathbf{u})\big\|_2$};
   \draw[arr] (yk.east) -- (loss.west);
 
   % labels from depth and self-mapped poses
   \node[inner sep=0, anchor=west] (dk) at (10.4,-3.3) {\thumb{thumbs/thumb_depth.png}{1.55cm}{0.872cm}{\usebox{\icondepth}}};
   \node[small, anchor=east] at (dk.west) {depth $D_k$};
   \node[geobox, minimum width=3.7cm] (lab) at (15.2,-3.3)
-    {label $Y_k(\mathbf{u})=T_k\,\pi^{-1}(\mathbf{u},D_k(\mathbf{u}))$\\[-1pt]{\fontsize{6.5}{7.5}\selectfont depth 0.1--2\,m, not on a depth edge}};
+    {label $\mathbf{y}_k(\mathbf{u})=\mathbf{T}_k\,\pi^{-1}(\mathbf{u},D_k(\mathbf{u}))$\\[-1pt]{\fontsize{6.5}{7.5}\selectfont depth 0.1--2\,m, not on a depth edge}};
   \draw[arr] (dk.east) -- (lab.west);
   \draw[arr] (lab.north) -- (loss.south);
-  \node[small, align=center] (tk) at (17.75,-2.45) {$T_k$\\from (a)};
+  \node[small, align=center] (tk) at (17.75,-2.45) {$\mathbf{T}_k$\\from (a)};
   \draw[arr] (tk.south) |- (lab.east);
 
   % gradient, training only
-  \draw[darr, learn!80!black] (loss.north) |- (2.92,-0.68) -- (2.92,-1.2);
-  \node[small, anchor=south, text=learn!80!black] at (12.6,-0.66) {training only: $\nabla_\theta\mathcal{L}$, AdamW, 120 epochs};
+  % the gradient reaches all of theta = (phi, psi): a bracket over the encoder E_phi and the head H_psi
+  \draw[learn!80!black, line width=0.6pt] (2.15,-1.0) -- (2.15,-0.88) -- (9.91,-0.88) -- (9.91,-1.0);
+  \node[small, anchor=south, text=learn!80!black, inner sep=1pt] at (3.4,-0.88) {$\theta=(\phi,\psi)$};
+  \draw[darr, learn!80!black] (loss.north) |- (6.0,-0.62) -- (6.0,-0.88);
+  \node[small, anchor=south, text=learn!80!black] at (12.6,-0.6) {training only: $\nabla_\theta\mathcal{L}$, AdamW};
 
 \end{tikzpicture}
 \end{document}

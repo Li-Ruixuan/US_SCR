@@ -52,10 +52,12 @@
 \title{Freehand 3D Ultrasound Without an External Tracker: Probe-Mounted RGB-D Tracking by Self-Mapped Scene Coordinate Regression}
 
 \author{Ruixuan~Li, Carlos {Rodriguez‐Guerrero}, Yipeng~Hu$^\star$, and Emmanuel~{Vander Poorten}$^\star$%
-\thanks{R. Li, C. {Rodriguez‐Guerrero} and E. {Vander Poorten} are with the Robot-Assisted Surgery group, KU Leuven, Leuven, Belgium (e-mail: ruixuan.li@kuleuven.be).}%
+\thanks{R. Li, C. {Rodriguez‐Guerrero} and E. {Vander Poorten} are with the Robot-Assisted Surgery group, KU Leuven, Leuven, Belgium.}
 \thanks{Y. Hu is with the Dept of Med Phys \& Biomedical Eng, UCL, London, UK}
+\thanks{corresponding e-mail: ruixuan.li@kuleuven.be.}%
 \thanks{$^\star$ The authors contribute equally.}
-\thanks{This project received funding from Prof. R. Snoeys Foundation, KU Leuven. This project aslo received funding from FWO projects 12A8N26N and V444626N.}}
+\thanks{This project received funding from Prof. R. Snoeys Foundation, KU Leuven. This project aslo received funding from Flemish Research Foundation under grant agreement NO.12A8N26N and NO.V444626N.}}
+
 
 \maketitle
 
@@ -87,8 +89,8 @@ Busam et al.\ \cite{busam2018insideout} mounted an RGB-D camera on a transrectal
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig_overview.pdf}
-  \caption{System overview. (a)~Before the examination: the room scan is self-mapped (Algorithm~\ref{alg:mapping}) and the network is trained on the resulting labels. (b)~During the examination: per-frame scene coordinates, Kabsch RANSAC with the measured depth, temporal smoothing and the probe calibration give the pose of the US image. (c)~Network, labels and loss (Eqs.~\eqref{eq:features}--\eqref{eq:loss}).}
+  \includegraphics[width=\textwidth]{fig_overview.png}
+  \caption{System overview and network architecture. (a)~Before the examination: the room scan is self-mapped and the network is trained on the resulting labels. (b)~During the examination: per-frame scene coordinates, Kabsch RANSAC with the measured depth, temporal smoothing and the probe calibration give the pose of the US image. (c)~Network, labels and loss.}
   \label{fig:overview}
 \end{figure*}
 
@@ -110,58 +112,57 @@ The rest of the paper is organised as follows. Section~\ref{sec:method} presents
 \section{Method}
 \label{sec:method}
 %======================================================================
-The proposed system has four components as shown in Fig.~\ref{fig:overview}. The scene coordinate network stores the room and predicts, for every image cell, the room point that the cell sees. The geometric solver computes the camera pose of a frame from these predictions and the measured depth. Self-mapping estimates the room-scan poses that label the network, without a tracker. Temporal smoothing and compounding turn the per-frame poses into a 3D US volume. Self-mapping and training run once per room; the network, the solver and the smoothing then run on every sweep frame.
-
+The proposed system has four components as shown in Fig.~\ref{fig:overview}. The scene coordinate network stores the room and predicts, for every image cell, the room point that the cell sees. The geometric solver computes the camera pose of a frame from these predictions and the measured depth. Self-mapping estimates the room-scan poses that label the network, without a tracker. Temporal smoothing and compounding turn the per-frame poses into a 3D US volume. Self-mapping and training run once per room. Localisation, smoothing and compounding run on every sweep.
 
 \subsection{Problem Statement and Notation}
 \label{sec:notation}
-The RGB-D camera is rigidly mounted on the US probe and faces the room as shown in Fig.~\ref{fig:overview}b. Before the examination, the operator records a \emph{room scan}, a set of $N$ RGB-D frames $\{(I_k,D_k)\}_{k=1}^{N}$, preferably along the planned sweep paths. During the examination, the operator records sweeps, with frames $(I_t,D_t)$ indexed by $t$. Each camera frame consists of a colour image $I$ and a depth image $D$ aligned to it, and $\mathbf{K}$ denotes the colour intrinsics.
+The RGB-D camera is rigidly mounted on the US probe and faces the room (Fig.~\ref{fig:overview}b). A RGB-D camera frame consists of a colour image $I\in[0,1]^{H\times W\times3}$ and a depth image $D\in\mathbb{R}^{H\times W}$ that is registered to it. A pixel position is $\mathbf{u}=(u,v)$ in $I$. The matrix $\mathbf{K}\in\mathbb{R}^{3\times3}$ holds the focal lengths and the principal point of the colour camera. Before the examination, the operator records a room scan of $N$ RGB-D camera frames $(I_k,D_k)$, $k=1,\dots,N$, preferably along the planned sweep paths. During the examination, the operator records sweeps, whose camera frames $(I_t,D_t)$ are indexed by $t$.  
 
-The accuracy of the approach rests on two assumptions. (i)~Most of the room surfaces seen by the camera are unchanged between the room scan and the sweeps. (ii)~The sweep views lie close to views of the room scan, because the network is trained only on those views. The camera mount is further assumed to stay rigid across sessions, and the room to contain enough depth structure for iterative closest point (ICP) registration.
+The accuracy of the approach rests on two assumptions. (i)~Most of the room surfaces seen by the camera are unchanged between the room scan and the sweeps. (ii)~The sweep views lie close to views of the room scan. The camera mount is further assumed to stay rigid across sessions, and the room to contain enough depth structure for iterative closest point (ICP) registration.
 
-The transformation $\Tf{A}{B}\in SE(3)$ denotes the frame $\{B\}$ with respect to the frame $\{A\}$. The pose of the US image frame $\{U\}$ in the map frame $\{W\}$, which is defined by the seed frame of self-mapping, is
+The transformation $\Tf{A}{B}$ is the pose of the coordinate frame $\{B\}$ in the coordinate frame $\{A\}$. The optical tracker measures the pose of the marker $\{M\}$ on the probe in the tracker frame $\{O\}$. The RGB-D camera frame is $\{C\}$, in which the depth image is registered to the colour image with the intrinsics $\mathbf{K}$. The map frame $\{W\}$ is fixed to the room and defined by the seed frame of self-mapping. The pose of the US image frame $\{U\}$ in the map is
 \begin{equation}
-  \Tf{W}{U}(t)=\Tf{W}{C}(t)\,\Tcorr\,\Tf{\Ch}{U} ,
+  \Tf{W}{U}(t)=\Tf{W}{C}(t)\,\Tf{C}{U} ,
   \label{eq:chain}
 \end{equation}
-where $\Tf{W}{C}(t)$ is the estimated pose of the camera frame $\{C\}$. The camera correction $\Tcorr$ is a fixed transformation to $\{C\}$ from the camera frame $\{\Ch\}$ implied by the hand--eye calibration, and it makes the self-made map consistent with the probe calibration. The camera-to-image calibration $\Tf{\Ch}{U}=(\Tf{M}{\Ch})^{-1}\,\Tf{M}{U}$ is composed of the hand--eye calibration $\Tf{M}{\Ch}$ and the US calibration $\Tf{M}{U}$, both relative to the marker frame $\{M\}$ on the probe. The matrix $\mathbf{S}=\mathrm{diag}(s,s,1,1)$ maps the homogeneous pixel coordinates of the US image to millimetres in $\{U\}$, with the pixel spacing $s$.  
+where $\Tf{W}{C}(t)$ is the camera pose estimated by the proposed system and $\Tf{C}{U}=(\Tf{M}{C})^{-1}\,\Tf{M}{U}$ is the camera-to-image calibration. It combines the hand--eye calibration $\Tf{M}{C}$ with the US calibration $\Tf{M}{U}$, both relative to $\{M\}$. The matrix $\mathbf{S}=\mathrm{diag}(s,s,1,1)$ converts a pixel position of the US image to millimetres in US frame $\{U\}$, with the pixel spacing $s$.
 
-The colour image is divided into a regular grid of square cells, with centres $\mathbf{u}$; a cell with depth $d$ is back-projected into $\{C\}$ by $\pi^{-1}(\mathbf{u},d)=d\,\mathbf{K}^{-1}[\mathbf{u}^\top,1]^\top$.  The poses $\mathbf{T}_k=\Tf{W}{C}(k)$ of the room-scan frames are unknown. The aim is to learn, from the room scan alone, a network $f_\theta$ and the poses $\{\mathbf{T}_k\}$, such that the camera pose of every sweep frame can be computed from that frame only,
+The colour image is divided into a regular grid of square cells of $16\times16$ pixels, with centres $\mathbf{u}$. A cell with depth $d$ is back-projected into $\{C\}$ by $\pi^{-1}(\mathbf{u},d)=d\,\mathbf{K}^{-1}[\mathbf{u}^\top,1]^\top$. The aim is to learn, from the room scan alone, a network $f_\theta$ and the poses $\{\mathbf{T}_k\}$, such that the camera pose of every sweep frame can be computed from that frame only,
 \begin{equation}
-  \big(\Tf{W}{C}(t),\,n_t\big)=g\big(f_\theta(I_t),\,D_t\big),
+  \big(\hat{\mathbf{T}}_t,\,n_t\big)=g\big(f_\theta(I_t),\,D_t\big),
   \label{eq:problem}
 \end{equation}
-where $g$ is a fixed geometric solver and $n_t$ the inlier count of the pose. The pose of a frame therefore depends neither on earlier frames nor on a tracker.
+where $g$ is a fixed geometric solver, $\hat{\mathbf{T}}_t$ the estimate of $\Tf{W}{C}$ and $n_t$ the inlier count of the pose.  
 
 
 \subsection{Scene Coordinate Network}
 \label{sec:network}
-A learned room model can give the pose in two other ways, by regressing the pose directly from the image, or by matching keypoints against a stored map. A pose-regression network compresses the whole image into one pose, so it cannot discard image regions that have changed, such as a hand in view \cite{sattler2019}. A keypoint map must be stored and matched for every frame. SCR keeps an exact geometric solver and learns only the correspondences, so that every cell gives its own 2D--3D correspondence and RANSAC can discard the cells that disagree. The network is then the map of the room; no point cloud or keyframe database is kept.
+A learned room model can give the pose in two other ways, by regressing the pose directly from the image, or by matching keypoints against a stored map. A pose-regression network maps the whole image to one pose and is less accurate than geometry-based methods \cite{sattler2019}. It cannot discard an image region that has changed, such as a hand in view. A keypoint map must be stored and matched for every frame. SCR keeps an exact geometric solver and learns only the correspondences, so that every cell gives its own 2D--3D correspondence and RANSAC can discard the cells that disagree. The network is then the map of the room; no point cloud or keyframe database is kept.
 
-The network $f_\theta$, with $\theta=(\phi,\psi)$, consists of an encoder $E_\phi$ and a head $H_\psi$ (Fig.~\ref{fig:overview}c). The encoder is an ImageNet-pretrained EfficientNet-B0 \cite{tan2019efficientnet}, applied to the colour image resized to $360\times640$ and normalised with the ImageNet mean and standard deviation. It gives two feature maps $(\mathbf{F}_8,\mathbf{F}_{16})=E_\phi(I)$. The map $\mathbf{F}_8\in\mathbb{R}^{h_c\times w_c\times40}$ at stride 8 matches the cell grid of $h_c\times w_c=45\times80$ cells, each of $16\times16$ pixels of the full-resolution colour image. The map $\mathbf{F}_{16}$ at stride 16 has 112 channels and describes a larger image region around each cell. $\mathbf{F}_{16}$ is upsampled to the stride-8 grid by $\mathrm{Up}(\cdot)$, and the two are concatenated,
+The network $f_\theta$, with $\theta=(\phi,\psi)$, consists of an encoder $E_\phi$ and a head $H_\psi$ as shown in Fig.~\ref{fig:overview}c. The encoder is an ImageNet-pretrained EfficientNet-B0 \cite{tan2019efficientnet}, applied to the colour image resized to $360\times640$ and normalised with the ImageNet mean and standard deviation. It gives two feature maps $(\mathbf{F}_8,\mathbf{F}_{16})=E_\phi(I)$. The map $\mathbf{F}_8\in\mathbb{R}^{h_c\times w_c\times40}$ at stride 8 matches the cell grid of $h_c\times w_c=45\times80$ cells, each of $16\times16$ pixels of the full-resolution colour image. The map $\mathbf{F}_{16}$ at stride 16 has 112 channels and describes a larger image region around each cell. $\mathbf{F}_{16}$ is upsampled to the stride-8 grid by $\mathrm{Up}(\cdot)$, and the two are concatenated,
 \begin{equation}
   \mathbf{F}=\big[\mathbf{F}_8,\ \mathrm{Up}(\mathbf{F}_{16})\big]\in\mathbb{R}^{h_c\times w_c\times152}.
   \label{eq:features}
 \end{equation}
-The head $H_\psi$ consists of $1\times1$ convolutions (152 to 512 channels, four residual blocks, 512 to 3 channels). A $1\times1$ convolution acts on each cell separately, so $H_\psi$ is one small multilayer perceptron applied to the feature vector of every cell; the context of a cell enters only through $\mathbf{F}$. The head predicts in metres relative to a fixed scene centre $\mathbf{c}$, the mean camera position of the training frames, so that its raw outputs are of order one for a room a few metres across. In millimetres, the predicted room points are, with $\mathbf{c}$ added to every cell,
+The head $H_\psi$ consists of $1\times1$ convolutions with 152 to 512 channels, four residual blocks, 512 to 3 channels. A $1\times1$ convolution acts on each cell separately, so $H_\psi$ is one small multilayer perceptron applied to the feature vector of every cell; the context of a cell enters only through $\mathbf{F}$. The head predicts in metres relative to the scene mean $\mathbf{c}\in\mathbb{R}^3$, the mean camera position of the room-scan poses in $\{W\}$, so that its raw outputs are of order one for a room a few metres across. In millimetres, the predicted room points are, with $\mathbf{c}$ added to every cell,
 \begin{equation}
   \hat{\mathbf{Y}}=f_\theta(I)=\mathbf{c}+10^{3}\,H_\psi(\mathbf{F})\in\mathbb{R}^{h_c\times w_c\times3},
   \label{eq:network}
 \end{equation}
-with $\hat{\mathbf{y}}(\mathbf{u})\in\mathbb{R}^3$ the entry of cell $\mathbf{u}$, i.e.\ the point of the room surface, in $\{W\}$, that this cell sees. One image thus gives up to $h_cw_c=3600$ correspondences for the solver $g$. The encoder is fine-tuned together with the head at a lower learning rate as summarized in Table~\ref{tab:params}. The head starts from PyTorch's default initialisation and runs in single precision; the encoder runs in mixed precision.
+with $\hat{\mathbf{y}}(\mathbf{u})\in\mathbb{R}^3$ the entry of cell $\mathbf{u}$, i.e.\ the point of the room surface, in $\{W\}$, that this cell sees. One image thus gives up to $h_cw_c=3600$ correspondences for the solver $g$. The head starts from PyTorch's default initialisation and runs in single precision; the encoder runs in mixed precision.
 
 The underlying assumption is that the features of a cell identify the room surface it sees well enough for the head to map them to one room point. This holds for views similar to the training views, but not necessarily for new viewpoints, which is why assumption~(ii) matters. The network takes RGB only; depth enters the labels and the solver $g$, but not the network input.
 
 \subsection{Training Labels and Loss}
 \label{sec:training}
-\subsubsection{Labels} Training needs, for every room-scan frame, the room point that each cell sees. Given the pose $\mathbf{T}_k$, this point follows from the measured depth by back-projecting the cell into $\{C\}$ and transforming it into $\{W\}$,
+\subsubsection{Labels} Training needs the room point that each cell sees for every room-scan frame. Given the pose $\mathbf{T}_k$, this point follows from the measured depth by back-projecting the cell into RGB-D camera frame $\{C\}$ and transforming it into map frame $\{W\}$,
 \begin{equation}
   \mathbf{y}_k(\mathbf{u})=\mathbf{T}_k\,\pi^{-1}\big(\mathbf{u},D_k(\mathbf{u})\big).
   \label{eq:label}
 \end{equation}
-The poses $\mathbf{T}_k$ come from self-mapping; with tracker poses instead, the same procedure gives the \emph{oracle map} used in the experiments. An error of $\mathbf{T}_k$ moves all labels of frame $k$ together, so the network can be no more accurate than the room-scan poses it is trained on.
+The poses $\mathbf{T}_k$ come from self-mapping, which gives the self-made map. With the tracker poses of the room scan instead, the same procedure gives the oracle map, which serves in the experiments as the reference that isolates the cost of self-mapping.
 
-A cell is labelled only if $0.1\,\mathrm{m}<D_k(\mathbf{u})<2$\,m and no neighbouring cell is more than 6\,\% nearer or farther, because at a depth edge the depth of a cell mixes two surfaces and would give a point in free space. Cells without a valid label are left out of the loss. The network still predicts a point for them, but at test time only cells with depth are used.
+A cell is labelled only if $0.1\,\mathrm{m}<D_k(\mathbf{u})<2$\,m and no neighbouring cell is more than 6\,\% nearer or farther. Cells without a valid label are left out of the loss. The network still predicts a point for them, but at test time only cells with depth are used.
 
 \subsubsection{Loss} The loss is the mean Euclidean distance over the labelled cells $\mathcal{M}$ of a batch,
 \begin{equation}
@@ -170,7 +171,7 @@ A cell is labelled only if $0.1\,\mathrm{m}<D_k(\mathbf{u})<2$\,m and no neighbo
 \end{equation}
 with $\hat{\mathbf{y}}_k(\mathbf{u})$ the prediction of Eq.~\eqref{eq:network} for image $I_k$. The distance is not squared, so that its gradient keeps the same magnitude as the error approaches the millimetre scale and wrong labels that remain have less influence than with a squared error.
 
-\subsubsection{Training} One network is trained per room on all its room-scan frames, so a new room requires a new room scan. Training uses AdamW with a linear warm-up, a constant learning rate and a cosine decay to zero, and the augmentation is photometric only (Table~\ref{tab:params}). One epoch passes once over all room-scan frames in random order. Self-mapping uses the same loss and settings with a fixed number of steps per round, and one network is trained on through all rounds. The final network is trained from scratch, starting from the ImageNet encoder, on the labels of the optimised poses.
+\subsubsection{Training} One network is trained per room on all its room-scan frames, so a new room requires a new room scan. Training uses AdamW with a linear warm-up, a constant learning rate and a cosine decay to zero, and the augmentation is photometric only as shown in Table~\ref{tab:params}. One epoch passes once over all room-scan frames in random order. Self-mapping uses the same loss and settings with a fixed number of steps per round, and one network is trained on through all rounds. The final network is trained from scratch, starting from the ImageNet encoder, on the labels of the optimised poses.
 
 \subsection{Per-Frame Pose Estimation}
 \label{sec:pose}
@@ -181,52 +182,14 @@ Every cell $i$ with depth $d_i<2$\,m gives a camera point $\mathbf{x}_i=\pi^{-1}
 \end{equation}
 has a closed-form solution by singular value decomposition. The inliers of a pose are $\mathcal{I}=\{i:\|\mathbf{R}\mathbf{x}_i+\mathbf{t}-\hat{\mathbf{y}}_i\|<20\,\mathrm{mm}\}$. RANSAC \cite{fischler1981ransac} draws 256 samples of three correspondences and keeps the hypothesis with the most inliers. This hypothesis is refitted three times on its inliers, and the inlier set is re-evaluated after each refit. The final refit gives the pose $\hat{\mathbf{T}}_t$, composed of $(\mathbf{R},\mathbf{t})$, and the inlier count $n_t=|\mathcal{I}|$ (at most $h_cw_c$, the number of cells). The three cells of a sample are drawn uniformly at random from the cells with depth. Frames with $n_t<400$ receive no pose (the \emph{inlier gate}). No earlier pose is used as a prior, so errors cannot accumulate over a sweep. Together, these steps form the solver $g$ of Eq.~\eqref{eq:problem}.
 
-\begin{algorithm}[t]
-  \caption{Self-mapping of a room scan}
-  \label{alg:mapping}
-  \small
-  \begin{algorithmic}[1]
-    \Require RGB-D room scan $\{(I_k,D_k)\}_{k=1}^{N}$
-    \Ensure room-scan poses $\{\mathbf{T}_k\}$ in the map frame $\{W\}$; network $f_\theta$
-    \Statex \textit{Seed: define $\{W\}$ by depth alone}
-    \State $k_0\gets$ first frame of the first video
-    \Repeat
-      \State $\mathbf{T}_{k_0}\gets\mathbf{I}_4$; chain depth ICP outwards over $\pm2$\,s
-      \State $\mathcal{K}\gets$ frames placed by ICP
-      \If{$\mathcal{K}$ spans less than 1\,s} $k_0\gets k_0+1$\,s \EndIf
-    \Until{$\mathcal{K}$ spans 1\,s, or 20 tries (keep the best)}
-    \Statex \textit{Rounds: grow the map with the network}
-    \State $m\gets2000$
-    \Repeat
-      \State train $f_\theta$ on the labels of $\mathcal{K}$ for $m$ steps (Eq.~\eqref{eq:loss}); $m\gets1500$
-      \ForAll{$k\notin\mathcal{K}$}
-        \State $(\hat{\mathbf{T}}_k,n_k)\gets$ Kabsch RANSAC on $f_\theta(I_k)$ and $D_k$ (Sec.~\ref{sec:pose})
-      \EndFor
-      \State add $k$ within 150 frames of $\mathcal{K}$ if $n_k\ge60$ and its motion is plausible
-      \State add every 30th remaining $k$ if $n_k\ge400$ \Comment{admits new videos}
-      \State extend each segment of $\mathcal{K}$ by depth ICP, up to 90 frames per end
-    \Until{fewer than 0.5\,\% of the frames were added}
-    \Statex \textit{Refinement: remove the bending of the map}
-    \State $\mathbf{T}^0_k\gets\hat{\mathbf{T}}_k$ for every frame with $n_k\ge400$
-    \State $\mathcal{E}\gets$ sequential and loop-closure edges, each with an ICP pose $\mathbf{Z}_{ij}$
-    \State remove edges whose $\mathbf{Z}_{ij}$ deviates from the map by more than 50\,mm
-    \State $\{\mathbf{T}_k\}\gets$ minimiser of Eq.~\eqref{eq:posegraph} over $\mathcal{E}$
-    \State train $f_\theta$ from scratch on the labels of $\{\mathbf{T}_k\}$
-    \State \Return $\{\mathbf{T}_k\}$, $f_\theta$
-  \end{algorithmic}
-\end{algorithm}
-
 \subsection{Self-Mapping Without a Tracker}
 \label{sec:mapping}
-% Self-mapping estimates all $\mathbf{T}_k$ from the RGB-D room scan alone (Algorithm~\ref{alg:mapping}), with the loss of Sec.~\ref{sec:training} and the pose estimation of Sec.~\ref{sec:pose}; several videos are mapped jointly into one frame.
+Self-mapping estimates all $\mathbf{T}_k$ from the RGB-D room scan alone as described in Algorithm~\ref{alg:mapping}, in three stages: seed, rounds and refinement. The network cannot localise before it is trained, so the first frames are placed by depth alone. The seed frame defines the map frame $\{W\}$. Frames around it are placed by chaining frame-to-frame point-to-plane ICP on the depth outwards from the seed \cite{chen1992icp,low2004linear}. ICP uses points on a 4-pixel grid, and an alignment is accepted if at least 50\,\% of the points are inliers within 10\,mm and their RMS is at most 6\,mm. It uses nearest neighbours by a $k$-d tree and at most 8000 source points, and it starts from the identity, since the frames are consecutive (iterations and distances in Table~\ref{tab:params}). If the seed places too few frames, for example because a hand covers the camera, the seed moves on.
 
-The network cannot localise before it is trained, so the first frames are placed by depth alone. The seed frame defines $\{W\}$; the first try is the first frame of the first video. Frames within $\pm2$\,s of it are placed by chaining frame-to-frame point-to-plane ICP on the depth outwards from the seed \cite{chen1992icp,low2004linear}. ICP uses points on a 4-pixel grid with an inlier distance of 10\,mm, and an alignment is accepted if at least 50\,\% of the points are inliers with an RMS of at most 6\,mm. ICP is a custom implementation with linearised point-to-plane steps, nearest neighbours by a $k$-d tree and at most 8000 source points; it starts from the identity, since the frames are consecutive (iterations and distances in Table~\ref{tab:params}). If ICP places less than 1\,s of the scan, e.g.\ because a hand covers the camera, the seed moves 1\,s later, up to 20 times; if no try succeeds, the best one is used.
-
-Each round trains the network on the set $\mathcal{K}$ of placed frames (2000 steps in the first round, 1500 afterwards) and localises the others with it. Two rules decide which frames join the map. Near the map, a low inlier threshold lets the map grow into views the network has seen only partly, and a motion check rejects the wrong poses this admits. A frame within 150 frames of a placed frame of the same video joins if it has $\ge60$ inliers and its implied motion is plausible, i.e.\ its pose differs from that of the nearest placed frame of the same video, $\Delta\tau$ apart, by at most $500\,\mathrm{mm/s}\cdot\Delta\tau+20$\,mm in position and $90^\circ/\mathrm{s}\cdot\Delta\tau+5^\circ$ in orientation. Far from the map, no motion check is possible, so every 30th remaining frame joins only if it passes the stricter inlier gate of Sec.~\ref{sec:pose} with at least 400 inliers. This rule admits a second video that has no ICP link to the first. Depth ICP then extends each placed segment by up to 90 frames at both ends, which places frames that the network does not yet localise. Mapping stops when a round adds fewer than 0.5\,\% of the frames. A final pass relocalises every frame with the same inlier gate as at test time and keeps the poses with at least 400 inliers as initial poses $\mathbf{T}^0_k$.
+Each round trains the network on the set $\mathcal{K}$ of placed frames and localises the others with it. Two rules decide which frames join $\mathcal{K}$. Near the map, a low inlier threshold lets the map grow into views the network has seen only partly, and a motion check rejects the wrong poses this admits: the pose of a joining frame may differ from that of the nearest placed frame of the same sequence, $\Delta\tau$ apart, by at most $500\,\mathrm{mm/s}\cdot\Delta\tau+20$\,mm in position and $90^\circ/\mathrm{s}\cdot\Delta\tau+5^\circ$ in orientation. Far from the map, no motion check is possible, so a frame joins only if it passes the stricter inlier gate of Sec.~\ref{sec:pose}; this admits a further sequence that has no ICP link to the first. Depth ICP then extends each placed segment at both ends, which places frames that the network does not yet localise. A final pass relocalises every frame with the same inlier gate as at test time, and the poses that pass are the initial poses $\mathbf{T}^0_k$.
 
 
-
-Independently localised frames are individually plausible, but the map bends over seconds. The graph combines the network poses with ICP relative poses $\mathbf{Z}_{ij}$ (the pose of frame $j$ with respect to frame $i$) over an edge set $\mathcal{E}$. \emph{Sequential} edges connect frames 1, 5, 15 and 30 apart, and \emph{loop-closure} edges connect frames that observe the same part of the room but lie more than 2\,s apart or in different videos. Each third frame gets up to three such partners whose camera centres and points 1\,m ahead both lie within 150\,mm. Each $\mathbf{Z}_{ij}$ is estimated by the point-to-plane ICP above, initialised with the relative pose of the two network poses. Edges whose $\mathbf{Z}_{ij}$ deviates from the map by more than 50\,mm are dropped, which removes failed ICP alignments before the optimisation. Each pose is written as 
+Independently localised frames are individually plausible, but the map bends over seconds. The graph combines the network poses with ICP relative poses $\mathbf{Z}_{ij}$ (the pose of frame $j$ with respect to frame $i$) over an edge set $\mathcal{E}$. \emph{Sequential} edges connect frames 1, 5, 15 and 30 apart, and \emph{loop-closure} edges connect frames that observe the same part of the room but lie more than 2\,s apart or in different sequences. Each third frame gets up to three such partners whose camera centres and points 1\,m ahead both lie within 150\,mm. Each $\mathbf{Z}_{ij}$ is estimated by the point-to-plane ICP above, initialised with the relative pose of the two network poses. Edges whose $\mathbf{Z}_{ij}$ deviates strongly from the network poses are dropped, which removes failed ICP alignments before the optimisation. Each pose is written as 
 \begin{equation}
 \mathbf{T}_k=\mathbf{T}^0_k\begin{bmatrix}\mathrm{Exp}(\boldsymbol{\omega}_k)&\mathbf{v}_k\\\mathbf{0}^\top&1\end{bmatrix},
   \label{eq:param}
@@ -239,26 +202,61 @@ where $\boldsymbol{\delta}_k=(\boldsymbol{\omega}_k,\mathbf{v}_k)\in\mathbb{R}^6
   \end{aligned}
   \label{eq:posegraph}
 \end{equation}
-where $\mathbf{e}_{ij}(\mathbf{p})=\mathbf{Z}_{ij}^{-1}\mathbf{T}_i^{-1}\mathbf{T}_j\mathbf{p}-\mathbf{p}$ is the edge residual and $\mathbf{e}_k(\mathbf{q})=\mathbf{T}_k\mathbf{q}-\mathbf{T}^0_k\mathbf{q}$ the prior residual, with $\sigma_e=1$\,mm and $\sigma_p=10$\,mm. The robust loss $\bar{\rho}(\mathbf{e})=\sum_{a\in\{x,y,z\}}\rho(e_a^2)$ with $\rho(z)=2(\sqrt{1+z}-1)$ acts on each coordinate of a residual. Eq.~\eqref{eq:posegraph} is solved by trust-region least squares with a sparse Jacobian (SciPy) for at most 300 function evaluations. Point residuals put all constraints in millimetres without a rotation weight, and the points ahead constrain orientation through what the camera sees. The prior fixes the gauge and keeps ICP failures from bending the map. The poses $\mathbf{T}_k$ that follow from $\{\boldsymbol{\delta}^\ast_k\}$ label the final network, which is trained from scratch so that it learns only from these labels (Sec.~\ref{sec:training}).
+where $\mathbf{e}_{ij}(\mathbf{p})=\mathbf{Z}_{ij}^{-1}\mathbf{T}_i^{-1}\mathbf{T}_j\mathbf{p}-\mathbf{p}$ is the edge residual and $\mathbf{e}_k(\mathbf{q})=\mathbf{T}_k\mathbf{q}-\mathbf{T}^0_k\mathbf{q}$ the prior residual, with $\sigma_e=1$\,mm and $\sigma_p=10$\,mm. The robust loss $\bar{\rho}(\mathbf{e})=\sum_{a\in\{x,y,z\}}\rho(e_a^2)$ with $\rho(z)=2(\sqrt{1+z}-1)$ acts on each coordinate of a residual. Eq.~\eqref{eq:posegraph} is solved by trust-region least squares with a sparse Jacobian (SciPy) for at most 300 function evaluations. Point residuals put all constraints in millimetres without a rotation weight, and the points ahead constrain orientation through what the camera sees. The prior fixes the gauge and keeps ICP failures from bending the map. The poses $\mathbf{T}_k$ that follow from $\{\boldsymbol{\delta}^\ast_k\}$ label the final network, which is trained from scratch so that it learns only from these labels.
+
+\begin{algorithm}[t]
+  \caption{Self-mapping of a room scan}
+  \label{alg:mapping}
+  \small
+  \begin{algorithmic}[1]
+    \Require RGB-D room scan $\{(I_k,D_k)\}_{k=1}^{N}$
+    \Ensure room-scan poses $\{\mathbf{T}_k\}$ in the map frame $\{W\}$; network $f_\theta$
+    \Statex \textit{Seed: define $\{W\}$ by depth alone}
+    \State $k_0\gets$ first frame of the first sequence
+    \Repeat
+      \State $\mathbf{T}_{k_0}\gets\mathbf{I}_4$; chain depth ICP outwards over $\pm2$\,s
+      \State $\mathcal{K}\gets$ frames placed by ICP
+      \If{$\mathcal{K}$ spans less than 1\,s} $k_0\gets k_0+1$\,s \EndIf
+    \Until{$\mathcal{K}$ spans 1\,s, or 20 tries (keep the best)}
+    \Statex \textit{Rounds: grow the map with the network}
+    \State $m\gets2000$
+    \Repeat
+      \State train $f_\theta$ on the labels of $\mathcal{K}$ for $m$ steps (Eq.~\eqref{eq:loss}); $m\gets1500$
+      \ForAll{$k\notin\mathcal{K}$}
+        \State $(\hat{\mathbf{T}}_k,n_k)\gets$ Kabsch RANSAC on $f_\theta(I_k)$ and $D_k$ (Sec.~\ref{sec:pose})
+      \EndFor
+      \State add $k$ within 150 frames of $\mathcal{K}$ if $n_k\ge60$ and its motion is plausible (Sec.~\ref{sec:mapping})
+      \State add every 30th remaining $k$ if $n_k\ge400$ \Comment{admits new sequences}
+      \State extend each segment of $\mathcal{K}$ by depth ICP, up to 90 frames per end
+    \Until{fewer than 0.5\,\% of the frames were added}
+    \Statex \textit{Refinement: remove the bending of the map}
+    \State $\mathbf{T}^0_k\gets\hat{\mathbf{T}}_k$ for every frame with $n_k\ge400$
+    \State $\mathcal{E}\gets$ sequential and loop-closure edges, each with an ICP pose $\mathbf{Z}_{ij}$
+    \State remove edges whose $\mathbf{Z}_{ij}$ deviates from the map by more than 50\,mm
+    \State $\{\mathbf{T}_k\}\gets$ minimiser of Eq.~\eqref{eq:posegraph} over $\mathcal{E}$
+    \State train $f_\theta$ from scratch on the labels of $\{\mathbf{T}_k\}$
+    \State \Return $\{\mathbf{T}_k\}$, $f_\theta$
+  \end{algorithmic}
+\end{algorithm}
 
 
 \subsection{Temporal Smoothing and Compounding}
 \label{sec:smoothing}
-For frame $t$ at time $\tau_t$, every pose $j$ in a window with $\Delta_j=\tau_j-\tau_t$ receives the weight
+The per-frame poses are smoothed in time before compounding. For frame $t$ at time $\tau_t$, every pose $j$ in a window around $\tau_t$, with $\Delta_j=\tau_j-\tau_t$, receives the weight
 \begin{equation}
   w_j=n_j\big(1-|\Delta_j/\Delta_h|^3\big)^3\big[1-(r_j/\kappa)^2\big]_+^2 ,
   \label{eq:weights}
 \end{equation}
-where $n_j$ is the inlier count and $\Delta_h$ is the half-width of the window offline and its full length in real time, widened to the farthest pose if fewer than three poses fall in the window. The last factor is a Tukey weight with $[x]_+=\max(x,0)$, which is 1 in the first fit and is updated in two reweightings to make the fit robust. The residual $r_j$ adds the translation residual in mm and 0.16\,mm per mrad of rotation residual (the lever arm to the image), and $\kappa$ is six times the median residual. The translations $\mathbf{t}_j$ are fitted by a weighted polynomial of degree $\ell$ in $\Delta_j$,
+where $n_j$ is the inlier count and $\Delta_h$ the half-width of the window. The last factor is a Tukey weight with $[x]_+=\max(x,0)$ on the residual $r_j$ of the previous fit, which makes the fit robust to outlier poses; $r_j$ combines the translation and rotation residuals, and $\kappa$ scales with the median residual (values in Table~\ref{tab:params}). The translations $\mathbf{t}_j$ are fitted by a weighted polynomial of degree $\ell$ in $\Delta_j$,
 \begin{equation}
   \{\mathbf{b}_l\}=\arg\min_{\{\mathbf{b}_l\}}\sum_j w_j\Big\|\mathbf{t}_j-\sum_{l=0}^{\ell}\mathbf{b}_l\,\Delta_j^{\,l}\Big\|^2 ,
   \label{eq:smoothing}
 \end{equation}
-with $\ell=2$ if at least five poses surround $\tau_t$, $\ell=1$ with three or four, and $\ell=0$ otherwise. The smoothed translation is $\mathbf{b}_0$, the value of the fit at $\tau_t$. Rotations are fitted in the same way, as rotation vectors about the weighted mean rotation. Together they give the smoothed pose $\bar{\mathbf{T}}_t$. Offline, the window is centred, $|\Delta_j|\le1$\,s. In real time, the pose of frame $t$ is output 0.25\,s later from the last 1\,s of poses, $\Delta_j\in[-0.75,0.25]$\,s. This fit uses Eq.~\eqref{eq:smoothing} with $\ell=1$ for at least five poses and $\ell=0$ otherwise, evaluated at $\tau_t$. The fully causal variant uses the last 0.25\,s, $\Delta_j\in[-0.25,0]$\,s.
+and the smoothed translation is $\mathbf{b}_0$, the value of the fit at $\tau_t$. The degree $\ell$ is reduced when few poses fall in the window. Rotations are fitted in the same way, as rotation vectors about the weighted mean rotation. Together they give the smoothed pose $\bar{\mathbf{T}}_t$.
 
-Each US pixel is placed in $\{W\}$ by $\Tf{W}{U}(t)\,\mathbf{S}$, with Eq.~\eqref{eq:chain} evaluated at the smoothed pose $\bar{\mathbf{T}}_t$, and added to the nearest voxel of a 0.4\,mm grid. The grid is aligned with the sweep, with its axes along the mean lateral, axial and elevational directions of the reference images and its origin at their centre. Pixels in the same voxel are averaged, and empty voxels are left empty. Reference volumes are compounded in the same way from the tracker poses. For display, a 6\,mm slab centred on the sweep is shown as a maximum-intensity projection along the viewing direction.
+Three variants are used. Offline, the window is centred, $|\Delta_j|\le1$\,s. In real time, the pose of frame $t$ is output 0.25\,s later from the last 1\,s of poses, $\Delta_j\in[-0.75,0.25]$\,s. The fully causal variant uses only the last 0.25\,s, $\Delta_j\in[-0.25,0]$\,s.
 
-
+Each US pixel is placed in the map frame $\{W\}$ by $\Tf{W}{U}(t)\,\mathbf{S}$, with Eq.~\eqref{eq:chain} evaluated at the smoothed pose $\bar{\mathbf{T}}_t$, and averaged into the nearest voxel of a 0.4\,mm grid (compounding); empty voxels are left empty. Reference volumes are compounded in the same way from the tracker poses.
 
 
 
@@ -269,15 +267,25 @@ Each US pixel is placed in $\{W\}$ by $\Tf{W}{U}(t)\,\mathbf{S}$, with Eq.~\eqre
 %======================================================================
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.90 \linewidth]{fig_setup.png}
-    \caption{Experimental setup. (a)~Room: ultrasound scanner, optical tracker (ground truth and calibration only) and examination table with the phantom. (b)~Probe with the RGB-D camera in its holder and the marker array of the tracker. (c)~Frames: tracker $\{O\}$, marker $\{M\}$, camera $\{C\}$ and its calibrated counterpart $\{\hat C\}$, US image $\{U\}$ and map $\{W\}$, with the camera pose $\Tf{W}{C}$, the correction $\Tcorr$ and the alignment $\mathbf{A}=\Tf{O}{W}$.}
+    \includegraphics[width=0.96 \linewidth]{fig_setup.png}
+    \caption{Experimental setup. Ultrasound scanner, optical tracker (ground truth only) and RGB-D camera. Probe with the RGB-D camera in its holder and the marker array of the tracker. Frames: optical tracker $\{O\}$, marker $\{M\}$, RGB-D camera $\{C\}$ and US image $\{U\}$.}
     \label{fig:setup}
 \end{figure}
 
-\subsection{Experimental Setup}
-\label{sec:implementation}
-Fig.~\ref{fig:setup} shows the set-up. US data were acquired on an Ultrasonix machine (BK, Europe) with a curvilinear probe (4DC7-3/40). B-mode images of $640\times480$ pixels were grabbed from the scanner at 20 frames/s, with a depth of 9\,cm and a pixel spacing of 0.23\,mm; the frequency was 6\,MHz with median speckle reduction and persistence 3. A RealSense D435i RGB-D camera (Intel Corp., Santa Clara, CA, USA) was rigidly mounted on the probe by a 3D-printed holder; it recorded colour images of $1280\times720$ pixels at about 30\,Hz, with depth aligned to colour by the RealSense SDK. An optical tracker (Polaris Vega, Northern Digital Inc., Waterloo, ON, Canada) tracked a passive marker on the probe; it provides the calibration and the ground truth (GT) and is not used by the proposed system during the examination.
+\subsection{Experimental Setup and Implementation}
+\label{sec:implementation}\label{sec:groundtruth}
+Fig.~\ref{fig:setup} shows the experimental setup. US data were acquired on an Ultrasonix machine (BK, Europe) with a 2D curvilinear US probe (4DC7-3/40). B-mode images of $640\times480$ pixels were grabbed at 20 frames/s, with a depth of 9\,cm and a pixel spacing of 0.23\,mm; the frequency was 6\,MHz with median speckle reduction and persistence 3. A RealSense D435i RGB-D camera (Intel Corp., Santa Clara, CA, USA) was rigidly mounted on the probe by a 3D-printed holder. It recorded colour images of $720\times1280$ pixels at about 30\,Hz, with depth aligned to colour by the RealSense SDK. An optical tracker (Polaris Vega, Northern Digital Inc., Waterloo, ON, Canada) tracked a passive marker array on the probe. It provides the oracle map and the ground truth (GT), and is not used by the proposed system.  
 
+The hand--eye calibration $\Tf{M}{\Ch}$ was estimated by fitting it jointly with the board pose to the corners of a fixed ChArUco board ($12\times9$ squares of 15\,mm) in the still frames of two calibration sessions. It gives the camera frame $\{\hat C\}$ implied by the calibration, which the tracker measures as $\Tf{O}{\Ch} =\Tf{O}{M} \,\Tf{M}{\Ch}$. The US calibration $\Tf{M}{U}$ was taken from \cite{li2025tusrec}, where it was obtained by a pinhead-based method. Tracker, camera and US images were synchronised by ROS message filter and matched by nearest timestamp.
+
+For a tracker-made map, an error of $\Tf{M}{\Ch}$ cancels, as labels, GT and $\Tf{\Ch}{U}$ share the same displaced frame $\{\Ch\}$. A self-made map refers to the physical camera $\{C\}$, so the error remains as the camera correction $\Tcorr$. It is estimated jointly with the alignment $\mathbf{A}=\Tf{O}{W}$ of $\{W\}$ to $\{O\}$ over the room-scan frames,
+\begin{equation}
+(\mathbf{A},\Tcorr)=\arg\min_{\mathbf{A},\,\Tcorr}\sum_k\sum_{\mathbf{p}\in\mathcal{P}}\bar{\rho}\big(\mathbf{r}_k(\mathbf{p})/\sigma_c\big),
+  \label{eq:calib}
+\end{equation}
+where $\mathbf{A},\Tcorr\in SE(3)$ and $\mathbf{r}_k(\mathbf{p})=\mathbf{A}\,\mathbf{T}_k\,\Tcorr\,\mathbf{p}-\Tf{O}{\Ch}(k)\,\mathbf{p}$ is the residual, with $\bar{\rho}$ and $\mathcal{P}$ as in Eq.~\eqref{eq:posegraph} and $\sigma_c=5$\,mm. The fit is initialised by ten alternating steps ($\mathbf{A}$ by a Kabsch fit, $\Tcorr$ from the mean rotation and median translation of the per-frame offsets). $\Tcorr$ is fitted once on \Ftest{} and reused unchanged on all other sets. The hand--eye calibration of Eq.~\eqref{eq:chain} is therefore $\Tf{M}{C}=\Tf{M}{\Ch}(\Tcorr)^{-1}$. $\mathbf{A}$ is used for evaluation only.
+
+The proposed method is implemented in PyTorch and runs on one RTX A4500 GPU (NVIDIA Corp., Santa Clara, CA, USA). Self-mapping takes about 30\,min per room and training the final network about 40\,min for 120 epochs. Table~\ref{tab:params} lists the main parameters of the proposed system.
 \begin{table}[t]
   \caption{Main parameters of the proposed system.}
   \label{tab:params}
@@ -309,35 +317,23 @@ Fig.~\ref{fig:setup} shows the set-up. US data were acquired on an Ultrasonix ma
      & edge rejection & 50\,mm\\
      & $\sigma_e$ / $\sigma_p$ & 1 / 10\,mm\\
     \midrule
-    Smoothing & window, offline & $\pm1$\,s\\
-     & window, real time & $-0.75$ to $+0.25$\,s\\
+    Smoothing & window, offline / real time & $\pm1$ / $-0.75$ to $+0.25$\,s\\
+     & minimum poses in window & 3\\
+     & degree $\ell$, offline & 2 / 1 / 0\\
+     & degree $\ell$, real time & 1 / 0\\
+     & Tukey scale $\kappa$, reweightings & 6$\times$ median, 2\\
+     & rotation residual weight & 0.16\,mm/mrad\\
     \midrule
     Compounding & voxel size & 0.4\,mm\\
     \bottomrule
   \end{tabular}
 \end{table}
-
-The method is implemented in PyTorch and runs on one RTX A4500 GPU (NVIDIA Corp., Santa Clara, CA, USA). Self-mapping takes about 30\,min per room and training the final network about 40\,min for 120 epochs. Table~\ref{tab:params} lists the main parameters of the proposed system.
-
-\subsection{Calibration, Synchronisation and Ground Truth}
-\label{sec:calib}\label{sec:groundtruth}\label{sec:sensorcal}
-The probe marker serves the one-off calibration and the GT. The hand--eye calibration $\Tf{M}{\Ch}$ was estimated by fitting it jointly with the board pose, by robust least squares, to the corners of a fixed ChArUco board ($12\times9$ squares of 15\,mm) in the still frames of two calibration sessions (3.5\,mm error at the board corners), and the US calibration $\Tf{M}{U}$ by a pinhead-based method \cite{TODO-us-calibration}. Tracker, camera and US images were synchronised by ROS message filter and matched by nearest timestamp; no residual offset remained (best shift $+3$ to $+9$\,ms).
-
-In the tracker frame $\{O\}$, which serves only the calibration and the evaluation, the tracker measures the camera through the hand--eye calibration, $\Tf{O}{\Ch}(k)=\Tf{O}{M}(k)\,\Tf{M}{\Ch}$. For a tracker-made map, an error of $\Tf{M}{\Ch}$ cancels, as labels, GT and $\Tf{\Ch}{U}$ share the same displaced frame $\{\Ch\}$; a self-made map refers to the physical camera $\{C\}$, so the error remains as the camera correction $\Tcorr$. It is estimated jointly with the alignment $\mathbf{A}=\Tf{O}{W}$ of $\{W\}$ to $\{O\}$ over the room-scan frames,
-\begin{equation}
-  (\mathbf{A},\Tcorr)=\arg\min_{\mathbf{A},\,\Tcorr\in SE(3)}\sum_k\sum_{\mathbf{p}\in\mathcal{P}}\bar{\rho}\Big(\big(\mathbf{A}\,\mathbf{T}_k\,\Tcorr\,\mathbf{p}-\Tf{O}{\Ch}(k)\,\mathbf{p}\big)/\sigma_c\Big),
-  \label{eq:calib}
-\end{equation}
-with $\bar{\rho}$ and $\mathcal{P}$ as in Eq.~\eqref{eq:posegraph} and $\sigma_c=5$\,mm, initialised by ten alternating steps ($\mathbf{A}$ by a Kabsch fit, $\Tcorr$ from the mean rotation and median translation of the per-frame offsets). $\Tcorr$ is fitted once on \Ftest{} and reused unchanged on all other sets. $\mathbf{A}$ is used for evaluation only.
  
 
 
 \subsection{Datasets and Protocol}
 \label{sec:data}\label{sec:sessions}\label{sec:rules}\label{sec:protocol}
-All data were recorded in one room, on a femur silicone phantom and forearms of volunteers. Table~\ref{tab:data} summarises the datasets. The phantom dataset changes one room condition at a time; the forearm datasets test the system in vivo. In total, 65 sweeps are evaluated: 2 for validation and 63 for testing (32 phantom and 31 forearm sweeps).
-% This study was performed in accordance with the ethical standards of the 1964 Declaration of Helsinki and its later amendments. Approval was granted by \tbd{ethics committee} on \tbd{date} [\tbd{approval number}], and the volunteers gave informed consent.
-
-The 32 sweeps form five sets, one per room condition: the reference \Pref{}; a large and a very large rearrangement of the furniture, \Prearra{} and \Prearrb{}; people moving in the background, \Ppeople{}, in the layout of \Prearrb{} and with its room scans; and the emptied room, \Pempty{}. Each set has two room scans. The \emph{exam-view} scan follows the protocol below: the probe is held in the air along each of the four sweep paths (views) at sweep height and angle. The \emph{generic} scan walks the room and tests the effect of coverage.
+All data were recorded in one room, on a femur silicone phantom and forearms of volunteers. Table~\ref{tab:data} summarises the datasets. The 32 sweeps form five sets, one per room condition: the reference \Pref{}; a large and a very large rearrangement of the furniture, \Prearra{} and \Prearrb{}; people moving in the background, \Ppeople{}, in the layout of \Prearrb{} and with its room scans; and the emptied room, \Pempty{}. Each set has two room scans. The \emph{exam-view} scan follows the protocol below: the probe is held in the air along each of the four sweep paths (views) at sweep height and angle. The \emph{generic} scan walks the room and tests the effect of coverage.
 
 \Fval{} (2 sweeps) is used only to choose the settings. \Ftest{} (5 sweeps), later the same day with a few objects moved, is the in-vivo test with covering room scans. The 26 sweeps were recorded five days after \Fone{}, in five sets: a new session \Fnew{}, a small and a large room change, \Fsmall{} and \Flarge{}, the second volunteer \Fsubj{}, and an arm in view of the camera, \Farm{}. The room scans are short and generic, and \Fsubj{} and \Farm{} use the scans of \Flarge{}. \Ftwo{} is the uncontrolled case.
 
@@ -354,7 +350,7 @@ The 32 sweeps form five sets, one per room condition: the reference \Pref{}; a l
     Set & Sweeps & Map from & Exam & Gen. & Room at sweep time \\
     \midrule
     \multicolumn{6}{@{}l}{\emph{Forearm, exam-view room scans}}\\
-    \Fval{}  & 2 & own & -- & -- & same day, settings only \\
+    \Fval{}  & 2 & own & -- & -- & settings only \\
     \Ftest{} & 5 & own & 93--96 & -- & few objects moved \\
     \midrule
     \multicolumn{6}{@{}l}{\emph{Phantom: exam-view and generic room scan per set}}\\
@@ -374,7 +370,7 @@ The 32 sweeps form five sets, one per room condition: the reference \Pref{}; a l
   \end{tabular}
 \end{table}
 
-The procedure has three steps, motivated by the experiments (Sec.~\ref{sec:res_coverage}). (a)~\emph{Exam-view scan:} the operator records the room scan with the probe held in the air along each planned sweep path, at sweep height and angle. (b)~\emph{Coverage check:} after the first sweep, the share of sweep frames with a room-scan pose within 30\,mm (camera centre) and $10^\circ$ (orientation) is computed, searching all room-scan poses for each sweep frame; the examination proceeds if it is at least 80\,\%. (c)~\emph{Map-age check:} the median Kabsch inlier count $n_t$ over the frames of a set flags an outdated map, in which case the room is rescanned; in this study the median was computed over all sweep frames of the set.
+The procedure has three steps. (a)~\emph{Exam-view scan:} the operator records the room scan with the probe held in the air along each planned sweep path, at sweep height and angle. (b)~\emph{Coverage check:} after the first sweep, the share of sweep frames with a room-scan pose within 30\,mm (camera centre) and $10^\circ$ (orientation) is computed, searching all room-scan poses for each sweep frame; the examination proceeds if it is at least 80\,\%. (c)~\emph{Map-age check:} the median Kabsch inlier count $n_t$ over the frames of a set flags an outdated map, in which case the room is rescanned; in this study the median was computed over all sweep frames of the set.
 
 All settings were chosen on \Fval{}, and the smoothing windows as the lowest error for their delay. Each network is trained on the room scan of its set only. Mapping and training use every frame of the room scan that has a tracker pose, so that every map pose can be evaluated against the tracker and the self-made and oracle maps are trained on the same frames. \Ftwo{} networks were also trained on all room scans of the day up to the set (\emph{pooled}; supplementary material). For the comparison with ORB-SLAM3, the systems are paired by sweep, and the mean difference is reported with a 95\,\% bootstrap interval and a Wilcoxon signed-rank test.
 
