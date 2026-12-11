@@ -17,7 +17,7 @@ Given `{I_t_rgb, D_t, I_t_US}`, output `T_t ∈ SE(3)` in a room-fixed frame est
 | folder | what | files |
 |---|---|---|
 | `.` | **the system** | `scr_map.py` (map the room scan without a tracker), `scr_anchor.py` (`train`, `track`, `eval`), `scr.py` (network, labels), `dataloader.py`, `geometry.py`; `T_marker_cam.npy`, `calib_matrix.csv` (calibrations) |
-| `tools/` | evaluation and figures | `us_analysis.py shape` (volume shape metric), `volume_pages.py` + `volume_3d.py` (interactive 3D pages), `volume_figure.py` (static volume figures), `slam_baseline.py` (RGB-D SLAM baseline: export, evaluate), `coverage_error.py`, `draw_scr_figures.py`, `draw_overview_tables.py`; the figures and `tables/` |
+| `tools/` | evaluation and figures | `us_analysis.py shape` (volume shape metric), `volume_pages.py` + `volume_3d.py` (interactive 3D pages), `volume_figure.py` (static volume figures), `slam_baseline.py` (RGB-D SLAM baseline: export, evaluate), `coverage_error.py` |
 | `baselines/` | the systems we compare with | `anchoring.py` (classical SIFT anchors + odometry + pose graph; RPR anchor network), `anchoring_kabsch.py` (hybrid: SCR anchors in it), `anchor_classical.py`, `anchor_saliency.py`, and the RPR odometry stack `eval.py`, `poses.py`, `trajectory.py`, `model.py`, `loss.py` |
 | `studies/` | studies not adopted | `scr_render.py` (rendered training views, `train --render-views`), `li_baseline.py` (Li et al., TBME 2024) |
 | `runs/` | results behind every number in `summary.md` | checkpoints (`*.pt`) are not in git |

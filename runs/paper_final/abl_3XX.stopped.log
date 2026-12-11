@@ -1,12 +1,0 @@
-nohup: ignoring input
-/data2/u0137815/US_SCR/dataloader.py:130: UserWarning: room-301: only 87.4% of frames have a tracker pose. Check line of sight, and check that the probe stayed inside the Polaris measurement volume.
-  T_world_marker, valid, df = load_marker_poses(d / "frames.csv", cfg.pose_units)
-  room-301: 1796 rows, 1569 usable (227 skipped), 5 segments (4 time jumps, 0 spikes > 12.45 mm)
-  room-302: 1795 rows, 1787 usable (8 skipped), 1 segments (0 time jumps, 0 spikes > 25.49 mm)
-  room-301: labelled with scr-map (map-3XX) (1569 frames; vs Polaris 31.8 mm median, p90 33.5 mm, 1.50 deg)
-  room-302: labelled with scr-map (map-3XX) (1787 frames; vs Polaris 31.6 mm median, p90 33.0 mm, 1.54 deg)
-  room-301: labelled with scr-map (map-3XX) (1569 frames; vs Polaris 0.0 mm median, p90 0.0 mm, 0.00 deg)
-  room-302: labelled with scr-map (map-3XX) (1787 frames; vs Polaris 0.0 mm median, p90 0.0 mm, 0.00 deg)
-3356 training frames from room-301, room-302; scene centre [-14.0, -71.0, -983.0] mm; fit check on 120 of them
-419 steps per epoch, 8380 in all; head big (2.18 M); labels < 2000 mm, no depth edges; viewpoint augmentation off
-epoch 1/20:   0%|          | 0/419 [00:00<?, ?it/s]

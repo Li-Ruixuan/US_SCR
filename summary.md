@@ -54,7 +54,7 @@ What the data support, and how strongly. **Strong:** several splits, large effec
 
 ## 1.2 Overview tables
 
-Seven tables cover every test: A every system at the US image, B single-image pose methods, C coverage (what decides SCR vs classical), D where the error sits (local, shape, placement), E one row per test with its verdict, F the system without a tracker and its ablations (3XX), G without a tracker on every split. 4XX mean = mean of A–E. Details are in the sections given. As figures: `tools/tables/table_A.png` … `table_F.png` and `tools/tables/overview_tables.pdf` (`python tools/draw_overview_tables.py`; numbers copied from here, edit both together).
+Seven tables cover every test: A every system at the US image, B single-image pose methods, C coverage (what decides SCR vs classical), D where the error sits (local, shape, placement), E one row per test with its verdict, F the system without a tracker and its ablations (3XX), G without a tracker on every split. 4XX mean = mean of A–E. Details are in the sections given.
 
 **Table A. Every system at the US image** (median mm per sweep, mean over sweeps; 3.1, 4.6)
 
