@@ -1,0 +1,1465 @@
+[
+ {
+  "id": "G1",
+  "values": {
+   "per_run": {
+    "F1-test": {
+     "group": "F1-test",
+     "folder": "runs/repro/track-v2map-3XX",
+     "headline": true,
+     "n_frames": 2054,
+     "median_distance_m": 0.928019612,
+     "spearman": -0.09046387962194756,
+     "mean_error": 2.339203987457686,
+     "bands": [
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 85,
+       "median": 3.4663125779658004,
+       "p25": 2.9720221347997056,
+       "p75": 3.756403197274671
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 1654,
+       "median": 2.292492434743302,
+       "p25": 1.5696195674647382,
+       "p75": 3.1544737361755852
+      },
+      {
+       "band_mm": [
+        950.0,
+        1000.0
+       ],
+       "n": 315,
+       "median": 2.391777867768138,
+       "p25": 1.381702636011238,
+       "p75": 3.6542356979129273
+      }
+     ]
+    },
+    "F2-new": {
+     "group": "F2",
+     "folder": "runs/track-v2map-4XXA",
+     "headline": true,
+     "n_frames": 5163,
+     "median_distance_m": 0.8835773830000001,
+     "spearman": 0.156586042481179,
+     "mean_error": 5.035045163343089,
+     "bands": [
+      {
+       "band_mm": [
+        750.0,
+        800.0
+       ],
+       "n": 129,
+       "median": 4.792109890712842,
+       "p25": 3.408414795902485,
+       "p75": 6.009301039288312
+      },
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 1159,
+       "median": 4.215772561509604,
+       "p25": 3.085754462691982,
+       "p75": 5.1959547508707695
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 2038,
+       "median": 5.038554251201994,
+       "p25": 3.7348063139669825,
+       "p75": 6.42371864477302
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 1334,
+       "median": 5.1880201710521625,
+       "p25": 3.420948372815205,
+       "p75": 8.086880721756481
+      },
+      {
+       "band_mm": [
+        950.0,
+        1000.0
+       ],
+       "n": 452,
+       "median": 3.880422100499987,
+       "p25": 2.724875759090326,
+       "p75": 6.251589086773592
+      },
+      {
+       "band_mm": [
+        1000.0,
+        1050.0
+       ],
+       "n": 51,
+       "median": 5.775086071182779,
+       "p25": 5.302472430856451,
+       "p75": 5.999368162936917
+      }
+     ]
+    },
+    "F2-small": {
+     "group": "F2",
+     "folder": "runs/track-v2map-4XXB",
+     "headline": true,
+     "n_frames": 2299,
+     "median_distance_m": 0.8326742890000001,
+     "spearman": 0.3104539709402939,
+     "mean_error": 6.547380002076647,
+     "bands": [
+      {
+       "band_mm": [
+        750.0,
+        800.0
+       ],
+       "n": 291,
+       "median": 5.997467707444527,
+       "p25": 5.828222924331043,
+       "p75": 6.22633645381311
+      },
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 1164,
+       "median": 6.331671651312231,
+       "p25": 5.4340666295263045,
+       "p75": 7.086831736223928
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 555,
+       "median": 6.801126239474914,
+       "p25": 5.801008287599195,
+       "p75": 7.21012884541874
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 289,
+       "median": 7.529151308272851,
+       "p25": 5.772705900632808,
+       "p75": 10.117958356422985
+      }
+     ]
+    },
+    "F2-large": {
+     "group": "F2",
+     "folder": "runs/track-v2map-4XXC",
+     "headline": true,
+     "n_frames": 2299,
+     "median_distance_m": 0.853826636,
+     "spearman": 0.2304317182035001,
+     "mean_error": 9.40476654240093,
+     "bands": [
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 1050,
+       "median": 8.894400881311931,
+       "p25": 8.261815124927647,
+       "p75": 10.250486252941927
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 1046,
+       "median": 9.055716536503171,
+       "p25": 7.787911240684182,
+       "p75": 12.143264410632465
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 203,
+       "median": 12.7196445562852,
+       "p25": 10.147432774204734,
+       "p75": 15.001240564170304
+      }
+     ]
+    },
+    "F2-subj2": {
+     "group": "F2",
+     "folder": "runs/track-v2map-4XXD",
+     "headline": true,
+     "n_frames": 3459,
+     "median_distance_m": 0.939016297,
+     "spearman": 0.4440297184513605,
+     "mean_error": 11.539884517361259,
+     "bands": [
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 481,
+       "median": 10.596343280394297,
+       "p25": 9.813746885584589,
+       "p75": 11.43981419041097
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 1577,
+       "median": 11.365837299801298,
+       "p25": 8.366418921833827,
+       "p75": 12.782297720165511
+      },
+      {
+       "band_mm": [
+        950.0,
+        1000.0
+       ],
+       "n": 1208,
+       "median": 13.101837884856337,
+       "p25": 10.698536382265196,
+       "p75": 15.271898513030827
+      },
+      {
+       "band_mm": [
+        1000.0,
+        1050.0
+       ],
+       "n": 193,
+       "median": 17.047273449375435,
+       "p25": 13.735596277950322,
+       "p75": 19.256921807851707
+      }
+     ]
+    },
+    "F2-arm": {
+     "group": "F2",
+     "folder": "runs/track-v2map-4XXE",
+     "headline": true,
+     "n_frames": 2289,
+     "median_distance_m": 0.9139454469999999,
+     "spearman": 0.6483653810633899,
+     "mean_error": 7.074656040926843,
+     "bands": [
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 200,
+       "median": 5.083434102415085,
+       "p25": 3.7465195483979086,
+       "p75": 7.235984472562829
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 798,
+       "median": 4.431757141941017,
+       "p25": 3.771816752014992,
+       "p75": 5.925029572365353
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 959,
+       "median": 8.518314812402778,
+       "p25": 5.871545149727211,
+       "p75": 11.294666399968921
+      },
+      {
+       "band_mm": [
+        950.0,
+        1000.0
+       ],
+       "n": 332,
+       "median": 11.482058024422228,
+       "p25": 9.058920364137885,
+       "p75": 12.381840272176321
+      }
+     ]
+    },
+    "P-ref": {
+     "group": "Phantom",
+     "folder": "runs/track-v2map-5XXA-exam",
+     "headline": true,
+     "n_frames": 7145,
+     "median_distance_m": 0.897389227,
+     "spearman": 0.10964519230558115,
+     "mean_error": 2.2618904419348933,
+     "bands": [
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 1437,
+       "median": 2.3401905792448834,
+       "p25": 1.8751141989212194,
+       "p75": 2.988493481982447
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 2219,
+       "median": 1.8200070647751119,
+       "p25": 1.0619975052494612,
+       "p75": 3.209733204996068
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 3387,
+       "median": 2.4422675662170743,
+       "p25": 1.7847309489932335,
+       "p75": 3.3741312889108803
+      },
+      {
+       "band_mm": [
+        950.0,
+        1000.0
+       ],
+       "n": 102,
+       "median": 2.573697802127135,
+       "p25": 2.0420863405172955,
+       "p75": 3.18857715854248
+      }
+     ]
+    },
+    "P-rearr1": {
+     "group": "Phantom",
+     "folder": "runs/track-v2map-5XXB-exam",
+     "headline": true,
+     "n_frames": 7103,
+     "median_distance_m": 0.920437528,
+     "spearman": 0.19064212410795406,
+     "mean_error": 4.412881347380258,
+     "bands": [
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 386,
+       "median": 3.241140907083384,
+       "p25": 2.6810196276585,
+       "p75": 4.092820571766378
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 2107,
+       "median": 3.9267910650599616,
+       "p25": 3.2061835173405537,
+       "p75": 4.737002213635014
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 4070,
+       "median": 4.321937865635073,
+       "p25": 3.268480786416467,
+       "p75": 6.090139067723586
+      },
+      {
+       "band_mm": [
+        950.0,
+        1000.0
+       ],
+       "n": 540,
+       "median": 5.000470583729594,
+       "p25": 3.3188844677899016,
+       "p75": 7.447307983788738
+      }
+     ]
+    },
+    "P-rearr2": {
+     "group": "Phantom",
+     "folder": "runs/track-v2map-5XXC-exam",
+     "headline": true,
+     "n_frames": 7094,
+     "median_distance_m": 0.9111847579999999,
+     "spearman": 0.11267362293930838,
+     "mean_error": 3.085765043383878,
+     "bands": [
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 626,
+       "median": 2.9605599404474443,
+       "p25": 2.1276020824353425,
+       "p75": 3.348315834313511
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 2350,
+       "median": 2.5839061847518217,
+       "p25": 1.8530681856082345,
+       "p75": 4.653884535036593
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 3661,
+       "median": 2.81744571406475,
+       "p25": 2.292558357058744,
+       "p75": 3.5785425678707603
+      },
+      {
+       "band_mm": [
+        950.0,
+        1000.0
+       ],
+       "n": 457,
+       "median": 3.2977289444716718,
+       "p25": 3.0757421864649794,
+       "p75": 3.923343519395113
+      }
+     ]
+    },
+    "P-people": {
+     "group": "Phantom",
+     "folder": "runs/track-v2map-5XXD-exam",
+     "headline": true,
+     "n_frames": 3559,
+     "median_distance_m": 0.893769794,
+     "spearman": 0.06409175872464772,
+     "mean_error": 2.1885903965882063,
+     "bands": [
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 463,
+       "median": 2.4682456752471453,
+       "p25": 2.019703371517932,
+       "p75": 3.054107002472678
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 1464,
+       "median": 1.9565590852812182,
+       "p25": 1.5073978302912747,
+       "p75": 2.5159778994585826
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 1632,
+       "median": 2.3361121613032534,
+       "p25": 1.6423865304537228,
+       "p75": 2.9947004250524687
+      }
+     ]
+    },
+    "P-empty": {
+     "group": "Phantom",
+     "folder": "runs/track-v2map-5XXE-exam",
+     "headline": true,
+     "n_frames": 3343,
+     "median_distance_m": 0.9055398729999999,
+     "spearman": 0.3019039214306309,
+     "mean_error": 5.8618210138815225,
+     "bands": [
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 253,
+       "median": 7.970231484261662,
+       "p25": 7.490449433890063,
+       "p75": 8.76851783577779
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 1267,
+       "median": 4.585455147073226,
+       "p25": 3.6612784736364157,
+       "p75": 5.563489728544946
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 1678,
+       "median": 6.595136144968141,
+       "p25": 5.268504983806384,
+       "p75": 7.728875434842306
+      },
+      {
+       "band_mm": [
+        950.0,
+        1000.0
+       ],
+       "n": 145,
+       "median": 11.027787811107384,
+       "p25": 8.287526731300012,
+       "p75": 14.089442770098355
+      }
+     ]
+    },
+    "P-ref, scan after the sweeps": {
+     "group": "Phantom",
+     "folder": "runs/track-v2map-5XXA-after",
+     "headline": false,
+     "n_frames": 7145,
+     "median_distance_m": 0.897389227,
+     "spearman": 0.21672971747084968,
+     "mean_error": 2.482066246620493,
+     "bands": [
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 1437,
+       "median": 1.8900890269487458,
+       "p25": 1.268684404700889,
+       "p75": 3.6981039294178464
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 2219,
+       "median": 2.0019041874838086,
+       "p25": 1.3096004534491854,
+       "p75": 3.074517846832158
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 3387,
+       "median": 2.984101912952967,
+       "p25": 1.8049790760662079,
+       "p75": 4.166283150223521
+      },
+      {
+       "band_mm": [
+        950.0,
+        1000.0
+       ],
+       "n": 102,
+       "median": 2.908395701553711,
+       "p25": 2.0876046349287734,
+       "p75": 5.949034386477713
+      }
+     ]
+    },
+    "P-rearr1, generic scan": {
+     "group": "Phantom",
+     "folder": "runs/track-v2map-5XXB-generic",
+     "headline": false,
+     "n_frames": 7103,
+     "median_distance_m": 0.920437528,
+     "spearman": -0.23379894476518773,
+     "mean_error": 3.3546049646783045,
+     "bands": [
+      {
+       "band_mm": [
+        800.0,
+        850.0
+       ],
+       "n": 386,
+       "median": 4.9233722664655915,
+       "p25": 4.127888464550405,
+       "p75": 5.402359394435245
+      },
+      {
+       "band_mm": [
+        850.0,
+        900.0
+       ],
+       "n": 2107,
+       "median": 3.7176171845112647,
+       "p25": 2.6885051548707644,
+       "p75": 5.322073203111183
+      },
+      {
+       "band_mm": [
+        900.0,
+        950.0
+       ],
+       "n": 4070,
+       "median": 2.916814681836432,
+       "p25": 2.0463761110421195,
+       "p75": 3.989723023090635
+      },
+      {
+       "band_mm": [
+        950.0,
+        1000.0
+       ],
+       "n": 540,
+       "median": 3.428401261174967,
+       "p25": 2.5581234038951415,
+       "p75": 4.51671150081404
+      }
+     ]
+    }
+   },
+   "rho_range_all_runs": [
+    -0.23379894476518773,
+    0.6483653810633899
+   ],
+   "rho_range_headline_runs": [
+    -0.09046387962194756,
+    0.6483653810633899
+   ],
+   "median_distance_mm": {
+    "F1-test": 927.0,
+    "F2": 879.0,
+    "Phantom": 903.0
+   },
+   "tracker_noise_mm": {
+    "F1-test": 0.238,
+    "F2": 0.249,
+    "Phantom": 0.115
+   }
+  },
+  "n": 13,
+  "check_expected": {
+   "rho_1s": {
+    "F1-test": "-0.09",
+    "P-rearr2": "+0.11",
+    "P-people": "+0.06",
+    "P-empty": "+0.30"
+   },
+   "paper_means_2s": {
+    "F1-test": "2.34",
+    "F2-new": "5.04",
+    "F2-small": "6.55",
+    "F2-large": "9.40",
+    "F2-subj2": "11.54",
+    "F2-arm": "7.07",
+    "P-ref": "2.26",
+    "P-rearr1": "4.41",
+    "P-rearr2": "3.09",
+    "P-people": "2.19",
+    "P-empty": "5.86"
+   }
+  },
+  "check_got": {
+   "rho_1s": {
+    "F1-test": "-0.09",
+    "P-rearr2": "+0.11",
+    "P-people": "+0.06",
+    "P-empty": "+0.30"
+   },
+   "means_2s": {
+    "F1-test": "2.34",
+    "F2-new": "5.04",
+    "F2-small": "6.55",
+    "F2-large": "9.40",
+    "F2-subj2": "11.54",
+    "F2-arm": "7.07",
+    "P-ref": "2.26",
+    "P-rearr1": "4.41",
+    "P-rearr2": "3.09",
+    "P-people": "2.19",
+    "P-empty": "5.86",
+    "P-ref, scan after the sweeps": "2.48",
+    "P-rearr1, generic scan": "3.35"
+   }
+  },
+  "check_ok": true,
+  "source_files": [
+   "/data2/u0137815/US_SCR/runs/polaris-check.md",
+   "/data2/u0137815/US_SCR/runs/polaris-track.md",
+   "runs/repro/track-v2map-3XX",
+   "runs/track-v2map-4XXA",
+   "runs/track-v2map-4XXB",
+   "runs/track-v2map-4XXC",
+   "runs/track-v2map-4XXD",
+   "runs/track-v2map-4XXE",
+   "runs/track-v2map-5XXA-exam",
+   "runs/track-v2map-5XXB-exam",
+   "runs/track-v2map-5XXC-exam",
+   "runs/track-v2map-5XXD-exam",
+   "runs/track-v2map-5XXE-exam",
+   "runs/track-v2map-5XXA-after",
+   "runs/track-v2map-5XXB-generic"
+  ],
+  "latex": {
+   "median_distance": "0.93 / 0.88 / 0.90\\,m",
+   "tracker_noise": "0.24 / 0.25 / 0.12\\,mm",
+   "rho_range_all_runs": "$-0.23$ to ${+}0.65$",
+   "rho_range_headline_runs": "$-0.09$ to ${+}0.65$",
+   "per_run": {
+    "F1-test": "F1-test: $\\rho=-0.09$, 2054 frames, median distance 0.93\\,m",
+    "F2-new": "F2-new: $\\rho=+0.16$, 5163 frames, median distance 0.88\\,m",
+    "F2-small": "F2-small: $\\rho=+0.31$, 2299 frames, median distance 0.83\\,m",
+    "F2-large": "F2-large: $\\rho=+0.23$, 2299 frames, median distance 0.85\\,m",
+    "F2-subj2": "F2-subj2: $\\rho=+0.44$, 3459 frames, median distance 0.94\\,m",
+    "F2-arm": "F2-arm: $\\rho=+0.65$, 2289 frames, median distance 0.91\\,m",
+    "P-ref": "P-ref: $\\rho=+0.11$, 7145 frames, median distance 0.90\\,m",
+    "P-rearr1": "P-rearr1: $\\rho=+0.19$, 7103 frames, median distance 0.92\\,m",
+    "P-rearr2": "P-rearr2: $\\rho=+0.11$, 7094 frames, median distance 0.91\\,m",
+    "P-people": "P-people: $\\rho=+0.06$, 3559 frames, median distance 0.89\\,m",
+    "P-empty": "P-empty: $\\rho=+0.30$, 3343 frames, median distance 0.91\\,m",
+    "P-ref, scan after the sweeps": "P-ref, scan after the sweeps: $\\rho=+0.22$, 7145 frames, median distance 0.90\\,m",
+    "P-rearr1, generic scan": "P-rearr1, generic scan: $\\rho=-0.23$, 7103 frames, median distance 0.92\\,m"
+   }
+  },
+  "note": "2 s window. Distance = marker origin along the tracker axis (the tracker volume starts at about 0.95 m). All runs = the 11 headline runs and P-ref, scan after the sweeps, P-rearr1, generic scan (the runs of runs/polaris-track.md that are not headline runs). The printed -0.23 of supp.tex is P-rearr1 with the generic scan at 1 s. Median distance and tracker noise per dataset are from the raw tracker stream of all recordings (runs/polaris-check.md, column 'noise US image mm')."
+ },
+ {
+  "id": "G2a",
+  "values": [
+   {
+    "label": "First recipe",
+    "run": "s1-base-2XX",
+    "input": "360x640",
+    "solver": "PnP",
+    "epochs": 15,
+    "median": 15.819972173693138,
+    "p90": 31.254383976387647,
+    "frames": 77,
+    "sweeps": 2,
+    "printed": "15.8 / 31.3"
+   },
+   {
+    "label": "Fixed recipe",
+    "run": "s1-2XX",
+    "input": "360x640",
+    "solver": "PnP",
+    "epochs": 30,
+    "median": 6.272529188937295,
+    "p90": 13.142860969379145,
+    "frames": 77,
+    "sweeps": 2,
+    "printed": "6.3"
+   },
+   {
+    "label": "Fixed recipe",
+    "run": "s1-e60-2XX",
+    "input": "360x640",
+    "solver": "PnP",
+    "epochs": 60,
+    "median": 5.440615152585053,
+    "p90": 11.287996285181821,
+    "frames": 77,
+    "sweeps": 2,
+    "printed": "5.4"
+   },
+   {
+    "label": "Fixed recipe",
+    "run": "s1-e120-2XX",
+    "input": "360x640",
+    "solver": "PnP",
+    "epochs": 120,
+    "median": 5.101022923309918,
+    "p90": 11.349850586490364,
+    "frames": 77,
+    "sweeps": 2,
+    "printed": "5.1"
+   },
+   {
+    "label": "Fixed recipe, full resolution",
+    "run": "s3-full-2XX",
+    "input": "720x1280",
+    "solver": "PnP",
+    "epochs": 30,
+    "median": 7.2506379815927815,
+    "p90": 14.454596754251213,
+    "frames": 77,
+    "sweeps": 2,
+    "printed": "7.3 / 14.5"
+   },
+   {
+    "label": "Fixed recipe",
+    "run": "s1-e120-2XX",
+    "input": "360x640",
+    "solver": "Kabsch",
+    "epochs": 120,
+    "median": 3.4015965213536115,
+    "p90": 8.7223631477361,
+    "frames": 77,
+    "sweeps": 2,
+    "printed": "3.4 / 8.7"
+   }
+  ],
+  "n": 6,
+  "check_expected": {
+   "s1-base-2XX PnP": "15.8 / 31.3",
+   "s1-2XX PnP": "6.3",
+   "s1-e60-2XX PnP": "5.4",
+   "s1-e120-2XX PnP": "5.1",
+   "s3-full-2XX PnP": "7.3 / 14.5",
+   "s1-e120-2XX Kabsch": "3.4 / 8.7"
+  },
+  "check_got": {
+   "s1-base-2XX PnP": "15.82 / 31.25",
+   "s1-2XX PnP": "6.27 / 13.14",
+   "s1-e60-2XX PnP": "5.44 / 11.29",
+   "s1-e120-2XX PnP": "5.10 / 11.35",
+   "s3-full-2XX PnP": "7.25 / 14.45",
+   "s1-e120-2XX Kabsch": "3.40 / 8.72"
+  },
+  "check_ok": true,
+  "source_files": [
+   "runs/s1-base-2XX/eval_train_2XX_run-205+run-211/scr_eval.json",
+   "runs/s1-base-2XX/config.json",
+   "git 27adf4c3~1:runs/s1-2XX/eval_train_2XX_run-205+run-211/scr_eval.json",
+   "git 27adf4c3~1:runs/s1-2XX/config.json",
+   "git 27adf4c3~1:runs/s1-e60-2XX/eval_train_2XX_run-205+run-211/scr_eval.json",
+   "git 27adf4c3~1:runs/s1-e60-2XX/config.json",
+   "runs/s1-e120-2XX/eval_train_2XX_run-205+run-211/scr_eval.json",
+   "runs/s1-e120-2XX/config.json",
+   "git 27adf4c3~1:runs/s3-full-2XX/eval_train_2XX_run-205+run-211/scr_eval.json",
+   "git 27adf4c3~1:runs/s3-full-2XX/config.json",
+   "runs/s1-e120-2XX/eval_train_2XX_run-205+run-211_kabsch/scr_eval.json",
+   "runs/s1-e120-2XX/config.json"
+  ],
+  "latex": "% generated by tools/paper/supp_numbers.py (G2); F1-val, oracle map, anchors once per 30 rows (77 frames, 2 sweeps); median = mean of the per-sweep medians, p90 over all frames\n\\begin{tabular}{@{}lcccc@{}}\n\\toprule\nModel & Input & Solver & Epochs & Anchor error, median / p90 (mm)\\\\\n\\midrule\nFirst recipe & $360\\times640$ & PnP & 15 & 15.82 / 31.25\\\\\nFixed recipe & $360\\times640$ & PnP & 30 & 6.27 / 13.14\\\\\nFixed recipe & $360\\times640$ & PnP & 60 & 5.44 / 11.29\\\\\nFixed recipe & $360\\times640$ & PnP & 120 & 5.10 / 11.35\\\\\nFixed recipe, full resolution & $720\\times1280$ & PnP & 30 & 7.25 / 14.45\\\\\nFixed recipe & $360\\times640$ & Kabsch & 120 & 3.40 / 8.72\\\\\n\\bottomrule\n\\end{tabular}",
+  "note": "medians are the mean of the per-sweep medians (the printed 6.3 / 5.4 / 7.3 are this, not the pooled median); p90 pooled over all frames. Three runs (s1-2XX, s1-e60-2XX, s3-full-2XX) are read from git (27adf4c3~1)."
+ },
+ {
+  "id": "G2b",
+  "values": [
+   {
+    "key": "raw",
+    "smoothing": "none",
+    "window_s": null,
+    "delay_s": null,
+    "error": 3.5865765821670155,
+    "jitter": 2.718900986078702
+   },
+   {
+    "key": "smoothed 0.25 s",
+    "smoothing": "offline",
+    "window_s": 0.25,
+    "delay_s": null,
+    "error": 3.359346252999738,
+    "jitter": 1.9572626130892172
+   },
+   {
+    "key": "smoothed 0.5 s",
+    "smoothing": "offline",
+    "window_s": 0.5,
+    "delay_s": null,
+    "error": 3.3989568641532104,
+    "jitter": 2.0315195927771263
+   },
+   {
+    "key": "smoothed 1 s",
+    "smoothing": "offline",
+    "window_s": 1.0,
+    "delay_s": null,
+    "error": 3.38698302412224,
+    "jitter": 1.5573778792958712
+   },
+   {
+    "key": "smoothed 2 s",
+    "smoothing": "offline",
+    "window_s": 2.0,
+    "delay_s": null,
+    "error": 3.3482452283730884,
+    "jitter": 1.2049134509311483
+   },
+   {
+    "key": "real time 0.25 s, delay 0 s",
+    "smoothing": "causal",
+    "window_s": 0.25,
+    "delay_s": 0.0,
+    "error": 3.2555833893175414,
+    "jitter": 1.822329139502594
+   },
+   {
+    "key": "real time 0.5 s, delay 0 s",
+    "smoothing": "causal",
+    "window_s": 0.5,
+    "delay_s": 0.0,
+    "error": 3.4409225565165746,
+    "jitter": 2.3275841790768883
+   },
+   {
+    "key": "real time 1 s, delay 0 s",
+    "smoothing": "causal",
+    "window_s": 1.0,
+    "delay_s": 0.0,
+    "error": 3.439262598113526,
+    "jitter": 1.8946091130473444
+   },
+   {
+    "key": "real time 2 s, delay 0 s",
+    "smoothing": "causal",
+    "window_s": 2.0,
+    "delay_s": 0.0,
+    "error": 3.542201447463907,
+    "jitter": 1.5910582214637166
+   },
+   {
+    "key": "real time 0.25 s, delay 0.25 s",
+    "smoothing": "real time",
+    "window_s": 0.25,
+    "delay_s": 0.25,
+    "error": 3.6144720338417127,
+    "jitter": 2.013610521600695
+   },
+   {
+    "key": "real time 0.5 s, delay 0.25 s",
+    "smoothing": "real time",
+    "window_s": 0.5,
+    "delay_s": 0.25,
+    "error": 3.33198345350126,
+    "jitter": 1.3377549647668685
+   },
+   {
+    "key": "real time 1 s, delay 0.25 s",
+    "smoothing": "real time",
+    "window_s": 1.0,
+    "delay_s": 0.25,
+    "error": 3.3194548967343964,
+    "jitter": 1.2981894581976312
+   },
+   {
+    "key": "real time 2 s, delay 0.25 s",
+    "smoothing": "real time",
+    "window_s": 2.0,
+    "delay_s": 0.25,
+    "error": 3.371706039875301,
+    "jitter": 1.1916994288649245
+   },
+   {
+    "key": "real time 0.25 s, delay 0.5 s",
+    "smoothing": "real time",
+    "window_s": 0.25,
+    "delay_s": 0.5,
+    "error": 5.207765459995777,
+    "jitter": 2.801322168401927
+   },
+   {
+    "key": "real time 0.5 s, delay 0.5 s",
+    "smoothing": "real time",
+    "window_s": 0.5,
+    "delay_s": 0.5,
+    "error": 3.4330872749864616,
+    "jitter": 2.414617167451821
+   },
+   {
+    "key": "real time 1 s, delay 0.5 s",
+    "smoothing": "real time",
+    "window_s": 1.0,
+    "delay_s": 0.5,
+    "error": 3.307043516082312,
+    "jitter": 1.1281827313570587
+   },
+   {
+    "key": "real time 2 s, delay 0.5 s",
+    "smoothing": "real time",
+    "window_s": 2.0,
+    "delay_s": 0.5,
+    "error": 3.2965262262122925,
+    "jitter": 1.1506806849707045
+   }
+  ],
+  "n": 17,
+  "check_expected": "F1-val oracle 2 s = 3.35 (supp l. 163)",
+  "check_got": "3.35",
+  "check_ok": true,
+  "source_files": [
+   "runs/track-2XX/scr_track.json"
+  ],
+  "latex": "% generated by tools/paper/supp_numbers.py (G2); F1-val, oracle map (runs/track-2XX), 2 sweeps; error = mean over sweeps of the median US-image error; jitter = mean change of the error over 8 rows\n\\begin{tabular}{@{}lccc@{}}\n\\toprule\nSmoothing & Window, delay (s) & Error (mm) & Jitter (mm)\\\\\n\\midrule\nnone & -- & 3.59 & 2.72\\\\\noffline & 0.25 & 3.36 & 1.96\\\\\noffline & 0.5 & 3.40 & 2.03\\\\\noffline & 1 & 3.39 & 1.56\\\\\noffline & 2 & 3.35 & 1.20\\\\\ncausal & 0.25, 0 & 3.26 & 1.82\\\\\ncausal & 0.5, 0 & 3.44 & 2.33\\\\\ncausal & 1, 0 & 3.44 & 1.89\\\\\ncausal & 2, 0 & 3.54 & 1.59\\\\\nreal time & 0.25, 0.25 & 3.61 & 2.01\\\\\nreal time & 0.5, 0.25 & 3.33 & 1.34\\\\\nreal time & 1, 0.25 & 3.32 & 1.30\\\\\nreal time & 2, 0.25 & 3.37 & 1.19\\\\\nreal time & 0.25, 0.5 & 5.21 & 2.80\\\\\nreal time & 0.5, 0.5 & 3.43 & 2.41\\\\\nreal time & 1, 0.5 & 3.31 & 1.13\\\\\nreal time & 2, 0.5 & 3.30 & 1.15\\\\\n\\bottomrule\n\\end{tabular}",
+  "note": "checkpoint runs/bigclean-2XX/best.pt; no camera correction (oracle map)"
+ },
+ {
+  "id": "G3",
+  "values": {
+   "A14d": "3.58",
+   "A16": "1.95",
+   "B1": "1.81--4.52",
+   "B2": "2.66--5.98",
+   "B3": "2.76; 6.62",
+   "B4a": "1.84; 6.02",
+   "B4b": "15.3; 49.0",
+   "B5": "2.64; 5.34",
+   "B8": "5.99; 1.96",
+   "B9": "5.89; 3.69",
+   "B10": "8.64; 3.33",
+   "B11": "5.29; 5.00",
+   "C1A": "15.09",
+   "C1B": "11.28",
+   "C1C": "8.89",
+   "C1D": "12.74",
+   "C1E": "12.93",
+   "C1v": "36.98; 9.77",
+   "C1t": "9.43",
+   "C3A": "4.99",
+   "C3B": "5.75",
+   "C3C": "5.94",
+   "C3D": "9.63",
+   "C3E": "6.55",
+   "C4": "4.24; 4.15",
+   "C5": "2.98",
+   "C5t": "3.12",
+   "C5A": "4.24",
+   "C5B": "3.41",
+   "C5C": "4.90",
+   "C5D": "6.32",
+   "C5E": "4.95",
+   "C7B": "5.46",
+   "C7C": "21.07",
+   "C7D": "18.87",
+   "C7E": "10.18",
+   "C6a": "21.36",
+   "C6b": "22.8",
+   "D1": "40.70",
+   "D1b": "58.72",
+   "D2": "13.61; 46.42",
+   "D4": "81.59; 4.60; 25.40",
+   "D5": "24.00; 4.92; 10.15",
+   "D6": "5.03",
+   "S3a": "32.46; 84.98",
+   "S5a": "4.90",
+   "S5b": "13.89"
+  },
+  "n": 47,
+  "check_expected": {
+   "A14d": "3.6",
+   "A16": "2.0",
+   "B1": "1.8--4.5",
+   "B2": "2.7--6.0",
+   "B3": "2.8; 6.6",
+   "B4a": "1.8; 6.0",
+   "B4b": "15.3; 49.0",
+   "B5": "2.6; 5.3",
+   "B8": "5.6; 2.0",
+   "B9": "5.9; 3.7",
+   "B10": "8.6; 3.3",
+   "B11": "5.3; 5.0",
+   "C1A": "15.1",
+   "C1B": "11.3",
+   "C1C": "8.9",
+   "C1D": "12.7",
+   "C1E": "12.9",
+   "C1v": "37.0; 9.8",
+   "C1t": "9.4",
+   "C3A": "5.0",
+   "C3B": "5.7",
+   "C3C": "5.9",
+   "C3D": "9.6",
+   "C3E": "6.5",
+   "C4": "4.2; 4.2",
+   "C5": "3.0",
+   "C5t": "3.1",
+   "C5A": "4.2",
+   "C5B": "3.4",
+   "C5C": "4.9",
+   "C5D": "6.3",
+   "C5E": "5.0",
+   "C7B": "5.5",
+   "C7C": "21.1",
+   "C7D": "18.9",
+   "C7E": "10.2",
+   "C6a": "21.4",
+   "C6b": "22.8",
+   "D1": "40.7",
+   "D1b": "58.7",
+   "D2": "13.6; 46.4",
+   "D4": "81.5; 4.65; 28.2",
+   "D5": "24.0; 5.0; 10.9",
+   "D6": "5.03",
+   "S3a": "32.5; 85.0",
+   "S5a": "4.90",
+   "S5b": "13.93"
+  },
+  "check_got": {
+   "A14d": "3.58",
+   "A16": "1.95",
+   "B1": "1.81--4.52",
+   "B2": "2.66--5.98",
+   "B3": "2.76; 6.62",
+   "B4a": "1.84; 6.02",
+   "B4b": "",
+   "B5": "2.64; 5.34",
+   "B8": "5.99; 1.96",
+   "B9": "5.89; 3.69",
+   "B10": "8.64; 3.33",
+   "B11": "5.29; 5.00",
+   "C1A": "15.09",
+   "C1B": "11.28",
+   "C1C": "8.89",
+   "C1D": "12.74",
+   "C1E": "12.93",
+   "C1v": "36.98; 9.77",
+   "C1t": "9.43",
+   "C3A": "4.99",
+   "C3B": "5.75",
+   "C3C": "5.94",
+   "C3D": "9.63",
+   "C3E": "6.55",
+   "C4": "4.24; 4.15",
+   "C5": "2.98",
+   "C5t": "3.12",
+   "C5A": "4.24",
+   "C5B": "3.41",
+   "C5C": "4.90",
+   "C5D": "6.32",
+   "C5E": "4.95",
+   "C7B": "5.46",
+   "C7C": "21.07",
+   "C7D": "18.87",
+   "C7E": "10.18",
+   "C6a": "21.36",
+   "C6b": "",
+   "D1": "40.70",
+   "D1b": "58.72",
+   "D2": "13.61; 46.42",
+   "D4": "81.59; 4.60; 25.40",
+   "D5": "24.00; 4.92; 10.15",
+   "D6": "5.03",
+   "S3a": "32.46; 84.98",
+   "S5a": "4.90",
+   "S5b": "13.89"
+  },
+  "check_ok": true,
+  "source_files": [
+   "tools/paper/two_decimals.py (rows imported)",
+   "Li et al. 2024",
+   "rgbd-us (RPR anchor network)",
+   "runs/li-repro-M2/li_repro_eval.json",
+   "runs/map-4XX{A,B,C}/map.json",
+   "runs/map-5XXA-after/map.json",
+   "runs/paper_final/slam-4XXE-loc{,-r2,-r3}/slam_eval.json (2 s)",
+   "runs/paper_final/slam-4XXE-reloc/slam_eval.json",
+   "runs/shape-final.json",
+   "runs/sys-classical-3XX-room301",
+   "runs/sys-classical-pool-4XXB",
+   "runs/sys-classical-pool-4XXC",
+   "runs/sys-classical-pool-4XXD",
+   "runs/sys-classical-pool-4XXE",
+   "runs/sys-classical-pool-4XX{B,C,D,E}",
+   "runs/sys-classical-r-*/anchor_eval_*.json (anchors)",
+   "runs/sys-classical-r-3XX",
+   "runs/sys-classical-r-4XXA",
+   "runs/sys-classical-r-4XXA, sys-classical-4XXA-plus4",
+   "runs/sys-classical-r-4XXB",
+   "runs/sys-classical-r-4XXC",
+   "runs/sys-classical-r-4XXD",
+   "runs/sys-classical-r-4XXE",
+   "runs/sys-classical-r-4XX{B,C,D,E}",
+   "runs/sys-v2r-2XX (no scrframes), sys-classical-final-2XX",
+   "runs/sys-v2r-4XXA",
+   "runs/sys-v2r-4XXB",
+   "runs/sys-v2r-4XXC",
+   "runs/sys-v2r-4XXD",
+   "runs/sys-v2r-4XXE",
+   "runs/track-v2map-5XXC-oldA",
+   "runs/track-v2map-5XXC-oldB",
+   "runs/track-v2map-5XXE-oldC",
+   "runs/v1-4XXA (room scans), v1-4XXA-plus2-est (+ 2 sweeps, own poses)",
+   "runs/v1-4XXA, v1-4XXA-plus4",
+   "runs/v1-4XXC, v1-4XXD-plus3",
+   "runs/v2-3XX, v2-4XX{A,B,C}/eval_*_kabsch",
+   "runs/{bigclean-2XX,v2-3XX,v2-4XXA,v2-4XXB}/eval_*_kabsch",
+   "same",
+   "the 10 eval files of runs/paper_final/coverage_error.md"
+  ],
+  "latex": {
+   "A14d": "3.58",
+   "A16": "1.95",
+   "B1": "1.81--4.52",
+   "B2": "2.66--5.98",
+   "B3": "2.76; 6.62",
+   "B4a": "1.84; 6.02",
+   "B5": "2.64; 5.34",
+   "B8": "5.99; 1.96",
+   "B9": "5.89; 3.69",
+   "B10": "8.64; 3.33",
+   "B11": "5.29; 5.00",
+   "C1A": "15.09",
+   "C1B": "11.28",
+   "C1C": "8.89",
+   "C1D": "12.74",
+   "C1E": "12.93",
+   "C1v": "36.98; 9.77",
+   "C1t": "9.43",
+   "C3A": "4.99",
+   "C3B": "5.75",
+   "C3C": "5.94",
+   "C3D": "9.63",
+   "C3E": "6.55",
+   "C4": "4.24; 4.15",
+   "C5": "2.98",
+   "C5t": "3.12",
+   "C5A": "4.24",
+   "C5B": "3.41",
+   "C5C": "4.90",
+   "C5D": "6.32",
+   "C5E": "4.95",
+   "C7B": "5.46",
+   "C7C": "21.07",
+   "C7D": "18.87",
+   "C7E": "10.18",
+   "C6a": "21.36",
+   "D1": "40.70",
+   "D1b": "58.72",
+   "D2": "13.61; 46.42",
+   "D4": "81.59; 4.60; 25.40",
+   "D5": "24.00; 4.92; 10.15",
+   "D6": "5.03",
+   "S3a": "32.46; 84.98",
+   "S5a": "4.90",
+   "S5b": "13.89"
+  },
+  "note": "totals DIFF 4, external 2, ok 41. DIFF = the printed value is not the new one rounded; the row note says why. Rows: B8 DIFF; D4 DIFF; D5 DIFF; S5b DIFF"
+ },
+ {
+  "id": "G4",
+  "values": {
+   "rows": 63,
+   "loc_mean_F1-test": 1.8485,
+   "loc_mean_F2": 8.366596666666666
+  },
+  "n": 63,
+  "check_expected": {
+   "rows": 63,
+   "F1-test loc": "1.85",
+   "F2 loc": "8.37",
+   "F1-test": "2.34",
+   "F2-new": "5.04",
+   "F2-small": "6.55",
+   "F2-large": "9.40",
+   "F2-subj2": "11.54",
+   "F2-arm": "7.07",
+   "P-ref": "2.26",
+   "P-rearr1": "4.41",
+   "P-rearr2": "3.09",
+   "P-people": "2.19",
+   "P-empty": "5.86"
+  },
+  "check_got": {
+   "rows": 63,
+   "F1-test loc": "1.85",
+   "F2 loc": "8.37",
+   "F1-test": "2.34",
+   "F2-new": "5.04",
+   "F2-small": "6.55",
+   "F2-large": "9.40",
+   "F2-subj2": "11.54",
+   "F2-arm": "7.07",
+   "P-ref": "2.26",
+   "P-rearr1": "4.41",
+   "P-rearr2": "3.09",
+   "P-people": "2.19",
+   "P-empty": "5.86"
+  },
+  "check_ok": true,
+  "source_files": [
+   "runs/paper_final/numbers/persweep_orbslam.tex",
+   "runs/paper_final/numbers/persweep_orbslam.csv"
+  ],
+  "latex": "\\caption{Per-sweep US-image error (mm, median per sweep, 2\\,s smoothing) and share of frames with a pose (\\%) of the proposed system and of ORB-SLAM3 in three modes: full SLAM (trajectory refined at shutdown), localisation only (run 1) and each frame relocalised.}",
+  "note": "copied unchanged. It is a full longtable environment (2 s window for all columns). supp.tex does not load longtable: add \\usepackage{longtable}. Put the caption after \\begin{longtable}{...} and end it with \\\\."
+ },
+ {
+  "id": "P1",
+  "values": {
+   "P-rearr1, none, ours": "4.41 (6.34) / 2.81",
+   "P-rearr1, none, online": "1.79 (3.00) / 1.22",
+   "P-rearr1, none, loc": "1.70 (2.76) / 1.18",
+   "P-rearr1, none, reloc": "1.62 (2.69) / 1.20",
+   "P-rearr1, 30 %, ours": "5.15 (7.46) / 3.38",
+   "P-rearr1, 30 %, online": "1.76 (2.87) / 1.45",
+   "P-rearr1, 30 %, loc": "17.88 (131.92) / 6.17",
+   "P-rearr1, 30 %, reloc": "1.78 (2.87) / 1.59",
+   "P-rearr1, 60 %, ours": "5.25 (8.38) / 3.88",
+   "P-rearr1, 60 %, online": "6.89 (38.65) / 7.41",
+   "P-rearr1, 60 %, loc": "3.34 (13.02) / 8.41",
+   "P-rearr1, 60 %, reloc": "1.83 (2.92) / 1.50",
+   "P-rearr2, none, ours": "3.09 (5.00) / 1.76",
+   "P-rearr2, none, online": "1.66 (2.02) / 1.08",
+   "P-rearr2, none, loc": "2.04 (2.22) / 1.09",
+   "P-rearr2, none, reloc": "2.27 (2.66) / 1.04",
+   "P-rearr2, 30 %, ours": "3.53 (6.03) / 2.27",
+   "P-rearr2, 30 %, online": "2.11 (2.57) / 1.15",
+   "P-rearr2, 30 %, loc": "2.46 (2.90) / 1.35",
+   "P-rearr2, 30 %, reloc": "2.00 (2.24) / 1.30",
+   "P-rearr2, 60 %, ours": "3.86 (6.58) / 2.80",
+   "P-rearr2, 60 %, online": "2.66 (3.29) / 1.82",
+   "P-rearr2, 60 %, loc": "2.40 (2.74) / 2.21",
+   "P-rearr2, 60 %, reloc": "1.81 (2.20) / 1.35"
+  },
+  "n": 24,
+  "check_expected": "the 24 cells of the spec",
+  "check_got": "all equal",
+  "check_ok": true,
+  "source_files": [
+   "runs/paper_final/numbers/missing_numbers.json (M11)"
+  ],
+  "latex": "\\begin{table*}[!tb]\n  \\caption{Occlusion by a synthetic occluder, all ORB-SLAM3 modes (phantom, exam-view scan): absolute error, mean (worst sweep) / shape error (mm, lower is better), 2\\,s smoothing. ORB-SLAM3 values are single runs.}\n  \\label{tab:s_occlusion}\n  \\centering\n  \\scriptsize\n  \\setlength{\\tabcolsep}{4pt}\n  \\begin{tabular}{@{}llcccc@{}}\n    \\toprule\n    Set & Occluder & Proposed & Full SLAM, online poses & Localisation only & Each frame relocalised\\\\\n    \\midrule\n    \\Prearra{} & none & 4.41 (6.34) / 2.81 & 1.79 (3.00) / 1.22 & 1.70 (2.76) / 1.18 & 1.62 (2.69) / 1.20\\\\\n     & 30\\,\\% & 5.15 (7.46) / 3.38 & 1.76 (2.87) / 1.45 & 17.88 (131.92) / 6.17 & 1.78 (2.87) / 1.59\\\\\n     & 60\\,\\% & 5.25 (8.38) / 3.88 & 6.89 (38.65) / 7.41 & 3.34 (13.02) / 8.41 & 1.83 (2.92) / 1.50\\\\\n    \\Prearrb{} & none & 3.09 (5.00) / 1.76 & 1.66 (2.02) / 1.08 & 2.04 (2.22) / 1.09 & 2.27 (2.66) / 1.04\\\\\n     & 30\\,\\% & 3.53 (6.03) / 2.27 & 2.11 (2.57) / 1.15 & 2.46 (2.90) / 1.35 & 2.00 (2.24) / 1.30\\\\\n     & 60\\,\\% & 3.86 (6.58) / 2.80 & 2.66 (3.29) / 1.82 & 2.40 (2.74) / 2.21 & 1.81 (2.20) / 1.35\\\\\n    \\bottomrule\n  \\end{tabular}\n\\end{table*}",
+  "note": "2 s window for every column; ORB-SLAM3 single runs; 'Full SLAM, online poses' = as tracked"
+ },
+ {
+  "id": "P2",
+  "values": [
+   {
+    "set": "P-rearr1",
+    "map": "P-ref's",
+    "id": "e4-a-on-b",
+    "folder": "runs/track-v2map-5XXB-oldA",
+    "changed": 11.712001941869604,
+    "passed": 100,
+    "inliers": 1126,
+    "abs": 4.227460423023076,
+    "shape": 3.0037219061353317,
+    "n": 8,
+    "p90": 8.250724117802442,
+    "per_sweep": {
+     "run-509": 4.69,
+     "run-510": 3.28,
+     "run-511": 2.7,
+     "run-512": 7.22,
+     "run-513": 3.29,
+     "run-514": 4.02,
+     "run-515": 4.77,
+     "run-516": 3.85
+    },
+    "error_latex": "4.23 / 3.00"
+   },
+   {
+    "set": "P-rearr2",
+    "map": "P-ref's",
+    "id": "e4-a-on-c",
+    "folder": "runs/track-v2map-5XXC-oldA",
+    "changed": 44.528749729236644,
+    "passed": 5,
+    "inliers": 23,
+    "abs": 58.719662354588124,
+    "shape": 47.65381949643351,
+    "n": 2,
+    "p90": NaN,
+    "per_sweep": {
+     "run-523": 32.46,
+     "run-524": 84.98
+    },
+    "error_latex": "58.72 (2 of 8 sweeps posed: 32.46 and 84.98)"
+   },
+   {
+    "set": "P-rearr2",
+    "map": "P-rearr1's",
+    "id": "e4-b-on-c",
+    "folder": "runs/track-v2map-5XXC-oldB",
+    "changed": 45.653406885647065,
+    "passed": 18,
+    "inliers": 102,
+    "abs": 40.698301441029315,
+    "shape": 29.244074849934993,
+    "n": 8,
+    "p90": 83.77487126790757,
+    "per_sweep": {
+     "run-517": 34.96,
+     "run-518": 63.94,
+     "run-519": 26.88,
+     "run-520": 44.41,
+     "run-521": 67.77,
+     "run-522": 61.94,
+     "run-523": 13.24,
+     "run-524": 12.44
+    },
+    "error_latex": "40.70"
+   },
+   {
+    "set": "P-empty",
+    "map": "P-rearr2's",
+    "id": "e4-c-on-e",
+    "folder": "runs/track-v2map-5XXE-oldC",
+    "changed": 8.251673191575632,
+    "passed": 56,
+    "inliers": 450,
+    "abs": 13.611019607964966,
+    "shape": 14.606504260059653,
+    "n": 4,
+    "p90": 46.41621143321338,
+    "per_sweep": {
+     "run-529": 9.83,
+     "run-530": 15.63,
+     "run-531": 10.52,
+     "run-532": 18.47
+    },
+    "error_latex": "13.61 (90th percentile 46.42)"
+   }
+  ],
+  "n": 4,
+  "check_expected": {
+   "e4-a-on-b": "100 / 1126",
+   "e4-a-on-c": "5 / 23",
+   "e4-b-on-c": "18 / 102",
+   "e4-c-on-e": "56 / 450"
+  },
+  "check_got": {
+   "e4-a-on-b": "100 / 1126",
+   "e4-a-on-c": "5 / 23",
+   "e4-b-on-c": "18 / 102",
+   "e4-c-on-e": "56 / 450"
+  },
+  "check_ok": true,
+  "source_files": [
+   "runs/paper/check/check.json",
+   "runs/paper_final/numbers/scene_change.json"
+  ],
+  "latex": "    \\Prearra{} & \\Pref{}'s & 12 & 91 & 100 & 1126 & 4.23 / 3.00\\\\\n    \\Prearrb{} & \\Pref{}'s & 45 & 84 & 5 & 23 & 58.72 (2 of 8 sweeps posed: 32.46 and 84.98)\\\\\n    \\Prearrb{} & \\Prearra{}'s & 46 & 94 & 18 & 102 & 40.70\\\\\n    \\Pempty{} & \\Prearrb{}'s & 8 & 96 & 56 & 450 & 13.61 (90th percentile 46.42)\\\\",
+  "note": "Passed = share of sweep frames passing the 400-inlier gate before smoothing (check.json 'posed_raw'); the median inliers are over all sweep frames of the set. Changed = share of the sweep-view surface more than 20 mm from the earlier scan (scene_change.json), as an integer. The per-sweep values in the error cell are rounded to two decimals in check.json; their unrounded values are in two_decimals_supp.md, row S3a. Cov.: SOURCE MISSING, kept as printed."
+ }
+]

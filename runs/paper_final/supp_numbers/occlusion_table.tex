@@ -1,0 +1,19 @@
+\begin{table*}[!tb]
+  \caption{Occlusion by a synthetic occluder, all ORB-SLAM3 modes (phantom, exam-view scan): absolute error, mean (worst sweep) / shape error (mm, lower is better), 2\,s smoothing. ORB-SLAM3 values are single runs.}
+  \label{tab:s_occlusion}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    Set & Occluder & Proposed & Full SLAM, online poses & Localisation only & Each frame relocalised\\
+    \midrule
+    \Prearra{} & none & 4.41 (6.34) / 2.81 & 1.79 (3.00) / 1.22 & 1.70 (2.76) / 1.18 & 1.62 (2.69) / 1.20\\
+     & 30\,\% & 5.15 (7.46) / 3.38 & 1.76 (2.87) / 1.45 & 17.88 (131.92) / 6.17 & 1.78 (2.87) / 1.59\\
+     & 60\,\% & 5.25 (8.38) / 3.88 & 6.89 (38.65) / 7.41 & 3.34 (13.02) / 8.41 & 1.83 (2.92) / 1.50\\
+    \Prearrb{} & none & 3.09 (5.00) / 1.76 & 1.66 (2.02) / 1.08 & 2.04 (2.22) / 1.09 & 2.27 (2.66) / 1.04\\
+     & 30\,\% & 3.53 (6.03) / 2.27 & 2.11 (2.57) / 1.15 & 2.46 (2.90) / 1.35 & 2.00 (2.24) / 1.30\\
+     & 60\,\% & 3.86 (6.58) / 2.80 & 2.66 (3.29) / 1.82 & 2.40 (2.74) / 2.21 & 1.81 (2.20) / 1.35\\
+    \bottomrule
+  \end{tabular}
+\end{table*}
