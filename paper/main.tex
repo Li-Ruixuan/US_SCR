@@ -84,13 +84,13 @@ Sensorless methods estimate the probe motion from the US images themselves, clas
 
 A camera mounted on the probe seeing the surroundings can also provide this reference. RGB-D cameras are small and inexpensive, and their depth gives metric 3D structure. Existing camera-based approaches, however, are limited. Sun et al.\ \cite{sun2014skin} tracked skin features by visual SLAM, which gives poses relative to the skin. Such visual and visual--inertial odometry accumulates error with the distance travelled \cite{buchanan2024vio,he2024probemounted}. Absolute methods rely on a prepared scene or a prior model. ProbeSight localises a probe camera against a prior high-resolution surface map of the anatomy by inverse rendering \cite{wang2017probesight}. Huang et al.\ \cite{huang2025lightweight} regress the probe pose from two lightweight cameras relative to a workspace with coloured markers. Zhang et al.\ align camera images with a simulated replica of a textured workspace \cite{zhang2025servoing} and combine global visual guidance with local B-mode cues \cite{zhang2026seeing}. MLRecon tracks the probe from an external RGB-D camera without markers \cite{zhang2026mlrecon}, which reintroduces the line-of-sight constraint. Thus, existing camera-based methods either drift or depend on a prepared scene, a prior model of the anatomy or an external camera.
 
-Busam et al.\ \cite{busam2018insideout} mounted an RGB-D camera on a transrectal probe, facing away from the patient. They tracked it by visual SLAM against a map of the operating room and compared the resulting 3D US reconstruction with an optical tracker. Keypoint-based SLAM systems such as ORB-SLAM3 \cite{campos2021orbslam3} combine frame-to-frame tracking, keyframe selection, bundle adjustment, loop closing and place recognition, and they carry a tracking state from frame to frame. When this state is wrong, for example after a hand has blocked part of the view, the error is carried into the following frames and may go undetected. For 3D US reconstruction, a silent failure of a whole sweep is harder to handle than a known, bounded error. Thus, it is important to investigate a room-referenced tracker that estimates the pose of every frame independently.
+Busam et al.\ \cite{busam2018insideout} mounted an RGB-D camera on a transrectal probe, facing away from the patient. They tracked it by visual SLAM against a map of the operating room and compared the resulting 3D US reconstruction with an optical tracker. Keypoint-based SLAM systems such as ORB-SLAM3 \cite{campos2021orbslam3} combine frame-to-frame tracking, keyframe selection, bundle adjustment, loop closing and place recognition, and they carry a tracking state from frame to frame. When part of the view has been blocked, the error is carried into the following frames and may go undetected. For 3D US reconstruction, a silent failure of a whole sweep is harder to handle than a known, bounded error. Thus, it is important to investigate a room-referenced tracker that estimates the pose of every frame independently.
 
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_overview.png}
-  \caption{System overview and network architecture. (a)~Before the examination: the room scan is self-mapped and the network is trained on the resulting labels. (b)~During the examination: per-frame scene coordinates, Kabsch RANSAC with the measured depth, temporal smoothing and the probe calibration give the pose of the US image. (c)~Network, labels and loss.}
+  \caption{System overview and network architecture. (a)~Before the examination: the RGB-D room scan is self-mapped, and the network is trained on the labels of the resulting poses $\mathbf{T}_k$. (b)~During the examination: the network predicts room points for every cell, then gives the pose of the US image, and compounding gives the 3D US volume. (c)~Network, labels and loss.}
   \label{fig:overview}
 \end{figure*}
 
@@ -100,7 +100,7 @@ This paper proposes a tracker-free approach to 3D US reconstruction from freehan
 \begin{itemize}
   \item investigation of the feasibility of tracker-free freehand US with a probe-mounted RGB-D camera and a room-referenced SCR network.
   \item development of a self-supervised mapping method, in which one SCR network learns a room from a short scan of it, labelled by its own poses and the measured depth.
-  \item identification of the operating conditions of the approach (coverage of the examination views, map quality, scene changes and occlusion), and a resulting room-scan protocol with checks before the examination.
+  \item identification of the operating conditions of the approach (coverage of the examination views, map quality, scene changes and occlusion), and a resulting room-scan protocol with a coverage check before the examination.
   \item experimental validation on a phantom and on the forearms of two volunteers against an optical tracker, separating the cost of mapping from that of tracking and the placement of the volume from its shape.
 \end{itemize}
 The rest of the paper is organised as follows. Section~\ref{sec:method} presents the proposed method. Section~\ref{sec:experiments} describes the experimental setup, the datasets, the experiment design and the evaluation criteria. Section~\ref{sec:results} reports the experimental results. Finally, the discussion and conclusion are given in Sections~\ref{sec:discussion} and~\ref{sec:conclusion}, respectively.
@@ -116,7 +116,7 @@ The proposed system has four components as shown in Fig.~\ref{fig:overview}. The
 
 \subsection{Problem Statement and Notation}
 \label{sec:notation}
-The RGB-D camera is rigidly mounted on the US probe and faces the room (Fig.~\ref{fig:overview}b). A RGB-D camera frame consists of a colour image $I\in[0,1]^{H\times W\times3}$ and a depth image $D\in\mathbb{R}^{H\times W}$ that is registered to it. A pixel position is $\mathbf{u}=(u,v)$ in $I$. The matrix $\mathbf{K}\in\mathbb{R}^{3\times3}$ holds the focal lengths and the principal point of the colour camera. Before the examination, the operator records a room scan of $N$ RGB-D camera frames $(I_k,D_k)$, $k=1,\dots,N$, preferably along the planned sweep paths. During the examination, the operator records sweeps, whose camera frames $(I_t,D_t)$ are indexed by $t$.  
+The RGB-D camera is rigidly mounted on the US probe and faces the room (Fig.~\ref{fig:setup}). A RGB-D camera frame consists of a colour image $I\in[0,1]^{H\times W\times3}$ and a depth image $D\in\mathbb{R}^{H\times W}$ that is registered to it. A pixel position is $\mathbf{u}=(u,v)$ in $I$. The matrix $\mathbf{K}\in\mathbb{R}^{3\times3}$ holds the focal lengths and the principal point of the colour camera. Before the examination, the operator records a room scan of $N$ RGB-D camera frames $(I_k,D_k)$, $k=1,\dots,N$, preferably along the planned sweep paths. During the examination, the operator records sweeps, whose camera frames $(I_t,D_t)$ are indexed by $t$.  
 
 The accuracy of the approach rests on two assumptions. (i)~Most of the room surfaces seen by the camera are unchanged between the room scan and the sweeps. (ii)~The sweep views lie close to views of the room scan. The camera mount is further assumed to stay rigid across sessions, and the room to contain enough depth structure for iterative closest point (ICP) registration.
 
@@ -139,7 +139,7 @@ where $g$ is a fixed geometric solver, $\hat{\mathbf{T}}_t$ the estimate of $\Tf
 \label{sec:network}
 A learned room model can give the pose in two other ways, by regressing the pose directly from the image, or by matching keypoints against a stored map. A pose-regression network maps the whole image to one pose and is less accurate than geometry-based methods \cite{sattler2019}. It cannot discard an image region that has changed, such as a hand in view. A keypoint map must be stored and matched for every frame. SCR keeps an exact geometric solver and learns only the correspondences, so that every cell gives its own 2D--3D correspondence and RANSAC can discard the cells that disagree. The network is then the map of the room; no point cloud or keyframe database is kept.
 
-The network $f_\theta$, with $\theta=(\phi,\psi)$, consists of an encoder $E_\phi$ and a head $H_\psi$ as shown in Fig.~\ref{fig:overview}c. The encoder is an ImageNet-pretrained EfficientNet-B0 \cite{tan2019efficientnet}, applied to the colour image resized to $360\times640$ and normalised with the ImageNet mean and standard deviation. It gives two feature maps $(\mathbf{F}_8,\mathbf{F}_{16})=E_\phi(I)$. The map $\mathbf{F}_8\in\mathbb{R}^{h_c\times w_c\times40}$ at stride 8 matches the cell grid of $h_c\times w_c=45\times80$ cells, each of $16\times16$ pixels of the full-resolution colour image. The map $\mathbf{F}_{16}$ at stride 16 has 112 channels and describes a larger image region around each cell. $\mathbf{F}_{16}$ is upsampled to the stride-8 grid by $\mathrm{Up}(\cdot)$, and the two are concatenated,
+The network $f_\theta$, with $\theta=(\phi,\psi)$, consists of an encoder $E_\phi$ and a head $H_\psi$ as shown in Fig.~\ref{fig:overview}c. The encoder is an ImageNet-pretrained EfficientNet-B0 \cite{tan2019efficientnet} (blocks 0--5), applied to the colour image resized to $360\times640$ and normalised with the ImageNet mean and standard deviation. It gives two feature maps $(\mathbf{F}_8,\mathbf{F}_{16})=E_\phi(I)$. The map $\mathbf{F}_8\in\mathbb{R}^{h_c\times w_c\times40}$ at stride 8 matches the cell grid of $h_c\times w_c=45\times80$ cells, each of $16\times16$ pixels of the full-resolution colour image. The map $\mathbf{F}_{16}$ at stride 16 has 112 channels and describes a larger image region around each cell. $\mathbf{F}_{16}$ is upsampled to the stride-8 grid by $\mathrm{Up}(\cdot)$, and the two are concatenated,
 \begin{equation}
   \mathbf{F}=\big[\mathbf{F}_8,\ \mathrm{Up}(\mathbf{F}_{16})\big]\in\mathbb{R}^{h_c\times w_c\times152}.
   \label{eq:features}
@@ -149,7 +149,7 @@ The head $H_\psi$ consists of $1\times1$ convolutions with 152 to 512 channels, 
   \hat{\mathbf{Y}}=f_\theta(I)=\mathbf{c}+10^{3}\,H_\psi(\mathbf{F})\in\mathbb{R}^{h_c\times w_c\times3},
   \label{eq:network}
 \end{equation}
-with $\hat{\mathbf{y}}(\mathbf{u})\in\mathbb{R}^3$ the entry of cell $\mathbf{u}$, i.e.\ the point of the room surface, in $\{W\}$, that this cell sees. One image thus gives up to $h_cw_c=3600$ correspondences for the solver $g$. The head starts from PyTorch's default initialisation and runs in single precision; the encoder runs in mixed precision.
+with $\hat{\mathbf{y}}(\mathbf{u})\in\mathbb{R}^3$ the entry of cell $\mathbf{u}$, i.e.\ the point of the room surface, in $\{W\}$, that this cell sees. One image thus gives up to $h_cw_c=3600$ correspondences for the solver $g$. The head starts from PyTorch's default initialisation and runs in single precision; the encoder runs in mixed precision. The network has 3.0\,M parameters.
 
 The underlying assumption is that the features of a cell identify the room surface it sees well enough for the head to map them to one room point. This holds for views similar to the training views, but not necessarily for new viewpoints, which is why assumption~(ii) matters. The network takes RGB only; depth enters the labels and the solver $g$, but not the network input.
 
@@ -184,7 +184,7 @@ has a closed-form solution by singular value decomposition. The inliers of a pos
 
 \subsection{Self-Mapping Without a Tracker}
 \label{sec:mapping}
-Self-mapping estimates all $\mathbf{T}_k$ from the RGB-D room scan alone as described in Algorithm~\ref{alg:mapping}, in three stages: seed, rounds and refinement. The network cannot localise before it is trained, so the first frames are placed by depth alone. The seed frame defines the map frame $\{W\}$. Frames around it are placed by chaining frame-to-frame point-to-plane ICP on the depth outwards from the seed \cite{chen1992icp,low2004linear}. ICP uses points on a 4-pixel grid, and an alignment is accepted if at least 50\,\% of the points are inliers within 10\,mm and their RMS is at most 6\,mm. It uses nearest neighbours by a $k$-d tree and at most 8000 source points, and it starts from the identity, since the frames are consecutive (iterations and distances in Table~\ref{tab:params}). If the seed places too few frames, for example because a hand covers the camera, the seed moves on.
+Self-mapping estimates all $\mathbf{T}_k$ from the RGB-D room scan alone as described in Algorithm~\ref{alg:mapping}, in three stages: seed, rounds and refinement. The network cannot localise before it is trained, so the first frames are placed by depth alone. The seed frame defines the map frame $\{W\}$. Frames around it are placed by chaining frame-to-frame point-to-plane ICP on the depth outwards from the seed \cite{chen1992icp,low2004linear}. ICP uses points on a 4-pixel grid, and an alignment is accepted if at least 50\,\% of the points are inliers within 10\,mm and their RMS is at most 6\,mm. It uses nearest neighbours by a $k$-d tree and at most 8000 source points, and it starts from the identity, since the frames are consecutive (iterations and distances in Table~\ref{tab:params}). 
 
 Each round trains the network on the set $\mathcal{K}$ of placed frames and localises the others with it. Two rules decide which frames join $\mathcal{K}$. Near the map, a low inlier threshold lets the map grow into views the network has seen only partly, and a motion check rejects the wrong poses this admits: the pose of a joining frame may differ from that of the nearest placed frame of the same sequence, $\Delta\tau$ apart, by at most $500\,\mathrm{mm/s}\cdot\Delta\tau+20$\,mm in position and $90^\circ/\mathrm{s}\cdot\Delta\tau+5^\circ$ in orientation. Far from the map, no motion check is possible, so a frame joins only if it passes the stricter inlier gate of Sec.~\ref{sec:pose}; this admits a further sequence that has no ICP link to the first. Depth ICP then extends each placed segment at both ends, which places frames that the network does not yet localise. A final pass relocalises every frame with the same inlier gate as at test time, and the poses that pass are the initial poses $\mathbf{T}^0_k$.
 
@@ -268,25 +268,26 @@ Each US pixel is placed in the map frame $\{W\}$ by $\Tf{W}{U}(t)\,\mathbf{S}$, 
 \begin{figure}[t]
     \centering
     \includegraphics[width=0.96 \linewidth]{fig_setup.png}
-    \caption{Experimental setup. Ultrasound scanner, optical tracker (ground truth only) and RGB-D camera. Probe with the RGB-D camera in its holder and the marker array of the tracker. Frames: optical tracker $\{O\}$, marker $\{M\}$, RGB-D camera $\{C\}$ and US image $\{U\}$.}
+    \caption{Experimental setup. The 2D US probe carries the RGB-D camera $\{C\}$ in a 3D-printed holder and the marker array $\{M\}$ of the optical tracker $\{O\}$. The US images are in frame $\{U\}$. The tracker serves only the calibration and the ground truth.}
     \label{fig:setup}
 \end{figure}
 
 \subsection{Experimental Setup and Implementation}
 \label{sec:implementation}\label{sec:groundtruth}
-Fig.~\ref{fig:setup} shows the experimental setup. US data were acquired on an Ultrasonix machine (BK, Europe) with a 2D curvilinear US probe (4DC7-3/40). B-mode images of $640\times480$ pixels were grabbed at 20 frames/s, with a depth of 9\,cm and a pixel spacing of 0.23\,mm; the frequency was 6\,MHz with median speckle reduction and persistence 3. A RealSense D435i RGB-D camera (Intel Corp., Santa Clara, CA, USA) was rigidly mounted on the probe by a 3D-printed holder. It recorded colour images of $720\times1280$ pixels at about 30\,Hz, with depth aligned to colour by the RealSense SDK. An optical tracker (Polaris Vega, Northern Digital Inc., Waterloo, ON, Canada) tracked a passive marker array on the probe. It provides the oracle map and the ground truth (GT), and is not used by the proposed system.  
+Fig.~\ref{fig:setup} shows the experimental setup. US data were acquired on an Ultrasonix machine (AnalogicUS, Richmond, BC, Canada) with a 2D curvilinear US probe (4DC7-3/40). B-mode images of $640\times480$ pixels were grabbed at 20 frames/s, with a depth of 9\,cm and a pixel spacing of 0.23\,mm; the frequency was 6\,MHz with median speckle reduction and persistence 3. A RealSense D435i RGB-D camera (Intel Corp., Santa Clara, CA, USA) was rigidly mounted on the probe by a 3D-printed holder. It recorded colour images of $H\times W=720\times1280$ pixels at 30\,Hz, with depth aligned by the RealSense SDK. An optical tracker (Polaris Vega, Northern Digital Inc., Waterloo, ON, Canada) tracked a passive marker array on the probe. It provides the hand--eye calibration, the oracle map and the ground truth (GT), and is not used by the proposed system.
 
-The hand--eye calibration $\Tf{M}{\Ch}$ was estimated by fitting it jointly with the board pose to the corners of a fixed ChArUco board ($12\times9$ squares of 15\,mm) in the still frames of two calibration sessions. It gives the camera frame $\{\hat C\}$ implied by the calibration, which the tracker measures as $\Tf{O}{\Ch} =\Tf{O}{M} \,\Tf{M}{\Ch}$. The US calibration $\Tf{M}{U}$ was taken from \cite{li2025tusrec}, where it was obtained by a pinhead-based method. Tracker, camera and US images were synchronised by ROS message filter and matched by nearest timestamp.
-
-For a tracker-made map, an error of $\Tf{M}{\Ch}$ cancels, as labels, GT and $\Tf{\Ch}{U}$ share the same displaced frame $\{\Ch\}$. A self-made map refers to the physical camera $\{C\}$, so the error remains as the camera correction $\Tcorr$. It is estimated jointly with the alignment $\mathbf{A}=\Tf{O}{W}$ of $\{W\}$ to $\{O\}$ over the room-scan frames,
-\begin{equation}
-(\mathbf{A},\Tcorr)=\arg\min_{\mathbf{A},\,\Tcorr}\sum_k\sum_{\mathbf{p}\in\mathcal{P}}\bar{\rho}\big(\mathbf{r}_k(\mathbf{p})/\sigma_c\big),
-  \label{eq:calib}
-\end{equation}
-where $\mathbf{A},\Tcorr\in SE(3)$ and $\mathbf{r}_k(\mathbf{p})=\mathbf{A}\,\mathbf{T}_k\,\Tcorr\,\mathbf{p}-\Tf{O}{\Ch}(k)\,\mathbf{p}$ is the residual, with $\bar{\rho}$ and $\mathcal{P}$ as in Eq.~\eqref{eq:posegraph} and $\sigma_c=5$\,mm. The fit is initialised by ten alternating steps ($\mathbf{A}$ by a Kabsch fit, $\Tcorr$ from the mean rotation and median translation of the per-frame offsets). $\Tcorr$ is fitted once on \Ftest{} and reused unchanged on all other sets. The hand--eye calibration of Eq.~\eqref{eq:chain} is therefore $\Tf{M}{C}=\Tf{M}{\Ch}(\Tcorr)^{-1}$. $\mathbf{A}$ is used for evaluation only.
+The hand--eye calibration $\Tf{M}{\Ch}$ was estimated by a fixed ChArUco board ($12\times9$ squares of 15\,mm) in the still frames of two calibration sessions. It gives the camera frame $\{\hat C\}$ implied by the calibration, which the tracker measures as $\Tf{O}{\Ch}=\Tf{O}{M}\,\Tf{M}{\Ch}$. The US calibration $\Tf{M}{U}$ was taken from \cite{li2025tusrec}, where it was obtained by a pinhead-based method. Tracker, camera and US images were synchronised by ROS message filter and matched by nearest timestamp. The camera frame $\{C\}$ differs from $\{\hat C\}$ by the camera correction $\Tcorr$. It is fitted once on \Ftest{}, together with the alignment of the map to the tracker. The hand--eye calibration of Eq.~\eqref{eq:chain} is therefore $\Tf{M}{C}=\Tf{M}{\Ch}(\Tcorr)^{-1}$.
 
 The proposed method is implemented in PyTorch and runs on one RTX A4500 GPU (NVIDIA Corp., Santa Clara, CA, USA). Self-mapping takes about 30\,min per room and training the final network about 40\,min for 120 epochs. Table~\ref{tab:params} lists the main parameters of the proposed system.
-\begin{table}[t]
+
+
+\subsection{Datasets and Protocol}
+\label{sec:data}\label{sec:sessions}\label{sec:rules}\label{sec:protocol}
+All data were recorded in one room, on a femur silicone phantom (P sets) and on the forearms of volunteers (F sets), as listed in Table~\ref{tab:data}. The sets differ in the kind of room scan and in how the room differs between the room scan and the sweeps. In the \emph{exam-view} scan, the probe is held in the air along each of the sweep paths at sweep height and angle; this is the protocol proposed here. The \emph{generic} scan walks through the room without regard to the sweeps and tests the effect of coverage.
+
+Five sets have both scan kinds: the reference \Pref{}; \Prearra{} and \Prearrb{}, with the furniture rearranged; \Ppeople{}, with people moving in the background, in the layout of \Prearrb{} and with its map; and \Pempty{}, with the room emptied. Two sets have an exam-view scan only: \Fval{} used only to choose the settings, and \Ftest{} with a few objects moved. Five sets have a short generic scan only and form \Ftwo{} : the reference \Fnew{}; \Fsmall{} and \Flarge{}, with objects rearranged; \Fsubj{}, the second volunteer; and \Farm{}, with an arm in view of the camera. \Fsubj{} and \Farm{} use the map of \Flarge{}. The size of a room change is the share of the surface seen in the sweeps that lies more than 20\,mm from the earlier room scan \Pref{} or \Fnew{}).
+
+\begin{table}[bt]
   \caption{Main parameters of the proposed system.}
   \label{tab:params}
   \centering
@@ -299,7 +300,8 @@ The proposed method is implemented in PyTorch and runs on one RTX A4500 GPU (NVI
      & weight decay & $10^{-4}$\\
      & epochs & 120\\
      & warm-up / constant rate until & 1 / 60\,\% of steps\\
-     % & augmentation: brightness, contrast, gain & $\pm0.2$, 0.8--1.2, 0.9--1.1\\
+     & photometric augmentation: &\\
+     & brightness / contrast / gain & $\pm0.2$ / 0.8--1.2 / 0.9--1.1\\
      & valid label depth & 0.1--2\,m\\
     \midrule
     Pose & RANSAC samples & 256\\
@@ -328,94 +330,83 @@ The proposed method is implemented in PyTorch and runs on one RTX A4500 GPU (NVI
     \bottomrule
   \end{tabular}
 \end{table}
- 
 
-
-\subsection{Datasets and Protocol}
-\label{sec:data}\label{sec:sessions}\label{sec:rules}\label{sec:protocol}
-All data were recorded in one room, on a femur silicone phantom and forearms of volunteers. Table~\ref{tab:data} summarises the datasets. The 32 sweeps form five sets, one per room condition: the reference \Pref{}; a large and a very large rearrangement of the furniture, \Prearra{} and \Prearrb{}; people moving in the background, \Ppeople{}, in the layout of \Prearrb{} and with its room scans; and the emptied room, \Pempty{}. Each set has two room scans. The \emph{exam-view} scan follows the protocol below: the probe is held in the air along each of the four sweep paths (views) at sweep height and angle. The \emph{generic} scan walks the room and tests the effect of coverage.
-
-\Fval{} (2 sweeps) is used only to choose the settings. \Ftest{} (5 sweeps), later the same day with a few objects moved, is the in-vivo test with covering room scans. The 26 sweeps were recorded five days after \Fone{}, in five sets: a new session \Fnew{}, a small and a large room change, \Fsmall{} and \Flarge{}, the second volunteer \Fsubj{}, and an arm in view of the camera, \Farm{}. The room scans are short and generic, and \Fsubj{} and \Farm{} use the scans of \Flarge{}. \Ftwo{} is the uncontrolled case.
+The protocol adds a coverage check after the first sweep. The share of sweep frames with a room-scan pose within 30\,mm in position and $10^\circ$ in orientation is computed, searching all room-scan poses for each sweep frame. The examination proceeds if the room scan covers at least 80\,\%. All settings were chosen on \Fval{}, and the smoothing windows as the lowest error for their delay. Each network is trained on the room scan of its set only; \Ftwo{} networks were also trained on all room scans of \Ftwo{} up to the set. Mapping and training use every frame of the room scan that has a tracker pose, so that every map pose can be evaluated and the self-made and oracle maps are trained on the same frames.
 
 \begin{table}[!tb]
-  \caption{Datasets, all recorded in one room. Cov.: share of sweep viewpoints covered by the room scan (Sec.~\ref{sec:protocol}).}
+  \caption{Datasets. Cov.: coverage of the sweep viewpoints by the room scan. Exp.: experiments that use the set. Last column: room at sweep time and share of the surface that changed.}
   \label{tab:data}
   \centering
   \footnotesize
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{@{}lcl cc l@{}}
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}lcl cc c l@{}}
     \toprule
-    & & & \multicolumn{2}{c}{Cov.\ (\%)} & \\
+    & & & \multicolumn{2}{c}{Cov.\ (\%)} & & \\
     \cmidrule(lr){4-5}
-    Set & Sweeps & Map from & Exam & Gen. & Room at sweep time \\
+    Set & Sweeps & Map from & Exam & Gen. & Exp. & Room at sweep time \\
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Forearm, exam-view room scans}}\\
-    \Fval{}  & 2 & own & -- & -- & settings only \\
-    \Ftest{} & 5 & own & 93--96 & -- & few objects moved \\
+    \multicolumn{7}{@{}l}{\emph{Exam-view and generic room scan per set}}\\
+    \Pref{}    & 8 & own & 96 & 0  & 1--3 & unchanged \\
+    \Prearra{} & 8 & own & 75 & 93 & 1--3 & rearrangement, 11.7\,\% \\
+    \Prearrb{} & 8 & own & 96 & 78 & 1--3 & rearrangement, 44.5\,\% \\
+    \Ppeople{} & 4 & \Prearrb{} & 98 & 100 & 1--3 & people moving, 2.3\,\% \\
+    \Pempty{}  & 4 & own & 92 & 97 & 1--3 & room emptied, 11.6\,\% \\
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Phantom: exam-view and generic room scan per set}}\\
-    \Pref{}    & 8 & own & 96 & 0  & unchanged \\
-    \Prearra{} & 8 & own & 75 & 93 & large rearrangement \\
-    \Prearrb{} & 8 & own & 96 & 78 & very large rearrangement \\
-    \Ppeople{} & 4 & \Prearrb{} & 98 & 100 & people moving \\
-    \Pempty{}  & 4 & own & 92 & 97 & room emptied \\
+    \multicolumn{7}{@{}l}{\emph{Exam-view room scan only}}\\
+    \Fval{}  & 2 & own & -- & -- & -- & settings only \\
+    \Ftest{} & 5 & own & 93--96 & -- & 1, 2 & few objects moved \\
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Forearm, generic room scans, 40--90\,s}}\\
-    \Fnew{}   & 8 & own & -- & $\le$14 & new session \\
-    \Fsmall{} & 4 & own & -- & $\le$14 & small room change \\
-    \Flarge{} & 4 & own & -- & $\le$14 & large room change \\
-    \Fsubj{}  & 6 & \Flarge{} & -- & $\le$14 & second volunteer \\
-    \Farm{}   & 4 & \Flarge{} & -- & $\le$14 & obstacle in view \\
+    \multicolumn{7}{@{}l}{\emph{Generic room scan only}}\\
+    \Fnew{}   & 8 & own & -- & $\le$14 & 2 & reference \\
+    \Fsmall{} & 4 & own & -- & $\le$14 & 2 & room change, 16.5\,\% \\
+    \Flarge{} & 4 & own & -- & $\le$14 & 2 & room change, 23.4\,\% \\
+    \Fsubj{}  & 6 & \Flarge{} & -- & $\le$14 & 2 & second volunteer, 1.9\,\% \\
+    \Farm{}   & 4 & \Flarge{} & -- & $\le$14 & 2, 3 & obstacle in view, 1.6\,\% \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-The procedure has three steps. (a)~\emph{Exam-view scan:} the operator records the room scan with the probe held in the air along each planned sweep path, at sweep height and angle. (b)~\emph{Coverage check:} after the first sweep, the share of sweep frames with a room-scan pose within 30\,mm (camera centre) and $10^\circ$ (orientation) is computed, searching all room-scan poses for each sweep frame; the examination proceeds if it is at least 80\,\%. (c)~\emph{Map-age check:} the median Kabsch inlier count $n_t$ over the frames of a set flags an outdated map, in which case the room is rescanned; in this study the median was computed over all sweep frames of the set.
-
-All settings were chosen on \Fval{}, and the smoothing windows as the lowest error for their delay. Each network is trained on the room scan of its set only. Mapping and training use every frame of the room scan that has a tracker pose, so that every map pose can be evaluated against the tracker and the self-made and oracle maps are trained on the same frames. \Ftwo{} networks were also trained on all room scans of the day up to the set (\emph{pooled}; supplementary material). For the comparison with ORB-SLAM3, the systems are paired by sweep, and the mean difference is reported with a 95\,\% bootstrap interval and a Wilcoxon signed-rank test.
-
 \subsection{Experiment Design}
-Six experiments are reported. The first two test the system when both assumptions of Sec.~\ref{sec:notation} hold. The third relaxes assumption~(ii), and the fourth and fifth relax assumption~(i). The sixth compares the system with other trackers.
+\label{sec:expdesign}
+% Four experiments are reported; Table~\ref{tab:data} marks the sets used in each. The first tests the system when both assumptions of Sec.~\ref{sec:notation} hold and ablates its components. The second relaxes assumption~(ii), and the third relaxes assumption~(i). The fourth compares the system with other trackers on all sets.
 
-\emph{1) Accuracy with covering room scans.} Every phantom set is tracked with its exam-view scan, and \Ftest{} with its own room scans. The results are compared with the \emph{oracle map}, the same network trained on tracker poses of the room scan, which isolates mapping from tracking. On \Ftest{}, the system is also evaluated using only the room scan recorded before the sweeps (\emph{strict protocol}) and with the real-time and causal smoothing.  
+\emph{1) Accuracy and ablations.} Every set with an exam-view scan is tracked with it, and the results are compared with the oracle map. On \Ftest{}, the system is also evaluated using only the room scan recorded before the sweeps. Self-mapping is then repeated from scratch on \Ftest{} without loop closures and without the camera correction $\Tcorr$. The tracking settings are chosen on \Fval{} and varied on \Ftest{} with the self-made map: training length, geometric augmentation, input resolution and smoothing. $\Tcorr$ is also fitted on each \Ftest{} scan alone and refitted on \Flarge{}.
 
-\emph{2) Ablations.} Self-mapping is repeated from scratch on \Ftest{} without loop closures and without the camera correction $\Tcorr$. The tracking settings, chosen on \Fval{} (supplementary material), are varied on \Ftest{} with the self-made map: training length, geometric augmentation, input resolution and smoothing. $\Tcorr$ is fitted on each \Ftest{} scan alone, and refitted on \Flarge{}.
+\emph{2) Coverage of the examination views.} Every set with a generic scan is tracked with it. Sets with both scan kinds are also tracked with the exam-view scan, and on \Pref{} with both scans in one map. On \Ftest{}, only the first 20 and 40\,s of each room scan are mapped. The anchor error of single-image localisation (Sec.~\ref{sec:metrics}) is related to the distance to the nearest room-scan pose.
 
-\emph{3) Coverage of the examination views.} On the phantom, the same sweeps are tracked with the exam-view scan, the generic scan and both scans in one map. Per frame, the anchor error is related to the distance to the nearest room-scan pose. On \Ftest{}, only the first 20 and 40\,s of the room scans are mapped. \Ftwo{}, with short generic scans and a second volunteer, is the uncontrolled case.
+\emph{3) Scene changes and occlusion.} The map of an earlier set tracks the sweeps of a later set, which gives an outdated map. \Ppeople{} adds people moving in the background, and on \Pref{} the room scan is also recorded after the sweeps. For occlusion, a synthetic occluder is added to the sweep frames of \Prearra{} and \Prearrb{}, as by the operator's hand or arm. It is a skin-coloured, textured band over the full image height and 30\,\% or 60\,\% of the image width, appearing about 30\,\% of the sweep time. The room scans are not occluded, and all systems receive identical frames. \Farm{}, with an arm in view of the camera, is the real case.
 
-\emph{4) Scene changes.} On the phantom, the map of an earlier set tracks the sweeps of a later set (\emph{outdated} map). \Ppeople{} adds people moving in the background, and on \Pref{} the room scan is also recorded after the sweeps.
-
-\emph{5) Occlusion.} A synthetic occluder is added to the sweep frames of \Prearra{} and \Prearrb{} (16 sweeps), as by the operator's hand or arm. It is a band over the full image height and 30\,\% or 60\,\% of the image width, filled with a skin-like colour and a fixed texture, so that keypoint detectors find corners on it, at a depth of 0.4\,m. It appears for 3\,s every 10\,s, starting 5\,s into each sweep and alternating between the left and right side, so that about 30\,\% of the sweep time is occluded. The room scans are not occluded, and all systems receive identical frames. \Farm{}, with a real arm in view of the camera, is the real case.
-
-\emph{6) Comparison with other trackers}, on all sets (Table~\ref{tab:baselines}). The first four systems use a map labelled with tracker poses, so that only the localisation differs. \emph{Classical pipeline:} SIFT \cite{lowe2004sift} matches against room-scan keyframes, lifted to 3D with depth and solved by PnP-RANSAC \cite{lepetit2009epnp}, with SIFT RGB-D odometry in between and a pose graph \cite{liu2025rgb}. \emph{Pose regression:} a network that regresses the pose between a keyframe and the query, with learned odometry \cite{TODO-own-pose-regression}. \emph{Hybrid:} the per-frame SCR poses as anchors in the SIFT odometry with a pose graph. \emph{Odometry only:} SIFT odometry with each segment start posed by the tracker, a lower bound without a map. The SCR systems are smoothed over 2\,s, and the odometry, classical and hybrid systems use their pose graph. The remaining systems need no tracker. The classical pipeline is also run on the self-made map. \emph{US only:} the method of Li et al.\ \cite{li2024longterm}. \emph{ORB-SLAM3} \cite{campos2021orbslam3} in RGB-D mode is an established SLAM reference. 
-
-ORB-SLAM3 is run on one sequence per session, the room scan(s) followed by the sweeps. It maps the room scan, after which mapping is switched off (\loconly{}), so that the sweeps are tracked against a frozen room-scan map, the information available to the proposed system. For the paired test, the tracking state is also reset before every sweep frame (\reloc{}), the task the SCR network solves. In localisation mode, ORB-SLAM3 relocalises only after it has declared the camera lost, which in this mode never happens; one line was changed so that it relocalises as soon as tracking fails. Poses are scored as tracked, and frames not tracked count as without a pose. The alignment and its camera correction are fitted on the room-scan frames only, as for the proposed system, and the correction fitted on \Ftest{} is reused on the other sets. Its poses are smoothed over 2\,s. \fullslam{} and all modes under occlusion are reported in the supplementary material.
+\emph{4) Comparison with other trackers.} The oracle map and four baselines use a map labelled with tracker poses, so that only the localisation differs: a classical pipeline (SIFT \cite{lowe2004sift} matching against room-scan keyframes, with SIFT RGB-D odometry and a pose graph \cite{liu2025rgb}); pose regression with learned odometry \cite{TODO-own-pose-regression}; a hybrid with the SCR poses as anchors in the SIFT odometry; and odometry only, a lower bound without a map. Three systems need no tracker: the classical pipeline on the self-made map, the US-only method of Li et al.\ \cite{li2024longterm}, and ORB-SLAM3 \cite{campos2021orbslam3} in RGB-D mode. ORB-SLAM3 maps the room scan and is then run in three modes: \loconly{}, with mapping switched off so that the sweeps are tracked against a frozen map, the information available to the proposed system (the mode was changed to relocalise as soon as tracking fails); \reloc{}, with the tracking state reset before every frame, the task of the SCR network, which is used for the paired test; and \fullslam{}, with mapping on. Its alignment and camera correction are fitted on the room-scan frames only, as for the proposed system, and frames it does not track are left without a pose.
 
 \subsection{Evaluation Criteria}
 \label{sec:metrics}
-The \emph{tracking error} of frame $t$ is the mean distance between five pixel positions $\mathbf{p}\in\mathcal{V}$ of the US image placed with the estimated pose and with the tracker pose,
+The evaluation defines in the tracker frame $\{O\}$ using the alignment $\mathbf{A}=\Tf{O}{W}$ of $\{W\}$. It is fitted to the room-scan frames of each map by a robust fit of the map poses $\mathbf{T}_k$ to the tracker poses $\Tf{O}{\Ch}(k)$, on \Ftest{} jointly with $\Tcorr$. A tracker-made map needs no correction, the GT and $\Tf{\Ch}{U}$ all refer to $\{\hat C\}$. $\mathbf{A}$ is used for evaluation only. The tracking error of frame $t$ is the mean distance between five pixel positions (i.e.,  the centre and corners) $\mathbf{p}\in\mathcal{V}$ of the US image placed with the estimated pose and with the tracker pose,
 \begin{equation}
   \varepsilon_t=\frac{1}{5}\sum_{\mathbf{p}\in\mathcal{V}}\big\|\mathbf{A}\,\Tf{W}{U}(t)\,\mathbf{S}\,\mathbf{p}-\Tf{O}{U}(t)\,\mathbf{S}\,\mathbf{p}\big\|,
   \label{eq:error}
 \end{equation}
-where Eq.~\eqref{eq:chain} uses the smoothed pose $\bar{\mathbf{T}}_t$ unless stated and $\Tf{O}{U}(t)=\Tf{O}{M}(t)\,\Tf{M}{U}$ is the tracker pose. The points are the centre and the corners of a $320\times280$-pixel rectangle ($74\times64$\,mm), about 16\,cm from the camera, so that rotation errors enter with their lever arm to the image. The median per sweep is reported, and for each set the mean over its sweeps; for \Ftwo{} and for the phantom as a whole, the mean over their five sets. Errors are in millimetres, and lower is better. The following metrics are used.
+where Eq.~\eqref{eq:chain} uses the smoothed pose $\bar{\mathbf{T}}_t$ unless stated and $\Tf{O}{U}(t)=\Tf{O}{M}(t)\,\Tf{M}{U}$ is the tracker pose. The median per sweep is reported, and for each set the mean $\pm$ standard deviation over its sweeps; for \Ftwo{} and for the phantom as a whole, over their five sets. Errors are in millimetres, and lower is better. The following metrics are used.
 \begin{enumerate}
   \setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
   \item \emph{Absolute error:} Eq.~\eqref{eq:error} with one rigid alignment $\mathbf{A}$ per session; it measures where the volume is placed.
   \item \emph{Shape error:} Eq.~\eqref{eq:error} with $\mathbf{A}$ replaced by the best rigid fit of each sweep; it measures the distortion of the 3D US volume.
-  \item \emph{Worst sweep:} the largest per-sweep median of a set, reported where single sweeps fail.
-  \item \emph{Passed:} share of the sweep frames of a set that pass the inlier gate before smoothing; after smoothing, frames between passing ones also receive a pose. Higher is better.
-  \item \emph{Median inliers:} median Kabsch inlier count $n_t$ over the sweep frames of a set, used by the map-age check; higher is better.
   \item \emph{Coverage:} share of the sweep frames of a set with a room-scan pose within 30\,mm and $10^\circ$ (Sec.~\ref{sec:protocol}); higher is better.
 \end{enumerate}
-The absolute and shape errors are used in all experiments, and metrics 3--6 in experiments 3--5.
+Four further measures locate the error: the map error is the camera-centre error of the room-scan poses against the tracker after alignment; the anchor error is the camera-position error of single-image localisation, once per second, without smoothing or odometry; the relative motion is the out-of-plane error of the relative pose between frames 8 or 30 rows apart; and the jitter is the mean change of the error over 8 frames (0.27\,s).
 
-\begin{table}[!tb]
-  \caption{Accuracy with covering room scans, proposed system: tracking error (mm, lower is better), mean over $n$ sweeps. Cov.: coverage of the sweep viewpoints; map err.: camera error of the self-made map; abs.: absolute error ($\pm$ SD between sweeps); shape: shape error; oracle: the same network trained on tracker poses, absolute / shape error.}
+Paired comparisons on the same sweeps use the Wilcoxon signed-rank test at a significance level of $\alpha=0.05$: the exam-view against the generic room scan on \Pref{} (8 sweeps), and the proposed system against ORB-SLAM3 over all 63 test sweeps, for which the mean difference is also given with a 95\,\% bootstrap interval.
+
+
+%======================================================================
+\section{Results}
+\label{sec:results}
+
+\begin{table}[tb]
+  \caption{Accuracy with covering room scans (mm, mean over $n$ sweeps). Cov.: coverage of the sweep viewpoints. Map err.: camera error of the self-made map. Oracle: map labelled with tracker poses, absolute / shape.}
   \label{tab:test}\label{tab:accuracy}
   \centering
   \scriptsize
-  \setlength{\tabcolsep}{2.6pt}
+  \setlength{\tabcolsep}{5pt}
   \begin{tabular}{@{}lcccccc@{}}
     \toprule
     Set & $n$ & Cov.\ (\%) & Map err. & Abs.\ $\pm$ SD & Shape & Oracle\\
@@ -429,45 +420,32 @@ The absolute and shape errors are used in all experiments, and metrics 3--6 in e
     \bottomrule
   \end{tabular}
 \end{table}
+\subsection{Accuracy and Ablations}
+\label{sec:res_main}\label{sec:res_phantom}\label{sec:res_forearm}\label{sec:res_ablation}
 
-\emph{Component analysis} (experiments 2 and 6). \emph{Map error:} camera-centre error of the room-scan poses against the tracker after one alignment; for \Ftest{} also the points 1\,m in front of the camera, the orientation and the relative motion over 1\,s. \emph{Anchors:} camera-position error of single-image localisation, once per second, used to compare localisers without smoothing or odometry. \emph{Relative motion:} out-of-plane error of the relative pose between frames 8 or 30 rows apart. \emph{Jitter:} mean change of the error over 8 frames (0.27\,s).
+Experiment 1 tests the system when both assumptions hold. Table~\ref{tab:test} summarises the accuracy with room scans that cover the examination views. On the phantom, with the exam-view scans, the absolute error was $2.26\pm0.38$, $4.41\pm0.92$, $3.09\pm0.93$, $2.19\pm0.25$ and $5.86\pm1.06$\,mm on \Pref{}, \Prearra{}, \Prearrb{}, \Ppeople{} and \Pempty{}, and the shape error ranged from 1.70 to 3.04\,mm. All exam-view scans passed the coverage check except that of \Prearra{} (75\,\%). The two largest errors occurred on \Prearra{} and on the emptied room \Pempty{}. On the forearm, \Ftest{}, the proposed system reached 2.34 / 1.72\,mm (absolute $2.34\pm0.47$\,mm). In the furnished sets whose scan covered at least 90\,\% of the sweep viewpoints (\Pref{}, \Prearrb{}, \Ppeople{} and \Ftest{}), the absolute error was 2.19--3.09\,mm and the shape error 1.70--1.90\,mm. Every frame was posed. With the oracle map, the five phantom sets reached 1.81, 2.83, 1.60, 2.59 and 3.43\,mm (shape 1.38--2.83\,mm) and \Ftest{} 1.85 / 1.57\,mm. Self-mapping cost 0.45 and 0.48\,mm over the oracle map on \Pref{} and \Ftest{}, and 1.49--2.43\,mm on \Prearra{}, \Prearrb{} and \Pempty{} (phantom mean 3.56 vs.\ 2.45\,mm), while the shape error rose by only 0.15--0.38\,mm. With people moving (\Ppeople{}), the oracle map was 0.40\,mm worse than the self-made map on all 4 sweeps. Between nearby frames, the self-made and the oracle map gave the same out-of-plane error (0.37 / 0.62\,mm over 8 / 30 rows). Fig.~\ref{fig:volume_snew}a,b shows an \Ftest{} sweep.
 
-Headline errors are given as mean $\pm$ standard deviation (SD) over sweeps, or over the five sets for \Ftwo{}. Absolute and shape error are always reported together, each as mean $\pm$ SD. The SD is the spread between sweeps, not the tracker noise of 0.12--0.25\,mm at the US image (Sec.~\ref{sec:groundtruth}). Paired comparisons on the same sweeps use the Wilcoxon signed-rank test at a significance level of $\alpha=0.05$: the exam-view against the generic room scan on \Pref{} (8 sweeps), and the proposed system against ORB-SLAM3 over all 63 test sweeps.
-
-
-%======================================================================
-\section{Results}
-\label{sec:results}
-
-\subsection{Accuracy With Covering Room Scans}
-\label{sec:res_main}\label{sec:res_phantom}\label{sec:res_forearm}
-Table~\ref{tab:test} summarises the accuracy with room scans that cover the examination views. On the phantom, with the exam-view scans, the absolute error was $2.26\pm0.38$, $4.41\pm0.92$, $3.09\pm0.93$, $2.19\pm0.25$ and $5.86\pm1.06$\,mm on \Pref{}, \Prearra{}, \Prearrb{}, \Ppeople{} and \Pempty{}, and the shape error ranged from 1.70 to 3.04\,mm. The two largest errors occurred on \Prearra{}, whose exam-view scan covered only 75\,\% of the sweep viewpoints, and on the emptied room \Pempty{}. With the oracle map, the five phantom sets reached 1.81, 2.83, 1.60, 2.59 and 3.43\,mm (shape 1.38--2.83\,mm; Table~\ref{tab:test}). On the forearm, \Ftest{}, the proposed system reached 2.34 / 1.72\,mm (absolute $2.34\pm0.47$\,mm) and the oracle map 1.85 / 1.57\,mm. Every frame was posed. Between nearby frames, the self-made and the oracle map gave the same out-of-plane error (0.37 / 0.62\,mm over 8 / 30 rows). Fig.~\ref{fig:volume_snew}a,b shows an \Ftest{} sweep. Thus, with a covering scan in a furnished room (\Pref{}, \Prearrb{}, \Ppeople{} and \Ftest{}), the error was 2.19--3.09\,mm. Self-mapping cost 0.45 and 0.48\,mm over the oracle map on \Pref{} and \Ftest{}, and 1.49--2.43\,mm on \Prearra{}, \Prearrb{} and \Pempty{} (phantom mean 3.56 vs.\ 2.45\,mm), mostly as a displacement: the shape error rose by only 0.15--0.38\,mm. With people moving (\Ppeople{}), the oracle map was 0.40\,mm worse than the self-made map on all 4 sweeps.
-
-Under the strict protocol, the \Ftest{} error on the 3 sweeps recorded after the room-301 scan was 2.94\,mm, compared with 2.07\,mm for the full system on the same sweeps, 2.98\,mm for the oracle map and 3.0\,mm for the classical pipeline. Real-time smoothing with a delay of 0.25\,s gave the same error as offline smoothing (2.34\,mm), and fully causal smoothing gave 2.42\,mm; with a 1\,s instead of a 2\,s window, the error was 2.36\,mm. Localising one frame took 60--70\,ms on the GPU.
+Under the strict protocol, the \Ftest{} error on the 3 sweeps recorded after the room scan was 2.94\,mm, compared with 2.07\,mm for the full system on the same sweeps, 2.98\,mm for the oracle map and 2.98\,mm for the classical pipeline. Real-time smoothing with a delay of 0.25\,s gave the same error as offline smoothing (2.34\,mm), and fully causal smoothing gave 2.42\,mm; with a 1\,s instead of a 2\,s window, the error was 2.36\,mm. Localising one frame took 60--70\,ms on the GPU.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.96 \linewidth]{fig_volume_snew.png}
-  \caption{Volumes as placed (left) and after the best rigid fit of the sweep (right); tracker poses grey, proposed system blue. (a,~b)~\Ftest{} sweep: 2.38 / 2.00\,mm. (c,~d)~\Ftwo{} sweep, short generic scan: 9.15 / 2.43\,mm. The rows use different viewing directions.}
+  \includegraphics[width=1.0  \linewidth]{fig_volume_snew.png}
+  \caption{The volume is placed with an error but keeps its shape. Volumes as placed (left) and after the best rigid fit of the sweep (right); tracker poses grey, proposed system blue. (a,~b)~Median \Ftest{} sweep: 2.38 / 2.00\,mm. (c,~d)~\Ftwo{} sweep, short generic scan: 9.15 / 2.43\,mm. The rows use different viewing directions.}
   \label{fig:volume_snew}
 \end{figure}
 
-\subsection{Ablation Study}
-\label{sec:res_ablation}\label{sec:res_mapping}\label{sec:res_tracking}\label{sec:res_calib}
-Table~S1 of the supplementary material summarises the ablations.
+\subsubsection{Self-Mapping}\label{sec:res_mapping} Self-mapping placed all 3356 \Ftest{} room-scan frames, 92\,\% after the first round and 100\,\% after the second. In the test sessions, it stopped after one to three rounds. Compared with the tracker, the map error was 1.96\,mm at the camera centre, 2.64\,mm at points 1\,m in front of the camera and $0.19^\circ$ in orientation, and the error of the relative motion over 1\,s was 1.48\,mm. Mapped again from scratch without loop closures, the \Ftest{} tracking error increased from 2.34 / 1.72 to 5.76 / 3.18\,mm (absolute $5.76\pm1.42$\,mm); without the camera correction $\Tcorr$, it increased to 11.49 / 4.08\,mm (absolute $11.49\pm0.79$\,mm).
 
-\subsubsection{Self-Mapping} Self-mapping placed all 3356 \Ftest{} room-scan frames, 92\,\% after the first round and 100\,\% after the second. In the test sessions, it stopped after one to three rounds. Compared with the tracker, the map error was 1.96\,mm at the camera centre, 2.6\,mm at points 1\,m in front of the camera and $0.19^\circ$ in orientation, and the error of the relative motion over 1\,s was 1.5\,mm. Mapped again from scratch without loop closures, the \Ftest{} tracking error increased from 2.34 / 1.72 to 5.76 / 3.18\,mm (absolute $5.76\pm1.42$\,mm); without the camera correction $\Tcorr$, it increased to 11.49 / 4.08\,mm (absolute $11.49\pm0.79$\,mm). Thus, loop closures and the camera correction each carry a large part of the accuracy.
+\subsubsection{Tracking}\label{sec:res_tracking} On \Ftest{}, training for 20, 40, 80 and 120 epochs gave 2.52 / 1.83, 2.45 / 1.81, 2.36 / 1.72 and 2.34 / 1.72\,mm (absolute $2.52\pm0.59$, $2.45\pm0.57$, $2.36\pm0.59$ and $2.34\pm0.47$\,mm), so the error was flat from 80 epochs. Geometric augmentation (scale 0.67--1.5, rotation up to $15^\circ$) increased the error to 3.25 / 2.10\,mm, on all 5 sweeps. Full-resolution input ($720\times1280$, 120 epochs) gave 2.53 / 1.72\,mm, with 131\,min of training and 12.1 instead of 4.2\,min of tracking. On \Ftest{}, smoothing reduced the jitter from 1.60 to 0.90\,mm and the error from 2.50 / 1.91 to 2.34 / 1.72\,mm.
 
-\subsubsection{Tracking} On \Ftest{}, training for 20, 40, 80 and 120 epochs gave 2.52 / 1.83, 2.45 / 1.81, 2.36 / 1.72 and 2.34 / 1.72\,mm (absolute $2.52\pm0.59$, $2.45\pm0.57$, $2.36\pm0.59$ and $2.34\pm0.47$\,mm), so the error was flat from 80 epochs. Geometric augmentation (scale 0.67--1.5, rotation up to $15^\circ$) increased the error to 3.25 / 2.10\,mm, on all 5 sweeps. Full-resolution input ($720\times1280$, 120 epochs) gave 2.53 / 1.72\,mm, with 131\,min of training and 12.1 instead of 4.2\,min of tracking. On \Ftest{}, smoothing reduced the jitter from 1.60 to 0.90\,mm and the error from 2.50 / 1.91 to 2.34 / 1.72\,mm (Table~S1). The settings chosen on \Fval{} with the oracle map are given in the supplementary material. Thus, longer training helped little beyond 80 epochs, geometric augmentation and full resolution did not help, and the settings of Table~\ref{tab:params} were kept.
-
-\subsubsection{Camera Correction} When fitted on each \Ftest{} scan alone, $\Tcorr$ differed by 1.88\,mm in translation and $0.04^\circ$ in rotation, and each fit remained valid on the other scan, with a scene-point error of 2.86--2.93\,mm. When fitted on \Ftwo{}, its rotation differed by about $0.5^\circ$. Refitting $\Tcorr$ on \Flarge{} reduced the error from 9.40 to 7.84\,mm on \Flarge{} and from 11.54 to 9.58\,mm on \Fsubj{}. Thus, one $\Tcorr$ carries over between sessions, and part of the placement error remains.
+\subsubsection{Camera Correction}\label{sec:res_calib} When fitted on each \Ftest{} scan alone, $\Tcorr$ differed by 1.88\,mm in translation and $0.04^\circ$ in rotation, and each fit remained valid on the other scan, with a scene-point error of 2.86--2.93\,mm. When fitted on \Ftwo{}, its rotation differed by about $0.5^\circ$. Refitting $\Tcorr$ on \Flarge{} reduced the error from 9.40 to 7.84\,mm on \Flarge{} and from 11.54 to 9.58\,mm on \Fsubj{}.
 
 \begin{table}[!tb]
-  \caption{Coverage on the phantom, proposed system: tracking error (mm, lower is better). Cov.: coverage of the sweep viewpoints; map err.: camera error of the self-made map. Bold: exam-view scan, the protocol.}
+  \caption{Coverage on the phantom (mm). Map err.: camera error of the self-made map. Bold: exam-view scan, the protocol.}
   \label{tab:coverage}\label{tab:ctrl}
   \centering
   \scriptsize
-  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\tabcolsep}{5pt}
   \begin{tabular}{@{}llcccc@{}}
     \toprule
     Set & Scan & Cov.\ (\%) & Map err. & Abs. & Shape\\
@@ -476,11 +454,11 @@ Table~S1 of the supplementary material summarises the ablations.
      & generic & 0 & 6.46 & 13.57 & 3.79\\
      & both in one map & 96 & 3.45 & 3.11 & 1.81\\
     \Prearra{} & \textbf{exam-view} & 75 & 2.41 & \textbf{4.41} & \textbf{2.81}\\
-     & generic & 93 & 2.2 & 3.35 & 2.46\\
+     & generic & 93 & 2.17 & 3.35 & 2.46\\
     \Prearrb{} & \textbf{exam-view} & 96 & 2.17 & \textbf{3.09} & \textbf{1.76}\\
-     & generic & 78 & 5.2 & 6.32 & 1.76\\
+     & generic & 78 & 5.16 & 6.32 & 1.76\\
     \Ppeople{} & \textbf{exam-view} & 98 & 2.17 & \textbf{2.19} & \textbf{1.70}\\
-     & generic & 100 & 5.2 & 5.09 & 1.28\\
+     & generic & 100 & 5.16 & 5.09 & 1.28\\
     \Pempty{} & \textbf{exam-view} & 92 & 4.32 & \textbf{5.86} & \textbf{3.04}\\
      & generic & 97 & 10.90 & 13.07 & 2.83\\
     \bottomrule
@@ -489,49 +467,59 @@ Table~S1 of the supplementary material summarises the ablations.
 
 \subsection{Coverage of the Examination Views}
 \label{sec:res_coverage}
-\subsubsection{Controlled Coverage} Fig.~\ref{fig:coverage_error} shows the error of every phantom map against the coverage of the sweep viewpoints, and Table~\ref{tab:coverage} gives the values; Table~S2 adds the oracle map. On the same 8 \Pref{} sweeps, the exam-view scan covered 96\,\% of the sweep viewpoints and gave 2.26 / 1.90\,mm with the self-made map and 1.81 / 1.67\,mm with the oracle map. The generic scan covered 0\,\% and gave 13.57 / 3.79\,mm with the self-made map and 10.93 / 3.93\,mm with the oracle map (the exam-view map was lower on all 8 sweeps; Wilcoxon $p=0.0078$). As shown in Fig.~\ref{fig:volume}, the volume from the generic map was displaced but kept its shape, and every frame passed the inlier gate. With both scans in one map, the error was 3.11 / 1.81\,mm, and the camera error of the map increased from 2.65 to 3.45\,mm.
 
-Over all current phantom maps, the shape error ranged from 1.28 to 3.79\,mm. With at least 90\,\% coverage, the absolute error was about the camera error of the map plus 1\,mm (Fig.~\ref{fig:coverage_error}b). The exam-view scan gave the lower error in every set except \Prearra{}, where it covered 75\,\% and the generic scan 93\,\% (4.41 vs.\ 3.35\,mm). The emptied room \Pempty{} gave the largest map errors, 4.32\,mm with the exam-view scan and 10.90\,mm with the generic scan. At the frame level, with the oracle map and Kabsch localisation, the median anchor error within the same session was 1.81--4.52\,mm for sweep frames within 30\,mm and $10^\circ$ of a room-scan pose, and 2.66--5.98\,mm for the other frames (\Fval{}, \Ftest{}, \Fnew{} and \Fsmall{}); pooled over all evaluations, it was 2.76 and 6.62\,mm. Using only the first 20 and 40\,s of each \Ftest{} scan gave 3.00 and 2.03\,mm with the oracle map, against 1.85\,mm with the full scans (about 60\,s; further views in the supplementary material). Thus, coverage rather than mapping sets the error: with perfect labels, the generic scan still gave 10.93\,mm.
+\subsubsection{Controlled Coverage} Experiment 2 relaxes assumption~(ii). Fig.~\ref{fig:coverage_error} shows the error of every self-made map against the coverage of the sweep viewpoints, and Table~\ref{tab:coverage} gives the phantom values. On the same 8 \Pref{} sweeps, the exam-view scan covered 96\,\% of the sweep viewpoints and gave 2.26 / 1.90\,mm with the self-made map and 1.81 / 1.67\,mm with the oracle map. The generic scan covered 0\,\% and gave 13.57 / 3.79\,mm with the self-made map and 10.93 / 3.93\,mm with the oracle map (the exam-view map was lower on all 8 sweeps; Wilcoxon $p=0.0078$). As shown in Fig.~\ref{fig:volume}, the volume from the generic map was displaced but kept its shape, and every frame passed the inlier gate. With both scans in one map, the error was 3.11 / 1.81\,mm, and the camera error of the map increased from 2.65 to 3.45\,mm.
+
+Over all current phantom maps, the shape error ranged from 1.28 to 3.79\,mm. With at least 90\,\% coverage, the absolute error differed from the camera error of the map by $-0.39$ to $+2.17$\,mm (Fig.~\ref{fig:coverage_error}b). The exam-view scan gave the lower error in every set except \Prearra{}, where it covered 75\,\% and the generic scan 93\,\% (4.41 vs.\ 3.35\,mm). The emptied room \Pempty{} gave the largest map errors, 4.32\,mm with the exam-view scan and 10.90\,mm with the generic scan. The scans that passed the coverage check (at least 80\,\%) gave 2.19--5.86\,mm, except the generic scan of \Pempty{} (13.07\,mm). The scans that failed it gave 4.41--13.57\,mm on the phantom (\Prearra{} exam-view, \Pref{} and \Prearrb{} generic) and 5.04--11.54\,mm on the \Ftwo{} sets. At the frame level, with the oracle map and Kabsch localisation, the median anchor error within the same session was 1.81--4.52\,mm for sweep frames within 30\,mm and $10^\circ$ of a room-scan pose, and 2.66--5.98\,mm for the other frames (\Fval{}, \Ftest{}, \Fnew{} and \Fsmall{}); pooled over all evaluations, it was 2.76 and 6.62\,mm. Using only the first 20 and 40\,s of each \Ftest{} scan gave 3.00 and 2.03\,mm with the oracle map, against 1.85\,mm with the full scans (about 60\,s). With perfect labels, the generic scan of \Pref{} still gave 10.93\,mm.
+
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.96 \linewidth]{fig_volume_coverage.png}
-  \caption{One \Pref{} sweep, tracker poses (grey) and proposed system (blue), seen from the skin. (a)~Exam-view map. (b)~Generic map. (c)~Generic map after the best rigid fit of the sweep.}
+  \caption{A generic map displaces the volume but keeps its shape. One \Pref{} sweep, tracker poses (grey) and proposed system (blue), seen from the skin. (a)~Exam-view map. (b)~Generic map. (c)~Generic map after the best rigid fit of the sweep.}
   \label{fig:volume}
 \end{figure}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.90 \linewidth]{fig_coverage_error.png}
-  \caption{Phantom maps (filled: exam-view scan; open: generic scan). (a)~Error against coverage; shaded: go region of the coverage check. (b)~Maps with $\ge90$\,\% coverage: error against the camera error of the map; dashed: map error + 1\,mm.}
+  \caption{Coverage and map quality set the error. Self-made maps (filled: exam-view scan; open: generic scan; circles: phantom; squares: forearm). (a)~Absolute error against coverage; shaded: go region of the coverage check. (b)~Maps with $\ge90$\,\% coverage: absolute error against the camera error of the map; dashed: equal.}
   \label{fig:coverage_error}
 \end{figure}
 
-\subsubsection{Short Generic Scans} On \Ftwo{}, whose short generic scans covered 0--14\,\% of the sweep viewpoints, self-mapping placed every room-scan frame. The mean error was 7.92 / 2.69\,mm (absolute $7.92\pm2.56$\,mm over the five sets) for the proposed system, 6.48 / 3.17\,mm for the oracle map and 4.76 / 3.34\,mm for the classical pipeline. Among these three, the proposed system had the lowest shape error, also on every set except \Fnew{} (2.94 vs.\ 2.92\,mm), and the highest absolute error. The largest error occurred on the second volunteer, \Fsubj{} (11.54 / 3.10\,mm). Fig.~\ref{fig:volume_snew}c,d shows an \Ftwo{} sweep. Thus, without covering scans, the error is more a placement of the whole sweep than a distortion of it.
+\subsubsection{Short Generic Scans} On \Ftwo{}, whose short generic scans covered 0--14\,\% of the sweep viewpoints, self-mapping placed every room-scan frame. The mean error was 7.92 / 2.69\,mm (absolute $7.92\pm2.56$\,mm over the five sets) for the proposed system, 6.48 / 3.17\,mm for the oracle map and 4.76 / 3.34\,mm for the classical pipeline. Among these three, the proposed system had the lowest shape error, also on every set except \Fnew{} (2.94 vs.\ 2.92\,mm), and the highest absolute error. The largest error occurred on the second volunteer, \Fsubj{} (11.54 / 3.10\,mm). Fig.~\ref{fig:volume_snew}c,d shows an \Ftwo{} sweep.
 
-\subsection{Scene Changes}
+\subsection{Scene Changes and Occlusion}
 \label{sec:res_changes}
-With the self-made map, people moving in the background (\Ppeople{}, 2.19\,mm) and recording the room scan after instead of before the sweeps (\Pref{}, 2.48\,mm, map error 2.0\,mm) did not increase the error; with the oracle map, people moving raised the error from 1.60 to 2.59\,mm. The maps of earlier sets covered 84--96\,\% of the views of later sets (Table~S3). \Pref{}'s map on \Prearra{} gave 4.23 / 3.00\,mm, similar to \Prearra{}'s own scans. \Pref{}'s map on \Prearrb{} posed only 2 of 8 sweeps (5\,\% of the frames passed the inlier gate; median 23 inliers), and \Prearra{}'s map on \Prearrb{} gave 40.7\,mm with 18\,\% of the frames passing the gate (96\,\% after smoothing). \Prearrb{}'s map on \Pempty{} gave 13.6\,mm with 56\,\% of the frames passing the gate, and a 90th percentile of 46.4\,mm. Rescanning restored the error on \Prearrb{} to 3.09\,mm. The 400-inlier gate did not catch these failures, but the median inlier count separated them: it ranged from 1371 to 2213 for current maps, was 1126 for \Pref{}'s map on \Prearra{}, and ranged from 23 to 450 for the failing cases (Fig.~\ref{fig:volume_outdated}). Thus, a very large change makes a map outdated, and the median inlier count detects it where the inlier gate does not.
+\subsubsection{Scene Changes}
+Experiment 3 relaxes assumption~(i). With the self-made map, people moving in the background (\Ppeople{}, 2.19\,mm) and recording the room scan after instead of before the sweeps (\Pref{}, 2.48\,mm, map error 1.95\,mm) did not increase the error; with the oracle map, people moving raised the error from 1.60 to 2.59\,mm. The maps of earlier sets covered 84--96\,\% of the views of later sets. \Pref{}'s map on \Prearra{} (11.7\,\% of the surface changed) gave 4.23 / 3.00\,mm, similar to \Prearra{}'s own scans. \Pref{}'s map on \Prearrb{} (44.5\,\%) posed only 2 of 8 sweeps; only 5\,\% of the frames had the 400 Kabsch inliers needed to pass the inlier gate. \Prearra{}'s map on \Prearrb{} (45.7\,\%) gave 40.70\,mm, with 18\,\% of the frames passing the gate (96\,\% after smoothing). \Prearrb{}'s map on \Pempty{} (8.3\,\%) gave 13.61\,mm, with 56\,\% of the frames passing the gate and a 90th percentile of 46.42\,mm. Rescanning restored the error on \Prearrb{} to 3.09\,mm (Fig.~\ref{fig:volume_outdated}). The map was outdated after a change of 44.5--45.7\,\% of the surface and in the emptied room (8.3\,\%); in these three cases only 5--56\,\% of the frames passed the inlier gate.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.90 \linewidth]{fig_volume_outdated.png}
-  \caption{A \Prearrb{} sweep with its own map (a, 3.58\,mm, all frames pass the gate) and with \Prearra{}'s outdated map (b, 34.96\,mm, 20\,\% pass); below, Kabsch inliers per frame, 400-inlier gate dashed. Median inliers: 2321 and 122.}
+  \caption{An outdated map shows in the inlier count. A \Prearrb{} sweep with its own map (a, 3.58\,mm, all frames pass the gate) and with \Prearra{}'s outdated map (b, 34.96\,mm, 20\,\% pass); below, Kabsch inliers per frame, 400-inlier gate dashed. }
   \label{fig:volume_outdated}
 \end{figure}
 
-\subsection{Occlusion}
+\subsubsection{Occlusion}
 \label{sec:res_occlusion}
-With the synthetic occluder (Table~\ref{tab:occlusion}), the mean error of the proposed system increased by 0.44--0.84\,mm, no sweep exceeded 8.38\,mm. Before smoothing, 87--100\,\% of the frames passed the inlier gate, and after smoothing every frame had a pose. All ORB-SLAM3 values under occlusion are single runs. ORB-SLAM3 in localisation only, given the same frames, had the lower mean error in three of the four occluded settings, but it failed on single sweeps while reporting every frame as tracked: on \Prearra{}, its worst sweep was 131.92\,mm off with 30\,\% of the image width occluded and 13.02\,mm off with 60\,\%. With 60\,\% occluded on \Prearra{}, the shape error was 3.88\,mm for the proposed system and 8.41\,mm for ORB-SLAM3. \fullslam{} also failed on a single sweep (38.65\,mm with 60\,\% occluded), whereas the worst sweep with \reloc{} was 2.92\,mm (supplementary material).
+With the synthetic occluder (Table~\ref{tab:occlusion}), the mean error of the proposed system increased by 0.44--0.84\,mm, and its worst sweep, the one with the largest error, was 8.38\,mm. Before smoothing, 87--100\,\% of the frames passed the inlier gate, and after smoothing every frame had a pose. All ORB-SLAM3 values under occlusion are single runs. ORB-SLAM3 in localisation only, given the same frames, had the lower mean error in three of the four occluded settings, but it failed on single sweeps while reporting every frame as tracked: on \Prearra{}, its worst sweep was 131.92\,mm off with 30\,\% of the image width occluded and 13.02\,mm off with 60\,\%. With 60\,\% occluded on \Prearra{}, the shape error was 3.88\,mm for the proposed system and 8.41\,mm for ORB-SLAM3. \fullslam{} also failed on a single sweep (38.65\,mm with 60\,\% occluded), whereas the worst sweep with \reloc{} was 2.92\,mm. Fig.~\ref{fig:occlusion} shows the error over time of the worst ORB-SLAM3 sweep of \Prearra{} with 30\,\% occluded, and of its median sweep.
 
-On \Farm{}, a real arm crossed the view in two sweeps. On one of these sweeps, ORB-SLAM3 was 81.59\,mm off in one run and 25.40\,mm in another, while the proposed system was 6.97\,mm off. Thus, under occlusion the proposed system stayed within a bounded error, whereas ORB-SLAM3, with the lower mean error, lost single sweeps while reporting tracking.
+On \Farm{}, a real arm crossed the view in two sweeps. On one of these sweeps, ORB-SLAM3 was 81.59\,mm off in one run and 25.40\,mm in another, while the proposed system was 6.97\,mm off.
+
+\begin{figure*}[t]
+  \centering
+  \IfFileExists{fig_occlusion.pdf}{\includegraphics[width=\textwidth]{fig_occlusion.pdf}}{\tbd{fig\_occlusion.pdf: see figure\_rework.md, Fig.~A}}
+  \caption{Under occlusion, the proposed system stays bounded, whereas ORB-SLAM3 fails on single sweeps while reporting tracking. (a)~Frame with the 30\,\% and the 60\,\% occluder. (b)~Error over time of the \Prearra{} sweep with the largest ORB-SLAM3 error at 30\,\% (131.92\,mm); shaded: occluder on. (c)~Median sweep. ORB-SLAM3 in localisation only, single run.}
+  \label{fig:occlusion}
+\end{figure*}
 
 \begin{table}[!tb]
-  \caption{Occlusion by a synthetic occluder (phantom, exam-view scan): absolute error, mean (worst sweep), and shape error (mm, lower is better). ORB-SLAM3 values are single runs.}
+  \caption{Synthetic occlusion (phantom, exam-view scan): absolute error, mean with the worst sweep in brackets, and shape error (mm). ORB-SLAM3 values are single runs.}
   \label{tab:occlusion}
   \centering
   \scriptsize
-  \setlength{\tabcolsep}{2.6pt}
+  \setlength{\tabcolsep}{5pt}
   \begin{tabular}{@{}llcccc@{}}
     \toprule
     & & \multicolumn{2}{c}{Proposed} & \multicolumn{2}{c}{ORB-SLAM3, loc.\ only}\\
@@ -549,19 +537,19 @@ On \Farm{}, a real arm crossed the view in two sweeps. On one of these sweeps, O
 \end{table}
 
 \begin{table}[!tb]
-  \caption{Comparison with other trackers: absolute tracking error (mm, lower is better). Upper part: maps labelled with tracker poses; lower part: no tracker-made map. Bold: best per column in each part.}
+  \caption{Comparison with other trackers: absolute error (mm). Upper part: map labelled with tracker poses; lower part: no tracker-made map. Bold: best per column and part.}
   \label{tab:baselines}
   \centering
   \scriptsize
-  \setlength{\tabcolsep}{4pt}
+  \setlength{\tabcolsep}{5pt}
   \begin{tabular}{@{}lcc@{}}
     \toprule
     System & \Ftest & \Ftwo\\
     \midrule
     \multicolumn{3}{@{}l}{\emph{Tracker-made map}}\\
-    Odometry only & 9.43 & 12.2\\
+    Odometry only & 9.43 & 12.19\\
     Pose regression & 8.5 & 44.2\\
-    Classical anchors + odometry & 3.11 & \textbf{4.76}\\
+    Classical anchors + odometry & 3.12 & \textbf{4.76}\\
     Hybrid: SCR anchors + odometry & 2.57 & 6.57\\
     SCR on every frame (oracle map) & \textbf{1.85} & 6.48\\
     \midrule
@@ -576,15 +564,22 @@ On \Farm{}, a real arm crossed the view in two sweeps. On one of these sweeps, O
 
 \subsection{Comparison With Other Trackers}
 \label{sec:res_compare}\label{sec:res_slam}
-Table~\ref{tab:baselines} summarises the comparison. In its upper part, every system uses a map labelled with tracker poses, so that only the localisation method differs; its lower part contains the systems that need no tracker. Shape error and jitter are given in Table~S6. Per-set \Ftwo{} errors of the systems with a tracker-made map are given in Table~S4. On \Ftest{}, the classical pipeline reached 3.11 / 2.47\,mm and odometry only, the lower bound, 9.43 / 6.23\,mm. Between nearby frames, all systems agreed: the out-of-plane error over 8 / 30 rows was 0.29 / 0.62\,mm for the classical pipeline and 0.28 / 0.54\,mm for odometry only, against 0.37 / 0.62\,mm for the proposed system.
+Experiment 4 compares the proposed system with other trackers. Table~\ref{tab:baselines} summarises the comparison. In its upper part, every system uses a map labelled with tracker poses, so that only the localisation method differs; its lower part contains the systems that need no tracker. On \Ftest{}, the classical pipeline reached 3.12 / 2.47\,mm and odometry only, the lower bound, 9.43 / 6.23\,mm. Between nearby frames, all systems agreed: the out-of-plane error over 8 / 30 rows was 0.29 / 0.62\,mm for the classical pipeline and 0.28 / 0.54\,mm for odometry only, against 0.37 / 0.62\,mm for the proposed system.
 
-\subsubsection{Learned and Classical Localisers} As single-image localisers, the SCR anchors were about $8\times$ more accurate than the pose-regression anchors, with 1.8 vs.\ 15.3\,mm on \Ftest{} and 6.0 vs.\ 49.0\,mm on \Ftwo{}. The SCR anchors gave a pose for every frame, whereas the pose-regression anchors were accepted for 37--93\,\% of the frames. Classical anchors reached 2.6\,mm on \Ftest{} and 5.3\,mm on \Ftwo{}. One SCR network on every frame was more accurate than the hybrid of SCR anchors and odometry on \Fval{} (3.35 vs.\ 4.24\,mm) and \Ftest{} (1.85 vs.\ 2.57\,mm), and similar on \Ftwo{} (6.48 vs.\ 6.57\,mm), with lower jitter (0.93 / 1.15 vs.\ 1.08 / 1.29\,mm).
+\subsubsection{Learned and Classical Localisers} As single-image localisers, the SCR anchors were about $8\times$ more accurate than the pose-regression anchors, with 1.84 vs.\ 15.3\,mm on \Ftest{} and 6.02 vs.\ 49.0\,mm on \Ftwo{}. The SCR anchors gave a pose for every frame, whereas the pose-regression anchors were accepted for 37--93\,\% of the frames. Classical anchors reached 2.64\,mm on \Ftest{} and 5.34\,mm on \Ftwo{}. One SCR network on every frame was more accurate than the hybrid of SCR anchors and odometry on \Fval{} (3.35 vs.\ 4.24\,mm) and \Ftest{} (1.85 vs.\ 2.57\,mm), and similar on \Ftwo{} (6.48 vs.\ 6.57\,mm), with lower jitter (0.93 / 1.15 vs.\ 1.08 / 1.29\,mm).
 
-Compared with the classical pipeline, SCR was more accurate on \Fval{} (3.35 vs.\ 4.15\,mm) and \Ftest{} (1.85 vs.\ 3.11\,mm), equally accurate under the strict protocol (2.98 vs.\ 3.0\,mm), and less accurate on \Ftwo{} (6.48 vs.\ 4.76\,mm). The shape error of SCR was lower on every set. Without a tracker, the classical pipeline on the self-made map gave 3.65 / 2.66\,mm on \Ftest{}, compared with 2.35 / 1.73\,mm for the proposed system on the same frames, and 5.78\,mm on \Ftwo{}, compared with 7.92\,mm for the proposed system. Results with pooled room scans are given in Table~S5. Thus, SCR was the more accurate with covered views, and the classical pipeline with uncovered views.
+Compared with the classical pipeline, SCR was more accurate on \Fval{} (3.35 vs.\ 4.15\,mm) and \Ftest{} (1.85 vs.\ 3.12\,mm), equally accurate under the strict protocol (both 2.98\,mm), and less accurate on \Ftwo{} (6.48 vs.\ 4.76\,mm). The shape error of SCR was lower on every set. Without a tracker, the classical pipeline on the self-made map gave 3.65 / 2.66\,mm on \Ftest{}, compared with 2.35 / 1.73\,mm for the proposed system on the same frames, and 5.78\,mm on \Ftwo{}, compared with 7.92\,mm for the proposed system. With pooled room scans, the SCR network improved the \Fsmall{}--\Farm{} error from 6.82 to 5.53\,mm, whereas the classical pipeline broke (4.90 to 13.89\,mm).
 
 \subsubsection{US-Only Motion Estimation} The US-only method of Li et al.\ \cite{li2024longterm} reproduced its published accuracy on its own data (21.4 vs.\ 22.8\,mm). On the sweeps of this study, it was no more accurate than assuming no motion: it gave 129\,mm zero-shot, 75--125\,mm fine-tuned and 49--56\,mm trained from scratch, compared with 49--58\,mm for zero motion. Networks with US input, alone or fused with RGB, did not improve on RGB alone, and the best fusion weight of the US estimate was zero. Between nearby frames, the camera was more accurate than speckle decorrelation (0.07 / 0.19 / 0.24\,mm vs.\ 0.19 / 0.78 / 1.83\,mm over 1 / 4 / 8 frames).
 
-\subsubsection{SLAM Reference} ORB-SLAM3 in localisation only reached 1.85, 8.37 and 2.35\,mm on \Ftest{}, \Ftwo{} and the phantom, compared with 2.34, 7.92 and 3.56\,mm for the proposed system; on \Ftwo{} without \Farm{}, it reached 4.46\,mm. With each frame relocalised, it was lower on 51 of 63 sweeps, on average by 1.95\,mm (95\,\% bootstrap interval 1.28--2.61\,mm; Wilcoxon $p<0.001$). With the generic \Pref{} scan, it gave 2.88\,mm, compared with 13.57\,mm. Relocalising one frame took it 25--41\,ms on the CPU (median). Thus, its advantage lies in the map rather than in tracking over time.
+\subsubsection{SLAM Reference} ORB-SLAM3 in localisation only reached 1.85, 8.37 and 2.35\,mm on \Ftest{}, \Ftwo{} and the phantom, compared with 2.34, 7.92 and 3.56\,mm for the proposed system; on \Ftwo{} without \Farm{}, it reached 4.46\,mm. With each frame relocalised, it was lower on 51 of 63 sweeps, on average by 1.95\,mm (95\,\% bootstrap interval 1.28--2.61\,mm; Wilcoxon $p<0.001$; Fig.~\ref{fig:paired}). With the generic \Pref{} scan, it gave 2.88\,mm, compared with 13.57\,mm. Relocalising one frame took it 25--41\,ms on the CPU (median).
+
+\begin{figure}[t]
+  \centering
+  \IfFileExists{fig_paired.pdf}{\includegraphics[width=0.96\linewidth]{fig_paired.pdf}}{\tbd{fig\_paired.pdf: see figure\_rework.md, Fig.~B}}
+  \caption{ORB-SLAM3 is lower on most sweeps, but not on all. Absolute error of the proposed system against ORB-SLAM3 on the 63 test sweeps (logarithmic axes); below the diagonal, ORB-SLAM3 is lower. Each frame relocalised and localisation only (run 1).}
+  \label{fig:paired}
+\end{figure}
 
 
 %======================================================================
@@ -598,29 +593,29 @@ Compared with the classical pipeline, SCR was more accurate on \Fval{} (3.35 vs.
 Loop closures and the camera correction $\Tcorr$ were both essential: without them the error rose to 5.76 and 11.49\,mm. End-to-end training through the Kabsch fit, as in DSAC* \cite{brachmann2022dsac}, was not needed, because the map rather than the solver limits the accuracy. No temporal model is learned: odometry added nothing once every frame has an absolute pose, and a fixed robust smoother reduces the jitter. Poses are refined by the pose graph only, not jointly with the network as in ACE0 \cite{brachmann2024ace0}, because joint refinement made an \Ftest{} map less accurate (camera position 8.4 to 8.9\,mm). $\Tcorr$ is needed once per probe; its transfer across sessions adds part of the placement error (\Flarge{}, 9.40 vs.\ 7.84\,mm after refitting).
 
 \subsection{Coverage Sets the Accuracy}
-A network that learns the room from a scan is accurate only near the viewpoints of that scan. With perfect labels, a scan that missed the examination views still gave 10.93\,mm instead of 1.81\,mm, and at the frame level, pooled over all evaluations, the anchor error was higher away from the room-scan poses (6.62 vs.\ 2.76\,mm). Self-mapping itself added 0.45--2.43\,mm over perfect labels, mostly as a displacement of the sweep (shape +0.15--0.38\,mm). This is a limit of regressing scene coordinates, not of self-mapping, and it is consistent with the larger errors on \Ftwo{}, whose short generic scans covered at most 14\,\% of the views. For the operator, the consequence is concrete: the room scan should follow the planned sweep paths, which takes 1--2\,min. More footage did not substitute for the right footage: adding a generic scan made the map worse (3.11 vs.\ 2.26\,mm). Once coverage is sufficient, the error follows the camera error of the map plus about 1\,mm, so an emptied room, where depth ICP has little structure to align, gave a poorer map (5.86\,mm). Training that lets scene coordinate networks extrapolate to new viewpoints, as ACE-G does for RGB \cite{bruns2025aceg}, is the most direct way to relax the coverage requirement.
+A network that learns the room from a scan is accurate only near the viewpoints of that scan. With perfect labels, a scan that missed the examination views still gave 10.93\,mm instead of 1.81\,mm, and at the frame level, pooled over all evaluations, the anchor error was higher away from the room-scan poses (6.62 vs.\ 2.76\,mm). Self-mapping itself added 0.45--2.43\,mm over perfect labels, mostly as a displacement of the sweep (shape +0.15--0.38\,mm). This is a limit of regressing scene coordinates, not of self-mapping, and it is consistent with the larger errors on \Ftwo{}, whose short generic scans covered at most 14\,\% of the views. For the operator, the consequence is concrete: the room scan should follow the planned sweep paths, which takes 60--90\,s. More footage did not substitute for the right footage: adding a generic scan made the map worse (3.11 vs.\ 2.26\,mm). Once coverage is sufficient, the error stays within about 2\,mm of the camera error of the map, so an emptied room, where depth ICP has little structure to align, gave a poorer map (5.86\,mm). Training that lets scene coordinate networks extrapolate to new viewpoints, as ACE-G does for RGB \cite{bruns2025aceg}, is the most direct way to relax the coverage requirement.
 
 Without coverage, the error is mostly a placement of the whole sweep rather than a distortion of it: on \Ftwo{}, the proposed system had the lowest shape error of the three map-based systems but the largest absolute error, and between nearby frames all systems agreed (0.28--0.37\,mm). For volume measurements that need no registration to other images, shape is the relevant error; for navigation in a room frame, the absolute error is.
 
 \subsection{Bounded and Detectable Failures}
-Because every frame is localised on its own, a wrong pose is not carried into the next frame. Under occlusion, the mean error of the proposed system rose by at most 0.84\,mm and no sweep exceeded 8.38\,mm; with a real arm in view on \Farm{}, the error stayed at 6.97\,mm on the sweep where ORB-SLAM3 failed. People moving in the background, a scan recorded after the sweeps and an earlier map after a large change (\Pref{}'s map on \Prearra{}) did not increase the error notably. The failures that remain have causes that can be checked. An outdated map after a very large change gave low inlier counts (median 23--450, against 1371--2213 for current maps), which the map-age check flags without a tracker. Low coverage, in contrast, is silent: every frame passed the inlier gate, so the coverage check is needed.
+Because every frame is localised on its own, a wrong pose is not carried into the next frame. Under occlusion, the mean error of the proposed system rose by at most 0.84\,mm and no sweep exceeded 8.38\,mm; with a real arm in view on \Farm{}, the error stayed at 6.97\,mm on the sweep where ORB-SLAM3 failed. People moving in the background, a scan recorded after the sweeps and an earlier map after a change of 11.7\,\% of the surface (\Pref{}'s map on \Prearra{}) did not increase the error notably. The failures that remain have causes that can be checked. An outdated map after a change of about 45\,\% of the surface or the emptied room was visible at the inlier gate: only 5--56\,\% of the frames passed it. Low coverage, in contrast, is silent: every frame passed the inlier gate, so the coverage check is needed.
 
 \subsection{Comparison With Other Trackers}
-Among the learned options, SCR was clearly the most accurate: its anchors were about $8\times$ more accurate than those of pose regression. A pose-regression network merges the whole image into one pose, which moved objects or hands corrupt, whereas SCR predicts 3600 independent correspondences, RANSAC keeps the consistent ones, and a rigid fit through thousands of them averages the noise. The US images added no information to the camera pose in this set-up: between nearby frames the camera was already more accurate than speckle decorrelation, and over a sweep a US-only estimate was no better than assuming no motion. The classical pipeline and SCR fail in different ways. SIFT copes better with views the room scan does not cover (\Ftwo{}, 4.76 vs.\ 6.48\,mm with tracker-made maps), but it confidently matches objects that have since moved, so with pooled room scans it broke, whereas the SCR network improved (supplementary material). With covered views and a self-made map, SCR was more accurate (2.35 vs.\ 3.65\,mm on \Ftest{}).
+Among the learned options, SCR was clearly the most accurate: its anchors were about $8\times$ more accurate than those of pose regression. A pose-regression network merges the whole image into one pose, which moved objects or hands corrupt, whereas SCR predicts 3600 independent correspondences, RANSAC keeps the consistent ones, and a rigid fit through thousands of them averages the noise. The US images added no information to the camera pose in this set-up: between nearby frames the camera was already more accurate than speckle decorrelation, and over a sweep a US-only estimate was no better than assuming no motion. The classical pipeline and SCR fail in different ways. SIFT copes better with views the room scan does not cover (\Ftwo{}, 4.76 vs.\ 6.48\,mm with tracker-made maps), but it confidently matches objects that have since moved, so with pooled room scans it broke, whereas the SCR network improved. With covered views and a self-made map, SCR was more accurate (2.35 vs.\ 3.65\,mm on \Ftest{}).
 
 ORB-SLAM3, as an established SLAM reference, was more accurate on most sweeps, also when both systems used only the room scan. The difference lies in the map rather than in tracking over time, since ORB-SLAM3 kept its accuracy with every frame relocalised: sparse keypoints with descriptors generalise to viewpoints the room scan missed (2.88 vs.\ 13.57\,mm with the generic scan), and a network that regresses room coordinates does not. What the per-frame approach offers instead is a different failure behaviour. ORB-SLAM3 occasionally lost a whole sweep by 13--132\,mm while reporting successful tracking, and such failures varied from run to run (81.59 and 25.40\,mm on the same sweep). For reconstruction, a silent failure of a whole sweep is harder to handle than a known, bounded error. The two approaches are therefore complementary: an independent per-frame check could guard a SLAM system, and scene coordinate relocalisation can be used inside SLAM, as in ACE-SLAM \cite{alzugaray2025aceslam}.
 
 \subsection{Limitations and Future Work}
 Several limitations remain. First, preparation per room takes about 30\,min of self-mapping and 13--40\,min of training, and tracking runs at 60--70\,ms per frame; real time was shown on recorded data, not live, so a live implementation is the next step. Second, all data come from one room, two subjects and one phantom, and the test sets are small (32 phantom and 31 forearm sweeps); more rooms and subjects are needed. Third, the occlusion experiment uses one synthetic occluder on two phantom sets, and real hands and arms differ in shape, motion and depth; the real case, \Farm{}, has two sweeps with an arm in view. Finally, $\Tcorr$ and the coverage check used the tracker; a tracker-free coverage check is future work.
 
-The network already takes RGB only; depth enters the labels, the Kabsch fit, ICP and the pose graph. A probe camera without depth would be smaller and cheaper and would avoid depth failures on shiny surfaces. Its cost at test time is that PnP replaces the Kabsch fit, which on \Fval{} raised the anchor error from 3.4 to 5.1\,mm with the oracle map; mapping without depth, as in ACE0 \cite{brachmann2024ace0}, is the remaining step. Validation in more rooms, on more subjects and in live use is the next step towards clinical use.
+The network already takes RGB only; depth enters the labels, the Kabsch fit, ICP and the pose graph. A probe camera without depth would be smaller and cheaper and would avoid depth failures on shiny surfaces. Its cost at test time is that PnP replaces the Kabsch fit, which on \Fval{} raised the anchor error from 3.40 to 5.10\,mm with the oracle map; mapping without depth, as in ACE0 \cite{brachmann2024ace0}, is the remaining step. Validation in more rooms, on more subjects and in live use is the next step towards clinical use.
 
 
 %======================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 %======================================================================
-This paper presented a tracker-free approach to 3D US reconstruction from freehand US, in which a probe-mounted RGB-D camera and one scene coordinate network that maps its own room scan give the pose of every US frame. Experiments were conducted on a phantom and on the forearms of two volunteers, against an optical tracker. The results show that coverage decides the accuracy, then map quality, then scene changes; an exam-view scan, a coverage check and an inlier check make these conditions explicit before the examination. Future work will focus on scene coordinate networks that generalise to new viewpoints, an RGB-only probe camera and the combination with SLAM, followed by validation in more rooms and on more subjects.
+This paper presented a tracker-free approach to 3D US reconstruction from freehand US, in which a probe-mounted RGB-D camera and one scene coordinate network that maps its own room scan give the pose of every US frame. Experiments were conducted on a phantom and on the forearms of two volunteers, against an optical tracker. The results show that coverage decides the accuracy, then map quality, then scene changes; an exam-view scan and a coverage check make these conditions explicit before the examination. Future work will focus on scene coordinate networks that generalise to new viewpoints, an RGB-only probe camera and the combination with SLAM, followed by validation in more rooms and on more subjects.
 
 
 % \section*{Acknowledgment}    
@@ -631,4 +626,4 @@ This paper presented a tracker-free approach to 3D US reconstruction from freeha
 \bibliography{bib}
 
 
-\end{document}
+\end{document} 
