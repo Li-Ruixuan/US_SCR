@@ -13,6 +13,7 @@ proposed system (mm, mean of the per-sweep medians, 2 s smoothing). Read only:
 (b) maps with >= 90 % coverage: absolute error against map error, dashed identity line.
 
   python tools/paper/fig_coverage_error.py --out paper
+  python tools/paper/fig_coverage_error.py --out paper --only-a     # single column, (a) only: fig_coverage_error_a.pdf
 """
 
 import argparse
@@ -24,7 +25,7 @@ import numpy as np
 from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from figstyle import BLUE, DOUBLE, R, RGBD, Checks, save, style  # noqa: E402
+from figstyle import BLUE, DOUBLE, R, RGBD, SINGLE, Checks, save, style  # noqa: E402
 
 sys.path.insert(0, str(RGBD / "tools"))
 from check_coverage import camera_poses  # noqa: E402  (rgbd-us; imports match_streams)
@@ -101,6 +102,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default="paper", help="folder of the PDF (main.tex reads it from paper/)")
     ap.add_argument("--force", action="store_true", help="write the PDF even if a check failed")
+    ap.add_argument("--only-a", action="store_true",
+                    help="single column, panel (a) only, written as fig_coverage_error_a.pdf (figure_compact.md)")
     args = ap.parse_args()
     ck = Checks("fig_coverage_error")
     T_mc = np.load(RGBD / "T_marker_cam.npy")
@@ -150,7 +153,10 @@ def main():
 
     # ------------------------------------------------------------------------------------------- figure
     style()
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(DOUBLE, 2.6), gridspec_kw=dict(width_ratios=[1.35, 1], wspace=0.28))
+    if args.only_a:
+        fig, ax = plt.subplots(figsize=(SINGLE, 2.6))
+    else:
+        fig, (ax, bx) = plt.subplots(1, 2, figsize=(DOUBLE, 2.6), gridspec_kw=dict(width_ratios=[1.35, 1], wspace=0.28))
 
     def draw(axis, r, x):
         mk = "o" if r["kind"] == "phantom" else "s"
@@ -164,7 +170,8 @@ def main():
         axis.plot([x], [r["abs"]], **kw)
 
     ax.axvspan(80, 102, color="#e8e8e8", lw=0, zorder=0)
-    ax.text(81, 0.35, "go: coverage\ncheck $\\geq$80 %", fontsize=6.5, va="bottom", color="#555555")
+    ax.text(81, 0.35, "go:\n$\\geq$80 %" if args.only_a else "go: coverage\ncheck $\\geq$80 %", fontsize=6.5,
+            va="bottom", color="#555555")                     # single column: the long label ran past the shading
     for r in rows:
         draw(ax, r, r["cov"])
     pe = next(r for r in rows if r["set"] == "P-empty" and r["scan"] == "generic")
@@ -180,7 +187,8 @@ def main():
                     fontsize=6.5, va="center", color="#333333")
     ax.set(xlim=(-3, 102), ylim=(0, 15), xlabel="Coverage of the sweep viewpoints (%)",
            ylabel="Absolute error (mm)")
-    ax.set_title("(a)", loc="left", fontweight="bold")
+    if not args.only_a:
+        ax.set_title("(a)", loc="left", fontweight="bold")
     h = [Line2D([], [], marker="o", color=BLUE, mfc=BLUE, ls="none", ms=4.5, label="exam-view scan"),
          Line2D([], [], marker="o", color=BLUE, mfc="white", ls="none", ms=4.5, label="generic scan"),
          Line2D([], [], marker="o", color=BLUE, fillstyle="left", mfc=BLUE, mfcalt="white", ls="none", ms=4.5,
@@ -190,6 +198,13 @@ def main():
     ax.legend(handles=h, loc="lower center", bbox_to_anchor=(0.47, 0.0), ncol=1, handletextpad=0.3,
               borderaxespad=0.3)
 
+    if args.only_a:
+        fig.canvas.draw()
+        bb = fig.get_tightbbox(fig.canvas.get_renderer())
+        ck.say(f"\nsingle column, panel (a) only: {(bb.width + 0.04) * 2.54:.2f} x {(bb.height + 0.04) * 2.54:.2f} cm")
+        ck.true("width at most 8.9 cm", (bb.width + 0.04) * 2.54 <= 8.95, f"{(bb.width + 0.04) * 2.54:.2f} cm")
+        save(fig, args.out, "fig_coverage_error_a.pdf", ck, args.force)
+        return
     lim = 14.5
     bx.plot([0, lim], [0, lim], "k--", lw=0.7, zorder=1)
     for r in b:

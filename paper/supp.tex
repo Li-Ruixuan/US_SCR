@@ -51,7 +51,7 @@ Section, table and figure numbers without the prefix S refer to the main paper. 
 Table~\ref{tab:s_ablation} gives the ablations and the protocol variants. Each row changes one setting and gives the unchanged value next to it.
 
 \begin{table}[!tb]
-  \caption{Ablations: tracking error (mm, lower is better), mean $\pm$ SD over $n$ sweeps, absolute and shape error. Every row is the full system with one change, on the same sweeps and with the self-made map. Training rows use 120 epochs except the epoch rows. No smoothing: shape over the tracked frames only.}
+  \caption{Ablations on the same sweeps with the self-made map: absolute and shape error (mm), mean $\pm$ SD over $n$ sweeps. Each row changes one setting of the full system. No smoothing: shape over the tracked frames only.}
   \label{tab:s_ablation}
   \centering
   \scriptsize
@@ -97,10 +97,10 @@ Table~\ref{tab:s_ablation} gives the ablations and the protocol variants. Each r
 
 \emph{Seeds.} Three training seeds give 2.22--2.34\,mm on \Ftest{} (mean 2.27\,mm); the oracle map gives 1.85, 1.95 and 2.12\,mm. On the phantom sets, \Pref{}, \Prearra{}, \Prearrb{}, \Ppeople{} and \Pempty{}, the seeds give $2.23\pm0.03$, $4.19\pm0.22$, $3.14\pm0.12$, $2.19\pm0.03$ and $6.00\pm0.25$\,mm.
 
-\emph{Settings chosen on \Fval{}.} The training recipe, the localisation solver and the smoothing windows were chosen on \Fval{} (2 sweeps) with the oracle map (Tables~\ref{tab:s_valsettings} and~\ref{tab:s_valsmooth}). Longer training and the Kabsch solver gave the lowest anchor error. Full-resolution input did not help (7.25 against 6.27\,mm at 30 epochs). The tracking error differs by less than 0.4\,mm between the smoothing windows with a delay of at most 0.25\,s, but the jitter falls from 2.72\,mm without smoothing to 1.20\,mm with the 2\,s offline window and 1.30\,mm with the 1\,s real-time window.
+\emph{Settings chosen on \Fval{}.} The training recipe, the localisation solver and the smoothing windows were chosen on \Fval{} (2 sweeps) with the oracle map (Tables~\ref{tab:s_valsettings} and~\ref{tab:s_valsmooth}). Longer training and the Kabsch solver gave the lowest anchor error. Full-resolution input did not help (7.25 against 6.27\,mm at 30 epochs). In Table~\ref{tab:s_valsettings}, anchors are taken once per 30 rows (77 frames on 2 sweeps); the median is the mean of the per-sweep medians and the 90th percentile is over all frames. In Table~\ref{tab:s_valsmooth}, the jitter is the mean change of the error over 8 rows. The tracking error differs by less than 0.4\,mm between the smoothing windows with a delay of at most 0.25\,s, but the jitter falls from 2.72\,mm without smoothing to 1.20\,mm with the 2\,s offline window and 1.30\,mm with the 1\,s real-time window.
 
 \begin{table}[!tb]
-  \caption{Settings chosen on \Fval{} (oracle map, 2 sweeps): anchor error of the room-scan network, median / 90th percentile (mm, lower is better). Median: mean of the per-sweep medians; 90th percentile: over all frames. Anchors once per 30 rows (77 frames).}
+  \caption{Settings chosen on \Fval{} (oracle map): anchor error of the room-scan network, median / 90th percentile (mm).}
   \label{tab:s_valsettings}
   \centering
   \scriptsize
@@ -120,7 +120,7 @@ Table~\ref{tab:s_ablation} gives the ablations and the protocol variants. Each r
 \end{table}
 
 \begin{table}[!tb]
-  \caption{Smoothing windows on \Fval{} (oracle map, 2 sweeps): tracking error (mean over sweeps of the median error at the US image) and jitter (mean change of the error over 8 rows), in mm. Window: length of the smoothing window; delay: part of it that lies after the current frame.}
+  \caption{Smoothing windows on \Fval{} (oracle map): tracking error and jitter (mm). Delay: part of the window after the current frame.}
   \label{tab:s_valsmooth}
   \centering
   \scriptsize
@@ -159,7 +159,7 @@ Table~\ref{tab:s_ablation} gives the ablations and the protocol variants. Each r
 Table~\ref{tab:s_oracle} gives the self-made and the oracle map side by side where an oracle map was trained: the exam-view and the generic scan of \Pref{}, the covering scans of \Ftest{} and the short generic scans of \Ftwo{}. With perfect labels, the error of the generic scan remains (\Pref{} 10.93\,mm), so coverage rather than mapping sets the error.
 
 \begin{table}[!tb]
-  \caption{Self-made and oracle map: absolute / shape error (mm, lower is better). Cov.: coverage of the sweep viewpoints; map err.: camera error of the self-made map.}
+  \caption{Self-made and oracle map: absolute / shape error (mm). Cov.: coverage; map err.: camera error of the self-made map.}
   \label{tab:s_oracle}
   \centering
   \scriptsize
@@ -170,7 +170,7 @@ Table~\ref{tab:s_oracle} gives the self-made and the oracle map side by side whe
     \midrule
     \Pref{} & exam-view & 96 & 2.65 & 2.26 / 1.90 & 1.81 / 1.67\\
      & generic & 0 & 6.46 & 13.57 / 3.79 & 10.93 / 3.93\\
-    \Ftest{} (5) & exam-view, own & 93--96 & 1.96 & 2.34 / 1.72 & 1.85 / 1.57\\
+    \Ftest{} (5) & exam-view, own & 94 & 1.96 & 2.34 / 1.72 & 1.85 / 1.57\\
     \Fnew{} (8) & generic, own & $\le$14 & 4.82 & 5.04 / 2.94 & 5.14 / 2.92\\
     \Fsmall{} (4) & generic, own & $\le$14 & 2.99 & 6.55 / 2.40 & 5.77 / 2.66\\
     \Flarge{} (4) & generic, own & $\le$14 & 3.36 & 9.40 / 2.05 & 5.63 / 2.96\\
@@ -188,10 +188,10 @@ With the oracle map and Kabsch localisation, the anchor error depends on whether
 \section{Scene Changes and Occlusion}
 \label{sec:s_changes}
 %======================================================================
-Table~\ref{tab:s_changes} gives the error with an outdated map. A map recorded in an earlier set tracks the sweeps of a later set. \emph{Map-age check:} the median Kabsch inlier count over all sweep frames of a set flags an outdated map, in which case the room is rescanned. It separates the failing cases (23--450) from current maps (1371--2213) and from \Pref{}'s map on \Prearra{} (1126). Recording the room scan after instead of before the sweeps of \Pref{} gives 2.48 / 1.96\,mm (map error 1.95\,mm), and people moving in the background (\Ppeople{}) 2.19 / 1.70\,mm.
+Table~\ref{tab:s_changes} gives the error with an outdated map. A map recorded in an earlier set tracks the sweeps of a later set. \emph{Map-age check:} the median Kabsch inlier count over all sweep frames of a set flags an outdated map, in which case the room is rescanned. It separates the failing cases (23--450) from current phantom maps (1371--2213) and from \Pref{}'s map on \Prearra{} (1126). Recording the room scan after instead of before the sweeps of \Pref{} gives 2.48 / 1.96\,mm (map error 1.95\,mm), and people moving in the background (\Ppeople{}) 2.19 / 1.70\,mm. In Table~\ref{tab:s_changes}, the first row gives absolute / shape error and the others the mean absolute error. \Prearrb{} with \Pref{}'s map posed 2 of 8 sweeps (32.46 and 84.98\,mm, mean 58.72\,mm); the 90th percentile of \Pempty{} is 46.42\,mm.
 
 \begin{table}[!tb]
-  \caption{Scene changes, outdated map (proposed system): tracking error (mm, lower is better). Changed: share of the surface seen in the sweeps that lies more than 20\,mm from the room scan of the map (Sec.~III-B). Cov.: coverage of the sweep viewpoints. Passed: share of the sweep frames passing the inlier gate before smoothing. Median: median Kabsch inlier count over all sweep frames of the set. Error: absolute / shape error for the first row, mean absolute error for the others. \Prearrb{} with \Pref{}'s map: mean of the 2 of 8 sweeps that were posed (32.46 and 84.98\,mm). \Pempty{}: 90th percentile 46.42\,mm.}
+  \caption{Outdated map (proposed system): absolute error (mm). Changed: share of the surface that changed (Sec.~III-B). Cov.: coverage. Passed: share of frames passing the inlier gate. Median: median inlier count.}
   \label{tab:s_changes}
   \centering
   \scriptsize
@@ -211,7 +211,7 @@ Table~\ref{tab:s_changes} gives the error with an outdated map. A map recorded i
 Table~\ref{tab:s_occlusion} gives the occlusion experiment for all ORB-SLAM3 modes. With the occluder, the error of the proposed system rose by 0.44--0.84\,mm. ORB-SLAM3 in localisation only reached 131.92\,mm on one sweep of \Prearra{} with 30\,\% occlusion, and full SLAM with online poses 38.65\,mm with 60\,\%; relocalising every frame stayed below 3\,mm in all six settings.
 
 \begin{table*}[!tb]
-  \caption{Occlusion by a synthetic occluder, all ORB-SLAM3 modes (phantom, exam-view scan): absolute error, mean (worst sweep) / shape error (mm, lower is better), 2\,s smoothing. ORB-SLAM3 values are single runs.}
+  \caption{Occlusion, all ORB-SLAM3 modes (phantom, exam-view scan): absolute error, mean (worst sweep) / shape error (mm). ORB-SLAM3: single runs.}
   \label{tab:s_occlusion}
   \centering
   \scriptsize
@@ -236,10 +236,10 @@ Table~\ref{tab:s_occlusion} gives the occlusion experiment for all ORB-SLAM3 mod
 %======================================================================
 Tables~\ref{tab:s_compare}--\ref{tab:s_shape} compare the methods with a tracker-made map for every system, so that only the method differs. As single-image localisers, SCR anchors are about $8\times$ more accurate than pose-regression anchors (\Ftest{} 1.84 vs.\ 15.3\,mm, \Ftwo{} 6.02 vs.\ 49.0\,mm) and give a pose for every frame, whereas the pose-regression anchors were accepted for 37--93\,\% of frames; classical anchors reach 2.64 and 5.34\,mm. One SCR network on every frame replaces anchors plus odometry: it is more accurate than the hybrid on \Fval{} (3.35 vs.\ 4.24\,mm) and \Ftest{} (1.85 vs.\ 2.57\,mm), within 0.31\,mm of it on every \Ftwo{} set, and slightly better on the \Ftwo{} mean (6.48 vs.\ 6.57\,mm), with lower jitter. Classical odometry alone gives 36.98\,mm on \Fval{} and 9.77\,mm under the strict protocol.
 
-Against the classical pipeline, SCR is more accurate where the room scan covers the sweep viewpoints (\Fval{} 3.35 vs.\ 4.15\,mm, \Ftest{} 1.85 vs.\ 3.12\,mm), on par under the strict protocol (2.98\,mm for both), and behind on \Ftwo{} (6.48 vs.\ 4.76\,mm; pooled 5.45\,mm). Its shape error is lower on every split. The same holds without a tracker: on the self-made map, the classical pipeline gives 3.65 / 2.66\,mm on \Ftest{}, against 2.35 / 1.73\,mm for the proposed system on the same frames, but 5.78\,mm on \Ftwo{} against 7.92\,mm for the proposed system. SIFT copes better with views the room scan does not cover. With pooled room scans (Table~\ref{tab:s_pooled}), the SCR network improved the \Fsmall{}--\Farm{} error from 6.82 to 5.53\,mm, whereas the classical pipeline broke (4.90 to 13.89\,mm), because SIFT confidently matches objects that have since moved.
+Against the classical pipeline, SCR is more accurate where the room scan covers the sweep viewpoints (\Fval{} 3.35 vs.\ 4.15\,mm, \Ftest{} 1.85 vs.\ 3.12\,mm), on par under the strict protocol (2.98\,mm for both), and behind on \Ftwo{} (6.48 vs.\ 4.76\,mm; pooled 5.45\,mm). Its shape error is lower on every split. The same holds without a tracker: on the self-made map, the classical pipeline gives 3.71\,mm on \Ftest{} and 5.78\,mm on \Ftwo{}, against 2.34 and 7.92\,mm for the proposed system. SIFT copes better with views the room scan does not cover. With pooled room scans (Table~\ref{tab:s_pooled}), the SCR network improved the \Fsmall{}--\Farm{} error from 6.82 to 5.53\,mm, whereas the classical pipeline broke (4.90 to 13.89\,mm), because SIFT confidently matches objects that have since moved.
 
 \begin{table*}[!tb]
-  \caption{Absolute tracking error with a tracker-made map for every system (mm, lower is better). Bold: best per column.}
+  \caption{Absolute error with a tracker-made map for every system (mm). Bold: best per column.}
   \label{tab:s_compare}
   \centering
   \scriptsize
@@ -258,7 +258,7 @@ Against the classical pipeline, SCR is more accurate where the room scan covers 
 \end{table*}
 
 \begin{table}[!tb]
-  \caption{Pooled room scans (all scans of \Ftwo{} up to the set, objects moved between sets): absolute tracking error (mm, lower is better). Mean: mean over the four sets. Bold: best per column.}
+  \caption{Pooled room scans (all \Ftwo{} scans up to the set): absolute error (mm). Mean: over the four sets. Bold: best per column.}
   \label{tab:s_pooled}
   \centering
   \scriptsize
@@ -276,7 +276,7 @@ Against the classical pipeline, SCR is more accurate where the room scan covers 
 \end{table}
 
 \begin{table}[!tb]
-  \caption{Shape error on \Ftest{} and jitter (\Ftest{} / \Ftwo{}) (mm, lower is better). Upper part: maps labelled with tracker poses; lower part: no tracker-made map. Bold: best per column in each part.}
+  \caption{Shape error on \Ftest{} and jitter (\Ftest{} / \Ftwo{}) (mm). Upper part: tracker-made map; lower part: none. Bold: best per part.}
   \label{tab:s_shape}
   \centering
   \scriptsize
@@ -309,7 +309,7 @@ In every session the probe marker was at the near edge of the tracker's measurem
 \begin{figure*}[!tb]
   \centering
   \includegraphics[width=\textwidth]{fig_s_gt_distance.png}
-  \caption{Error at the US image against the distance of the probe marker to the tracker (bands of 50\,mm; line and shaded band: error per band and its spread; grey: share of frames per band). Left: \Ftest{}; middle: the five \Ftwo{} sets; right: the five phantom sets. Dashed line: start of the tracker volume. 2\,s smoothing.}
+  \caption{Error against the distance of the probe marker to the tracker (bands of 50\,mm; line and band: error per band and its spread; grey: share of frames). Dashed: start of the tracker volume.}
   \label{fig:s_gt_distance}
 \end{figure*}
 
@@ -326,7 +326,7 @@ In every session the probe marker was at the near edge of the tracker's measurem
 \emph{Paired comparison.} Per sweep, the difference is the error of the proposed system minus that of ORB-SLAM3, over all 63 test sweeps (Table~\ref{tab:s_paired}). ORB-SLAM3 is lower on 49 to 51 of the 63 sweeps in every mode and run.
 
 \begin{table}[!tb]
-  \caption{Paired comparison over the 63 test sweeps: sweeps on which ORB-SLAM3 is lower, mean difference (proposed minus ORB-SLAM3, mm) with its 95\,\% bootstrap interval, and Wilcoxon signed-rank $p$.}
+  \caption{Paired comparison over the 63 test sweeps: sweeps on which ORB-SLAM3 is lower, mean difference (proposed minus ORB-SLAM3) with its 95\,\% bootstrap interval, and Wilcoxon $p$.}
   \label{tab:s_paired}
   \centering
   \scriptsize
@@ -345,14 +345,12 @@ In every session the probe marker was at the near edge of the tracker's measurem
   \end{tabular}
 \end{table}
 
-\emph{Per-sweep results.} Table~\ref{tab:s_persweep} gives the error of every test sweep for the proposed system and for ORB-SLAM3 in three modes. Every sweep was posed in every frame in all four systems.
-
 \begin{table*}[!tb]
-  \caption{Per-sweep absolute error at the US image (mm, median per sweep, 2\,s smoothing) of the proposed system and of ORB-SLAM3 in three modes: full SLAM (trajectory refined at shutdown), localisation only (run 1, Loc.\ only) and each frame relocalised (Relocalised). All 63 test sweeps.}
+  \caption{Per-sweep absolute error (mm, median per sweep) of the proposed system and of ORB-SLAM3 in three modes (Loc.\ only: run 1; Relocalised: each frame relocalised).}
   \label{tab:s_persweep}
   \centering
   \scriptsize
-  \setlength{\tabcolsep}{3pt}
+  \setlength{\tabcolsep}{5pt}
   \begin{tabular}{@{}lcrrrr@{}}
     \toprule
     Set & Sweep & Proposed & Full SLAM & Loc.\ only & Relocalised\\
@@ -430,6 +428,10 @@ In every session the probe marker was at the near edge of the tracker's measurem
     \bottomrule
   \end{tabular}
 \end{table*}
+
+\emph{Per-sweep results.} Table~\ref{tab:s_persweep} gives the error of every test sweep for the proposed system and for ORB-SLAM3 in three modes: full SLAM (trajectory refined at shutdown), localisation only (run 1) and each frame relocalised. Every sweep was posed in every frame in all four systems.
+
+
 
 \bibliographystyle{IEEEtran}
 \bibliography{bib}

@@ -16,7 +16,8 @@ No pose is estimated here.
 (b) error over time of the sweep with the largest ORB-SLAM3 error (must be 131.92 mm);
 (c) the same for the median ORB-SLAM3 sweep (8 sweeps: the lower of the two middle ones).
 
-  python tools/paper/fig_occlusion.py --out paper
+  python tools/paper/fig_occlusion.py --out paper                   # single column (figure_compact.md), default
+  python tools/paper/fig_occlusion.py --out paper --layout wide     # the old figure* layout
 """
 
 import argparse
@@ -86,10 +87,96 @@ def windows(t_end, frac=0.3, dur=3.0, period=10.0):
     return out
 
 
+def thumbnail(w, occ, ck):
+    """Frame of the worst sweep nearest THUMB_T with the 30 % and the 60 % occluder drawn (checked)."""
+    import cv2
+    k = int(np.argmin(np.abs(w["t"] - THUMB_T)))
+    img = cv2.cvtColor(cv2.imread(str(Path(w["root"]) / w["run"] / w["rgb"][k])), cv2.COLOR_BGR2RGB)
+    ck.say(f"\n(a) thumbnails: {w['rgb'][k]}, t = {w['t'][k]:.2f} s")
+    out = []
+    for frac in (0.3, 0.6):
+        im = img.astype(np.float32) / 255
+        ck.true(f"(a) occluder on at t = {w['t'][k]:.2f} s ({frac:.0%})",
+                occlusion.occlude(im, None, w["t"][k], frac, occ[1], occ[2], 0))
+        x0, x1 = occlusion.occluder_window(w["t"][k], frac, occ[1], occ[2])
+        band = (im != img.astype(np.float32) / 255).any(2).any(0)          # columns the occluder changed
+        ck.true(f"(a) {frac:.0%} band: {band.sum()} of {img.shape[1]} px", abs(band.sum() - frac * img.shape[1]) <= 2,
+                f"window {x0:.2f}-{x1:.2f} of the width, {100 * band.sum() / img.shape[1]:.1f} % drawn")
+        out.append((frac, np.clip(im, 0, 1)))
+    return out
+
+
+def compact(data, worst, med, occ, ck, args):
+    """Single column (figure_compact.md): (a) both thumbnails and the legend in one row; (b) and (c) stacked,
+    sharing the time axis and the log error axis."""
+    from matplotlib.patches import Patch
+    W_CM, H_MAX_CM = 8.9, 7.0
+    fig = plt.figure(figsize=(W_CM / 2.54, 6.6 / 2.54))
+    gs = fig.add_gridspec(3, 1, height_ratios=[0.95, 1, 1], hspace=0.42)
+    top = gs[0].subgridspec(1, 3, width_ratios=[1, 1, 0.95], wspace=0.08)
+    ck.say(f"(a) sweep {data[worst]['i']} ({worst})")
+    for c, (frac, im) in enumerate(thumbnail(data[worst]["o"], occ, ck)):
+        a = fig.add_subplot(top[0, c])
+        a.imshow(im, interpolation="antialiased")
+        a.set_xticks([]), a.set_yticks([])
+        for s in a.spines.values():
+            s.set_visible(False)
+        a.set_xlabel(f"{frac:.0%} occluded", fontsize=6.5, labelpad=1.5)
+        if c == 0:
+            a.set_title("(a)", loc="left", fontweight="bold", fontsize=7, pad=2)
+    lg = fig.add_subplot(top[0, 2])
+    lg.axis("off")
+
+    t_end = max(max(data[s]["o"]["t"].max(), data[s]["b"]["t"].max()) for s in (worst, med))
+    axes = []
+    for r, (sw, lab) in enumerate([(worst, "(b) largest ORB-SLAM3 error"), (med, "(c) median ORB-SLAM3 error")], 1):
+        d = data[sw]
+        ax = fig.add_subplot(gs[r], sharex=axes[0] if axes else None, sharey=axes[0] if axes else None)
+        axes.append(ax)
+        te = max(d["o"]["t"].max(), d["b"]["t"].max())
+        for a0, a1 in windows(te, *occ):
+            ax.axvspan(a0, a1, color="#dddddd", lw=0, zorder=0)
+        for key, col, name in (("o", BLUE, "proposed"), ("b", RED, "ORB-SLAM3,\nlocalisation only")):
+            f = d[key]
+            for s in np.unique(f["seg"]):                               # no line across Polaris gaps
+                m = f["seg"] == s
+                ax.plot(f["t"][m], f["e"][m], color=col, lw=0.7, label=name if s == f["seg"].min() else None,
+                        zorder=2)
+        ax.set_yscale("log")
+        ax.set_ylabel("Error (mm)", fontsize=7, labelpad=1)
+        ax.set_title(f"{lab}, sweep {d['i']}", loc="left", fontsize=7, pad=2)
+        ax.yaxis.grid(True, which="major", color="#eeeeee", lw=0.5, zorder=0)
+        ax.set_axisbelow(True)
+        ck.say(f"({'bc'[r - 1]}) sweep {d['i']} ({sw}): median ORB-SLAM3 {d['mb']:.2f} vs. proposed {d['mo']:.2f} mm "
+               f"(caption), {te:.1f} s")
+    axes[0].set_xlim(0, t_end)
+    plt.setp(axes[0].get_xticklabels(), visible=False)
+    axes[1].set_xlabel("Time (s)", fontsize=7, labelpad=1)
+    lo = min(np.nanmin(d[x]["e"]) for d in (data[worst], data[med]) for x in "ob")
+    hi = max(np.nanmax(d[x]["e"]) for d in (data[worst], data[med]) for x in "ob")
+    axes[0].set_ylim(max(0.1, lo * 0.7), hi * 1.6)
+    ck.say(f"(b, c) y range {lo:.2f}-{hi:.2f} mm (log axis), x 0-{t_end:.1f} s")
+    h, l = axes[0].get_legend_handles_labels()
+    lg.legend(h + [Patch(color="#dddddd", lw=0)], l + ["occluder on"], loc="center left", fontsize=6.5,
+              handlelength=1.4, borderaxespad=0, labelspacing=0.5)
+
+    fig.canvas.draw()
+    bb = fig.get_tightbbox(fig.canvas.get_renderer())
+    w_cm, h_cm = (bb.width + 0.04) * 2.54, (bb.height + 0.04) * 2.54           # + pad_inches on both sides
+    ck.say(f"\nsize after the tight crop: {w_cm:.2f} x {h_cm:.2f} cm")
+    ck.true(f"width at most {W_CM} cm", w_cm <= W_CM + 0.05, f"{w_cm:.2f} cm")
+    ck.true(f"height at most {H_MAX_CM} cm", h_cm <= H_MAX_CM, f"{h_cm:.2f} cm")
+    sizes = [t.get_fontsize() for t in fig.findobj(plt.Text) if t.get_text().strip() and t.get_visible()]
+    ck.true("smallest font at least 6 pt (printed at 100 %)", min(sizes) >= 6, f"{min(sizes):.1f} pt")
+    save(fig, args.out, "fig_occlusion.pdf", ck, args.force)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default="paper", help="folder of the PDF (main.tex reads it from paper/)")
     ap.add_argument("--force", action="store_true", help="write the PDF even if a check failed")
+    ap.add_argument("--layout", choices=("compact", "wide"), default="compact",
+                    help="compact: single column, 8.9 cm x at most 7 cm (figure_compact.md); wide: the old figure*")
     args = ap.parse_args()
     ck = Checks("fig_occlusion")
 
@@ -138,6 +225,8 @@ def main():
 
     # ------------------------------------------------------------------------------------------- figure
     style()
+    if args.layout == "compact":
+        return compact(data, worst, med, occ, ck, args)
     fig = plt.figure(figsize=(DOUBLE, 2.8))
     gs = fig.add_gridspec(2, 3, width_ratios=[0.78, 1.5, 1.5], wspace=0.32, hspace=0.12)
     w = data[worst]["o"]

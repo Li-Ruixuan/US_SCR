@@ -84,4 +84,7 @@ F2 coverage (generic scans), %: F2-new 5.8, F2-small 11.6, F2-large 0.0, F2-subj
   F1-test coverage (not checked; printed 93--96): both scans 93.6 %, per scan room-301 88.5, room-302 71.6, per sweep 83.0-99.3
   [ok] (b) minimum difference, all maps: got -0.39, expected -0.39
   [ok] (b) maximum difference, all maps: got 2.17, expected 2.17
+
+single column, panel (a) only: 8.08 x 6.12 cm
+  [ok] width at most 8.9 cm: 8.08 cm
 ```
