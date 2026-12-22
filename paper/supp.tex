@@ -45,6 +45,56 @@
 Section, table and figure numbers without the prefix S refer to the main paper. Set names, metrics and systems are defined there (Sec.~III). All errors are in millimetres, and lower is better.
 
 %======================================================================
+\section{Parameters of the Proposed System}
+\label{sec:s_params}
+%======================================================================
+Table~\ref{tab:s_params} gives the main parameters of the proposed system. The training and smoothing values are also given in the main paper (Secs.~II and~III-A).
+
+\begin{table}[hb]
+  \caption{Main parameters of the proposed system.}
+  \label{tab:s_params}
+  \centering
+  \begin{tabular}{@{}llr@{}}
+    \toprule
+    Stage & Parameter & Value\\
+    \midrule
+    Training & optimiser, batch size & AdamW, 8\\
+     & learning rate, head / encoder & $10^{-3}$ / $10^{-4}$\\
+     & weight decay & $10^{-4}$\\
+     & epochs & 120\\
+     & warm-up / constant rate until & 1 / 60\,\% of steps\\
+     & photometric augmentation: &\\
+     & brightness / contrast / gain & $\pm0.2$ / 0.8--1.2 / 0.9--1.1\\
+     & valid label depth & 0.1--2\,m\\
+    \midrule
+    Pose & RANSAC samples & 256\\
+     & inlier distance & 20\,mm\\
+     & inlier gate & 400\\
+    \midrule
+    Self-mapping & seed window & $\pm2$\,s\\
+     & steps, first / later rounds & 2000 / 1500\\
+     & inliers to join, near / far & 60 / 400\\
+     & stop when new images below & 0.5\,\%\\
+     & ICP iterations, distance & 10, 40$\to$10\,mm\\
+    \midrule
+    Pose graph & sequential edges (images apart) & 1, 5, 15, 30\\
+     & loop-closure radius & 150\,mm\\
+     & edge rejection & 50\,mm\\
+     & $\sigma_e$ / $\sigma_p$ & 1 / 10\,mm\\
+    \midrule
+    Smoothing & window, offline / real time & $\pm1$ / $-0.75$ to $+0.25$\,s\\
+     & minimum poses in window & 3\\
+     & degree $\ell$, offline & 2 / 1 / 0\\
+     & degree $\ell$, real time & 1 / 0\\
+     & Tukey scale $\kappa$, reweightings & 6$\times$ median, 2\\
+     & rotation residual weight & 0.16\,mm/mrad\\
+    \midrule
+    Compounding & voxel size & 0.4\,mm\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%======================================================================
 \section{Ablations, Protocol Variants, Training Length and Seeds}
 \label{sec:s_variants}
 %======================================================================
@@ -300,6 +350,9 @@ Against the classical pipeline, SCR is more accurate where the room scan covers 
 %======================================================================
 The US images add no information to the camera pose in this set-up (10 tests). In-plane registration of frames 10 rows apart is less accurate than assuming no in-plane motion (1.91 vs.\ 1.55\,mm). Speckle decorrelation estimates the out-of-plane distance with 0.27--0.43\,mm error, but the camera is more accurate between nearby frames (0.07 / 0.19 / 0.24\,mm vs.\ 0.19 / 0.78 / 1.83\,mm for speckle over 1 / 4 / 8 frames). Networks with US input, alone or fused with RGB, do not improve on RGB alone, and the best fusion weight of the US estimate is zero. The US-only method of Li et al.\ \cite{li2024longterm} reproduces its published accuracy on its own data (21.4 vs.\ 22.8\,mm published) but on the sweeps of this study is no better than assuming no motion (zero-shot 129\,mm, fine-tuned 75--125\,mm, trained from scratch 49--56\,mm, vs.\ 49--58\,mm for zero motion).
 
+\subsection*{Motion Between Nearby Frames}
+Relative motion is the error of the pose change between two frames 8 and 30 frames apart (0.27 and 1\,s). On \Ftest{}, the median over a sweep was averaged over the five sweeps (mean $\pm$ SD, mm). The classical pipeline gave $0.29\pm0.10$ and $0.62\pm0.23$, odometry only $0.28\pm0.11$ and $0.54\pm0.20$, the proposed system $0.37\pm0.09$ and $0.62\pm0.21$, and the oracle map $0.37\pm0.11$ and $0.62\pm0.23$. Between nearby frames all systems agreed.
+
 %======================================================================
 \section{Ground-Truth Check}
 \label{sec:s_gt}
@@ -308,7 +361,7 @@ In every session the probe marker was at the near edge of the tracker's measurem
 
 \begin{figure*}[!tb]
   \centering
-  \includegraphics[width=\textwidth]{fig_s_gt_distance.png}
+  \includegraphics[width=0.8 \textwidth]{fig_s_gt_distance.png}
   \caption{Error against the distance of the probe marker to the tracker (bands of 50\,mm; line and band: error per band and its spread; grey: share of frames). Dashed: start of the tracker volume.}
   \label{fig:s_gt_distance}
 \end{figure*}
@@ -430,7 +483,6 @@ In every session the probe marker was at the near edge of the tracker's measurem
 \end{table*}
 
 \emph{Per-sweep results.} Table~\ref{tab:s_persweep} gives the error of every test sweep for the proposed system and for ORB-SLAM3 in three modes: full SLAM (trajectory refined at shutdown), localisation only (run 1) and each frame relocalised. Every sweep was posed in every frame in all four systems.
-
 
 
 \bibliographystyle{IEEEtran}
