@@ -1,0 +1,38 @@
+$ /data2/u0137815/conda/envs/free/bin/python scr_anchor.py track --ckpt runs/abl-3XX-e80/best.pt --test-root /data2/u0137815/rgbd-us/data/train_3XX --every 2 --gate 400 --windows 0.25 0.5 1.0 2.0 --calib /data2/u0137815/US_SCR/calib_matrix.csv --cam-calib /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-abl-3XX-e80/map.json --export-window 2.0 --out /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-abl-3XX-e80 --lags 0.25 0.0
+  run-313: 890 rows, 857 usable (33 skipped, 31 with the probe in air), 1 segments (0 time jumps, 0 spikes > 5.48 mm)
+  run-314: 894 rows, 863 usable (31 skipped, 28 with the probe in air), 1 segments (0 time jumps, 0 spikes > 3.97 mm)
+  run-315: 891 rows, 845 usable (46 skipped, 32 with the probe in air), 1 segments (0 time jumps, 0 spikes > 8.48 mm)
+  run-316: 887 rows, 872 usable (15 skipped, 12 with the probe in air), 1 segments (0 time jumps, 0 spikes > 7.93 mm)
+  run-317: 891 rows, 667 usable (224 skipped, 29 with the probe in air), 2 segments (1 time jumps, 0 spikes > 11.56 mm)
+poses from /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-abl-3XX-e80/poses.npz
+camera calibration from /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-abl-3XX-e80/map.json: 32.8 mm, 2.28 deg
+poses of the system (smoothed 2 s) -> /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-abl-3XX-e80/poses/fold0_<sweep>_scr-track.json
+
+| method | US image median | p90 | frames with a pose | step, 2 row(s) | step, 8 rows |
+|---|---|---|---|---|---|
+| raw | **2.58** | 5.11 | 100 % | 1.346 | 1.64 |
+| smoothed 0.25 s | **2.50** | 4.99 | 100 % | 0.575 | 1.22 |
+| smoothed 0.5 s | **2.51** | 5.06 | 100 % | 0.577 | 1.28 |
+| smoothed 1 s | **2.46** | 4.96 | 100 % | 0.370 | 1.00 |
+| smoothed 2 s | **2.44** | 4.99 | 100 % | 0.352 | 0.91 |
+| real time 0.25 s, delay 0.25 s | **2.90** | 5.57 | 100 % | 0.600 | 1.34 |
+| real time 0.5 s, delay 0.25 s | **2.44** | 4.94 | 100 % | 0.361 | 0.88 |
+| real time 1 s, delay 0.25 s | **2.45** | 4.93 | 100 % | 0.365 | 0.90 |
+| real time 2 s, delay 0.25 s | **2.46** | 5.12 | 100 % | 0.354 | 0.93 |
+| real time 0.25 s, delay 0 s | **2.36** | 4.65 | 100 % | 0.520 | 1.15 |
+| real time 0.5 s, delay 0 s | **2.52** | 5.05 | 100 % | 0.706 | 1.45 |
+| real time 1 s, delay 0 s | **2.53** | 5.12 | 100 % | 0.494 | 1.25 |
+| real time 2 s, delay 0 s | **2.75** | 5.74 | 100 % | 0.434 | 1.26 |
+
+Per sweep (US image median, step 8 rows):
+
+| sweep | raw | smoothed 0.25 s | smoothed 0.5 s | smoothed 1 s | smoothed 2 s | real time 0.25 s, delay 0.25 s | real time 0.5 s, delay 0.25 s | real time 1 s, delay 0.25 s | real time 2 s, delay 0.25 s | real time 0.25 s, delay 0 s | real time 0.5 s, delay 0 s | real time 1 s, delay 0 s | real time 2 s, delay 0 s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| run-313 | 2.5 (1.30) | 2.4 (0.92) | 2.4 (0.97) | 2.3 (0.71) | 2.4 (0.69) | 2.7 (0.98) | 2.4 (0.65) | 2.4 (0.68) | 2.4 (0.73) | 2.3 (0.89) | 2.4 (1.12) | 2.5 (1.01) | 2.6 (0.99) |
+| run-314 | 2.4 (1.53) | 2.3 (1.07) | 2.3 (1.13) | 2.3 (0.84) | 2.2 (0.63) | 2.4 (1.10) | 2.3 (0.70) | 2.3 (0.67) | 2.2 (0.63) | 2.2 (1.02) | 2.3 (1.31) | 2.3 (1.02) | 2.3 (0.83) |
+| run-315 | 2.6 (1.85) | 2.4 (1.43) | 2.4 (1.50) | 2.3 (1.23) | 2.4 (1.10) | 2.9 (1.64) | 2.3 (1.11) | 2.3 (1.13) | 2.3 (1.09) | 2.2 (1.31) | 2.5 (1.67) | 2.5 (1.47) | 2.9 (1.43) |
+| run-316 | 1.8 (1.54) | 1.6 (1.16) | 1.7 (1.22) | 1.6 (0.94) | 1.6 (0.91) | 2.1 (1.29) | 1.6 (0.84) | 1.6 (0.87) | 1.7 (0.96) | 1.7 (1.11) | 1.7 (1.37) | 1.7 (1.23) | 2.0 (1.36) |
+| run-317 | 3.6 (1.97) | 3.7 (1.50) | 3.7 (1.59) | 3.7 (1.25) | 3.6 (1.20) | 4.3 (1.71) | 3.7 (1.10) | 3.7 (1.15) | 3.6 (1.24) | 3.4 (1.40) | 3.7 (1.78) | 3.8 (1.53) | 3.9 (1.71) |
+-> /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-abl-3XX-e80/scr_track.md
+/data2/u0137815/US_SCR/dataloader.py:130: UserWarning: run-317: only 78.2% of frames have a tracker pose. Check line of sight, and check that the probe stayed inside the Polaris measurement volume.
+  T_world_marker, valid, df = load_marker_poses(d / "frames.csv", cfg.pose_units)

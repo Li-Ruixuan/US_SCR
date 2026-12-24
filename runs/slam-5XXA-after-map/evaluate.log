@@ -1,0 +1,21 @@
+  room-503: 1796 rows, 1763 usable (33 skipped), 1 segments (0 time jumps, 0 spikes > 8.47 mm)
+  run-501: 1792 rows, 1790 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 4.39 mm)
+1796 poses in runs/slam-5XXA-after-map/CameraTrajectory.txt, 1796 matched to the sequence's frames
+  run-501: US median nan mm, 0 % of frames with a pose
+/data2/u0137815/US_SCR/tools/slam_baseline.py:228: RuntimeWarning: Mean of empty slice
+  mean = lambda k: float(np.nanmean([v[k] for v in res.values()]))
+# RGB-D SLAM baseline: test_5XXA (`runs/slam-5XXA-after-map/CameraTrajectory.txt`)
+
+One alignment of the session and the camera calibration (fitted on the room scan: 7.7 mm, 1.72 deg) from the room-scan frames (room-503) against Polaris; the sweeps are not used for the fit. Smoothing: 2 s.
+
+| room scan: frames with a pose | scene points at 1 m (median / p90) | camera position | rotation | 1 s motion (median / p90) |
+|---|---|---|---|---|
+| 100 % | 2.5 / 4.7 | 1.7 | 0.13 | 1.7 / 3.9 |
+
+| sweep | US image median | p90 | frames with a pose | step, 8 rows |
+|---|---|---|---|---|
+| run-501 | nan | nan | 0 % | nan |
+| **mean** | **nan** | nan | 0 % | nan |
+
+Shape: `python tools/us_analysis.py shape --json runs/slam-5XXA-after-map/poses/*.json --out runs/slam-5XXA-after-map/shape.md`
+-> runs/slam-5XXA-after-map/slam_eval.md

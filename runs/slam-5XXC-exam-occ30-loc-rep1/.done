@@ -1,0 +1,4 @@
+{
+ "status": "INTERRUPTED",
+ "note": "folder found without .done at restart; kept, not scored"
+}

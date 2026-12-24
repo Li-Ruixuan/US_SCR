@@ -306,8 +306,8 @@ def fig_s1(ck):
         c.ax.add_patch(FancyArrowPatch((x - 0.02, 1.53), (x + 0.17, 1.53), connectionstyle="arc3,rad=-0.6",
                                        arrowstyle="-|>,head_length=2.5,head_width=1.5", color=DBLUE, lw=LW, zorder=3))
     c.ax.add_patch(Rectangle((4.75, 1.12), 0.06, 0.2, fc=MBLUE, ec=DBLUE, lw=LW, zorder=2))         # 512 -> 3
-    c.text(3.75, 0.86, "concatenated (152 ch.); head $H_\\psi$:\n1 × 1 convs, 152$\\rightarrow$512, 4 residual\n"
-                       "blocks, 512$\\rightarrow$3; 3.0 M parameters", va="top")
+    c.text(3.75, 0.86, "concatenated (152 ch.); head $H_\\psi$:\n1 × 1 convs, 152 to 512 ch., 4 residual\n"
+                       "blocks, 512 to 3; 3.0 M parameters", va="top")
     c.line([(0.97, 1.78), (0.97, 1.84), (4.81, 1.84), (4.81, 1.78)], color=DBLUE)
     c.text(1.6, 1.88, r"$\theta=(\phi,\psi)$", va="bottom", color=DBLUE)
 

@@ -1,0 +1,26 @@
+$ /data2/u0137815/conda/envs/free/bin/python scr_anchor.py track --ckpt runs/v2map-5XXC-generic/best.pt --test-root /data2/u0137815/rgbd-us/data/test_5XXD --every 2 --gate 400 --windows 0.25 0.5 1.0 2.0 --calib /data2/u0137815/US_SCR/calib_matrix.csv --cam-calib /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXD-generic/map.json --export-window 2.0 --out /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXD-generic
+  run-525: 1781 rows, 1779 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 4.04 mm)
+  run-526: 1787 rows, 1786 usable (1 skipped), 1 segments (0 time jumps, 0 spikes > 5.05 mm)
+  run-527: 1781 rows, 1779 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 6.68 mm)
+  run-528: 1774 rows, 1772 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 6.17 mm)
+poses from /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXD-generic/poses.npz
+camera calibration from /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXD-generic/map.json: 32.8 mm, 2.28 deg
+poses of the system (smoothed 2 s) -> /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXD-generic/poses/fold0_<sweep>_scr-track.json
+
+| method | US image median | p90 | frames with a pose | step, 2 row(s) | step, 8 rows |
+|---|---|---|---|---|---|
+| raw | **2.20** | 3.62 | 100 % | 0.959 | 1.29 |
+| smoothed 0.25 s | **2.13** | 3.49 | 100 % | 0.471 | 1.02 |
+| smoothed 0.5 s | **2.14** | 3.52 | 100 % | 0.485 | 1.07 |
+| smoothed 1 s | **2.08** | 3.44 | 100 % | 0.296 | 0.81 |
+| smoothed 2 s | **2.09** | 3.41 | 100 % | 0.262 | 0.69 |
+
+Per sweep (US image median, step 8 rows):
+
+| sweep | raw | smoothed 0.25 s | smoothed 0.5 s | smoothed 1 s | smoothed 2 s |
+|---|---|---|---|---|---|
+| run-525 | 1.7 (1.29) | 1.7 (0.96) | 1.7 (1.02) | 1.6 (0.73) | 1.6 (0.57) |
+| run-526 | 1.9 (1.20) | 1.9 (0.95) | 1.9 (1.01) | 1.8 (0.75) | 1.8 (0.60) |
+| run-527 | 2.6 (1.38) | 2.5 (1.11) | 2.5 (1.17) | 2.5 (0.88) | 2.5 (0.83) |
+| run-528 | 2.5 (1.30) | 2.4 (1.05) | 2.5 (1.11) | 2.4 (0.87) | 2.4 (0.77) |
+-> /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXD-generic/scr_track.md

@@ -25,6 +25,7 @@ From the repository root (needs the US images under the JSON's root):
   python tools/paper/make_fig_volumes.py fig3 --out paper
   python tools/paper/make_fig_volumes.py fig4 --out paper
   python tools/paper/make_fig_volumes.py fig5 --out paper
+  python tools/paper/make_fig_volumes.py fig4-panels --out paper   # fig3a-d.png/.pdf (43 mm), fig3_legend.pdf
 """
 
 import argparse
@@ -73,13 +74,20 @@ def kabsch(P, Q):
     return T
 
 
+ALT = None          # --alt-root: read re-scored tracks from <dir>/<folder with / -> __> (refit_correction.py)
+
+
+def base(folder):
+    return ALT / folder.replace("/", "__") if ALT else R / folder
+
+
 def export(folder, run):
-    return R / folder / "poses" / f"fold0_{run}_scr-track.json"
+    return base(folder) / "poses" / f"fold0_{run}_scr-track.json"
 
 
 def track_abs(folder):
     """{sweep: absolute error} of a track, as the tables (scr_track.json, 2 s)."""
-    ps = json.load(open(R / folder / "scr_track.json"))["per_sweep"]["smoothed 2 s"]
+    ps = json.load(open(base(folder) / "scr_track.json"))["per_sweep"]["smoothed 2 s"]
     return {k: v["us_median"] for k, v in ps.items()}
 
 
@@ -199,7 +207,8 @@ def blend(ref, est, vmax, est_colour, gamma=0.7):
     return (1 - g * (1 - rgb(GREY))) * (1 - e * (1 - rgb(est_colour)))
 
 
-def panel(ax, ref, est, axis, lo, hi, voxel, vmax, colour, args, label=None, note=None, bar=True):
+def panel(ax, ref, est, axis, lo, hi, voxel, vmax, colour, args, label=None, note=None, bar=True, box=None):
+    """box = (x0, x1, y0, y1) in mm: limits of the shown region (and the scale bar's corner); None = whole grid."""
     (xa, ya), _ = VIEW[axis]
     (r, rf), (e, ef) = ref, est
     img = blend(r, e, vmax, colour)
@@ -214,6 +223,9 @@ def panel(ax, ref, est, axis, lo, hi, voxel, vmax, colour, args, label=None, not
     ax.set_xticks([]), ax.set_yticks([])
     for s in ax.spines.values():
         s.set_visible(False)
+    if box is not None:
+        ax.set_xlim(box[0], box[1]), ax.set_ylim(box[2], box[3])
+        ext = list(box)
     if args.depth_down and ya == 1:
         ax.invert_yaxis()
     if bar:
@@ -298,11 +310,13 @@ def fig3(args):
     save(fig, "fig_volume_coverage", ck, args)
 
 
-def fig4(args):
-    ck = Checks("fig_volume_snew", script="make_fig_volumes.py")
-    plt = style()
+def fig4_rows(args, ck):
+    """Fig. 4 data: per sweep the checks, the compounded volumes (reference, as placed, after the rigid fit)."""
     rows = []
-    for name, folder, run, where, exp in FIG4:
+    for i, (name, folder, run, where, exp) in enumerate(FIG4):
+        sel = getattr(args, "sweeps", None)
+        if sel and sel[i] != "-":
+            run = sel[i]                                  # another sweep for this row (its rank is printed)
         per = track_abs(folder)
         sw = Sweep([export(folder, run)], args.root)
         m = sw.metrics(0)
@@ -313,11 +327,19 @@ def fig4(args):
         ck.eq(f"{name} shape", m["shape"], exp["shape"])
         W = sweep_frame(sw)
         T = sw.est(0)
-        axis = pick_axis(args.view, [sw.offset(T, W)])
+        vr = getattr(args, "view_rows", None)
+        axis = {"skin": 1, "bmode": 2, "side": 0}[vr[len(rows)]] if vr else pick_axis(args.view, [sw.offset(T, W)])
         lo, hi, voxel, vols = compound(sw, [sw.T_gt, T, m["fit"] @ T], W, args)
         pr = [project(v, n, axis, lo, voxel, args.slab) for v, n, _ in vols]
         vmax = float(np.percentile(vols[0][0][vols[0][1] > 0], 99.5)) or 1.0
         rows.append((name, sw, per[run], m, axis, lo, hi, voxel, pr, vmax, vols))
+    return rows
+
+
+def fig4(args):
+    ck = Checks("fig_volume_snew", script="make_fig_volumes.py")
+    plt = style()
+    rows = fig4_rows(args, ck)
     ratio = [(r[6] - r[5])[VIEW[r[4]][0][1]] / (r[6] - r[5])[VIEW[r[4]][0][0]] for r in rows]
     fig, axs = plt.subplots(2, 2, figsize=(3.5, 3.2), gridspec_kw={"height_ratios": ratio})
     for i, (name, sw, a, m, axis, lo, hi, voxel, pr, vmax, vols) in enumerate(rows):
@@ -330,6 +352,79 @@ def fig4(args):
     legend(fig, [(GREY, "tracker (reference)"), (BLUE, "proposed system")])
     fig.tight_layout(rect=(0, 0.075, 1, 0.97), h_pad=1.6)
     save(fig, "fig_volume_snew", ck, args)
+
+
+PANEL_W_MM = 43.0
+PANEL_NAMES = [("fig3a", "fig3b"), ("fig3c", "fig3d")]
+
+
+def footprint_box(prs, axis, lo, voxel, margin=2.0, bar_room=5.0):
+    """(x0, x1, y0, y1) mm around the union of the footprints of the given projections, in the panel's x / y axes;
+    bar_room mm extra at the bottom for the 10 mm scale bar."""
+    (xa, ya), _ = VIEW[axis]
+    foot = np.any([f for _, f in prs], axis=0)               # array axes: the two remaining axes in increasing order
+    ia, ib = np.nonzero(foot)
+    a0, a1 = sorted((xa, ya))
+    ca = (lo[a0] + (ia.min()) * voxel, lo[a0] + (ia.max() + 1) * voxel)
+    cb = (lo[a1] + (ib.min()) * voxel, lo[a1] + (ib.max() + 1) * voxel)
+    bx = {a0: ca, a1: cb}
+    x0, x1 = bx[xa][0] - margin, bx[xa][1] + margin
+    y0, y1 = bx[ya][0] - margin, bx[ya][1] + margin
+    if args_depth_down_global and ya == 1:
+        y1 += bar_room
+    else:
+        y0 -= bar_room
+    return (x0, x1, y0, y1)
+
+
+args_depth_down_global = False
+
+
+def fig4_panels(args):
+    """The four panels of fig_volume_snew as separate files (fig3a-d.png and .pdf, 43 mm wide) and the legend
+    (fig3_legend.pdf): no title, letter, error value or legend in a panel, only the 10 mm bar. Within a pair the
+    same view, colours, crop box and mm per pixel; volumes compounded again at this size from the stored poses."""
+    global args_depth_down_global
+    args_depth_down_global = args.depth_down
+    ck = Checks(args.report_name or "fig_volume_snew_panels", script="make_fig_volumes.py")
+    plt = style()
+    rows = fig4_rows(args, ck)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    ck.say("")
+    figs = []
+    for (name, sw, a, m, axis, lo, hi, voxel, pr, vmax, vols), names in zip(rows, PANEL_NAMES):
+        box = footprint_box(pr, axis, lo, voxel)
+        wmm, hmm = box[1] - box[0], box[3] - box[2]
+        w_in = PANEL_W_MM / 25.4
+        h_in = w_in * hmm / wmm
+        values = [("absolute", a), ("shape", m["shape"])]
+        for j, fname in enumerate(names):
+            fig = plt.figure(figsize=(w_in, h_in))
+            ax = fig.add_axes([0, 0, 1, 1])
+            panel(ax, pr[0], pr[1 + j], axis, lo, hi, voxel, vmax, BLUE, args, label=None, note=None, bar=True, box=box)
+            figs.append((fig, fname))
+            ck.say(f"{fname}: {name} {sw.run}, {'as placed' if j == 0 else 'after the rigid fit'}, "
+                   f"{values[j][0]} error {values[j][1]:.2f} mm; view {VIEW[axis][1]}; region {wmm:.1f} x {hmm:.1f} mm, "
+                   f"{w_in * args.dpi:.0f} x {h_in * args.dpi:.0f} px at {args.dpi} dpi, "
+                   f"{wmm / (w_in * args.dpi):.4f} mm per pixel")
+    from matplotlib.patches import Patch
+    lf = plt.figure(figsize=(PANEL_W_MM / 25.4 * 2, 0.25))
+    lf.legend(handles=[Patch(facecolor=c, edgecolor=c, label=l) for c, l in
+                       [(GREY, "tracker (reference)"), (BLUE, "proposed system")]],
+              loc="center", ncol=2, frameon=False, fontsize=7, handlelength=1.0, columnspacing=1.2)
+    ck.write()
+    if ck.failed and not args.force:
+        print(f"\n{len(ck.failed)} CHECK FAILED; panels not written (use --force to draw anyway):")
+        for f in ck.failed:
+            print("  " + f)
+        sys.exit(1)
+    for fig, fname in figs:
+        for ext in ("png", "pdf"):
+            fig.savefig(out / f"{fname}.{ext}", dpi=args.dpi, facecolor="white")
+        print(f"written: {out / fname}.png, .pdf")
+    lf.savefig(out / "fig3_legend.pdf", facecolor="white", bbox_inches="tight", pad_inches=0.01)
+    print(f"written: {out / 'fig3_legend.pdf'}")
 
 
 def inlier_strip(ax, npz, run, colour):
@@ -351,7 +446,7 @@ def inlier_strip(ax, npz, run, colour):
 
 
 def fig5(args):
-    ck = Checks("fig_volume_outdated", script="make_fig_volumes.py")
+    ck = Checks(args.report_name or "fig_volume_outdated", script="make_fig_volumes.py")
     plt = style()
     run = FIG5["run"]
     sw = Sweep([export(FIG5["current"], run), export(FIG5["outdated"], run)], args.root)
@@ -393,7 +488,7 @@ def fig5(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("fig3", "fig4", "fig5"):
+    for name in ("fig3", "fig4", "fig4-panels", "fig5"):
         p = sub.add_parser(name)
         p.add_argument("--out", default="paper", help="folder of the PNG (main.tex reads it from paper/)")
         p.add_argument("--force", action="store_true", help="write the PNG even if a check failed")
@@ -408,8 +503,28 @@ def main():
         p.add_argument("--depth-down", action="store_true", help="draw the US depth axis pointing down")
         p.add_argument("--root", default=None, help="data folder if the JSON's root is not valid here")
         p.add_argument("--dpi", type=int, default=600)
+        p.add_argument("--sweeps", nargs="+", default=None,
+                       help="fig4 / fig4-panels: sweep per row instead of the default ('-' = keep), e.g. run-314 -")
+        p.add_argument("--view-rows", nargs="+", default=None, choices=["skin", "bmode", "side"],
+                       help="fig4 / fig4-panels: view per row (sweep), e.g. side bmode as in the paper")
+        p.add_argument("--report-name", default=None, help="name of the check log (default: the figure name)")
+        p.add_argument("--alt-root", default=None,
+                       help="re-scored tracks (e.g. runs/paper_final/refit_correction/tracks/new-robust): the figure is "
+                            "drawn from them; the checks against the paper's present values are reported, not enforced")
     args = ap.parse_args()
-    {"fig3": fig3, "fig4": fig4, "fig5": fig5}[args.cmd](args)
+    if args.alt_root:
+        global ALT
+        ALT = Path(args.alt_root)
+
+        def eq(self, what, got, expected, nd=2):
+            self.say(f"  [value] {what}: {float(got):.{nd}f} (paper at present: {expected})")
+            return True
+
+        def true(self, what, cond, detail=""):
+            self.say(f"  [{'yes' if cond else 'no'}] {what}{': ' + detail if detail else ''}")
+            return True
+        Checks.eq, Checks.true = eq, true
+    {"fig3": fig3, "fig4": fig4, "fig4-panels": fig4_panels, "fig5": fig5}[args.cmd](args)
 
 
 if __name__ == "__main__":

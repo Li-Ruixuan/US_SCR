@@ -1,0 +1,28 @@
+$ /data2/u0137815/conda/envs/free/bin/python scr_anchor.py track --ckpt runs/v2map-5XXC-exam/best.pt --test-root /data2/u0137815/rgbd-us/data/test_5XXE --every 2 --gate 400 --windows 0.25 0.5 1.0 2.0 --calib /data2/u0137815/US_SCR/calib_matrix.csv --cam-calib /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXE-oldC/map.json --export-window 2.0 --out /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXE-oldC
+  run-529: 1783 rows, 1771 usable (12 skipped), 1 segments (0 time jumps, 0 spikes > 3.86 mm)
+  run-530: 1781 rows, 1411 usable (370 skipped), 4 segments (2 time jumps, 1 spikes > 3.50 mm)
+  run-531: 1788 rows, 1764 usable (24 skipped), 1 segments (0 time jumps, 0 spikes > 6.31 mm)
+  run-532: 1775 rows, 1744 usable (31 skipped), 1 segments (0 time jumps, 0 spikes > 4.97 mm)
+poses from /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXE-oldC/poses.npz
+camera calibration from /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXE-oldC/map.json: 32.8 mm, 2.28 deg
+poses of the system (smoothed 2 s) -> /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXE-oldC/poses/fold0_<sweep>_scr-track.json
+
+| method | US image median | p90 | frames with a pose | step, 2 row(s) | step, 8 rows |
+|---|---|---|---|---|---|
+| raw | **9.19** | 19.55 | 56 % | 4.740 | 4.88 |
+| smoothed 0.25 s | **14.38** | 47.63 | 100 % | 2.150 | 4.21 |
+| smoothed 0.5 s | **14.30** | 47.33 | 100 % | 2.086 | 4.16 |
+| smoothed 1 s | **14.14** | 47.26 | 100 % | 1.571 | 3.56 |
+| smoothed 2 s | **13.73** | 47.03 | 100 % | 1.408 | 3.07 |
+
+Per sweep (US image median, step 8 rows):
+
+| sweep | raw | smoothed 0.25 s | smoothed 0.5 s | smoothed 1 s | smoothed 2 s |
+|---|---|---|---|---|---|
+| run-529 | 9.0 (5.05) | 9.5 (4.08) | 9.6 (4.15) | 9.5 (3.31) | 9.5 (2.63) |
+| run-530 | 9.9 (3.01) | 17.0 (3.18) | 17.0 (3.21) | 16.8 (2.84) | 16.7 (2.53) |
+| run-531 | 7.1 (2.86) | 10.6 (3.50) | 10.6 (3.26) | 10.6 (2.93) | 10.5 (2.56) |
+| run-532 | 10.7 (8.60) | 20.4 (6.09) | 20.1 (6.02) | 19.6 (5.15) | 18.3 (4.56) |
+-> /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXE-oldC/scr_track.md
+/data2/u0137815/US_SCR/dataloader.py:130: UserWarning: run-530: only 79.3% of frames have a tracker pose. Check line of sight, and check that the probe stayed inside the Polaris measurement volume.
+  T_world_marker, valid, df = load_marker_poses(d / "frames.csv", cfg.pose_units)

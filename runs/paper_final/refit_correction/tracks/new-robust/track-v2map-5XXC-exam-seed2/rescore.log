@@ -1,0 +1,34 @@
+$ /data2/u0137815/conda/envs/free/bin/python scr_anchor.py track --ckpt runs/v2map-5XXC-exam-seed2/best.pt --test-root /data2/u0137815/rgbd-us/data/test_5XXC --every 2 --gate 400 --windows 0.25 0.5 1.0 2.0 --calib /data2/u0137815/US_SCR/calib_matrix.csv --cam-calib /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXC-exam-seed2/map.json --export-window 2.0 --out /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXC-exam-seed2
+  run-517: 1773 rows, 1771 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 4.12 mm)
+  run-518: 1782 rows, 1780 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 2.94 mm)
+  run-519: 1782 rows, 1771 usable (11 skipped), 1 segments (0 time jumps, 0 spikes > 3.31 mm)
+  run-520: 1779 rows, 1773 usable (6 skipped), 1 segments (0 time jumps, 0 spikes > 4.58 mm)
+  run-521: 1782 rows, 1773 usable (9 skipped), 1 segments (0 time jumps, 0 spikes > 4.65 mm)
+  run-522: 1775 rows, 1769 usable (6 skipped), 1 segments (0 time jumps, 0 spikes > 3.40 mm)
+  run-523: 1781 rows, 1774 usable (7 skipped), 2 segments (1 time jumps, 0 spikes > 8.22 mm)
+  run-524: 1777 rows, 1771 usable (6 skipped), 1 segments (0 time jumps, 0 spikes > 5.00 mm)
+poses from /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXC-exam-seed2/poses.npz
+camera calibration from /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXC-exam-seed2/map.json: 32.8 mm, 2.28 deg
+poses of the system (smoothed 2 s) -> /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXC-exam-seed2/poses/fold0_<sweep>_scr-track.json
+
+| method | US image median | p90 | frames with a pose | step, 2 row(s) | step, 8 rows |
+|---|---|---|---|---|---|
+| raw | **2.68** | 5.18 | 100 % | 0.627 | 0.81 |
+| smoothed 0.25 s | **2.66** | 5.13 | 100 % | 0.297 | 0.63 |
+| smoothed 0.5 s | **2.66** | 5.13 | 100 % | 0.298 | 0.66 |
+| smoothed 1 s | **2.66** | 5.11 | 100 % | 0.193 | 0.53 |
+| smoothed 2 s | **2.65** | 5.01 | 100 % | 0.174 | 0.46 |
+
+Per sweep (US image median, step 8 rows):
+
+| sweep | raw | smoothed 0.25 s | smoothed 0.5 s | smoothed 1 s | smoothed 2 s |
+|---|---|---|---|---|---|
+| run-517 | 3.5 (0.64) | 3.5 (0.48) | 3.5 (0.49) | 3.5 (0.39) | 3.4 (0.36) |
+| run-518 | 1.8 (0.56) | 1.7 (0.41) | 1.7 (0.43) | 1.7 (0.33) | 1.8 (0.27) |
+| run-519 | 1.9 (0.62) | 1.9 (0.49) | 1.9 (0.51) | 1.9 (0.42) | 1.9 (0.38) |
+| run-520 | 5.3 (0.99) | 5.3 (0.82) | 5.3 (0.86) | 5.3 (0.71) | 5.2 (0.64) |
+| run-521 | 1.5 (0.71) | 1.4 (0.54) | 1.4 (0.57) | 1.4 (0.45) | 1.4 (0.40) |
+| run-522 | 1.5 (0.66) | 1.4 (0.51) | 1.4 (0.53) | 1.4 (0.43) | 1.4 (0.39) |
+| run-523 | 3.3 (1.39) | 3.2 (1.11) | 3.2 (1.16) | 3.2 (0.91) | 3.2 (0.77) |
+| run-524 | 2.8 (0.96) | 2.8 (0.71) | 2.8 (0.74) | 2.8 (0.57) | 2.8 (0.46) |
+-> /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/track-v2map-5XXC-exam-seed2/scr_track.md

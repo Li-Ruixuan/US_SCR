@@ -1,0 +1,30 @@
+$ /data2/u0137815/conda/envs/free/bin/python scr_anchor.py track --ckpt runs/repro/v2map-3XX-seed2/best.pt --test-root /data2/u0137815/rgbd-us/data/train_3XX --every 2 --gate 400 --windows 0.25 0.5 1.0 2.0 --calib /data2/u0137815/US_SCR/calib_matrix.csv --cam-calib /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/repro__track-v2map-3XX-seed2/map.json --export-window 2.0 --out /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/repro__track-v2map-3XX-seed2
+  run-313: 890 rows, 857 usable (33 skipped, 31 with the probe in air), 1 segments (0 time jumps, 0 spikes > 5.48 mm)
+  run-314: 894 rows, 863 usable (31 skipped, 28 with the probe in air), 1 segments (0 time jumps, 0 spikes > 3.97 mm)
+  run-315: 891 rows, 845 usable (46 skipped, 32 with the probe in air), 1 segments (0 time jumps, 0 spikes > 8.48 mm)
+  run-316: 887 rows, 872 usable (15 skipped, 12 with the probe in air), 1 segments (0 time jumps, 0 spikes > 7.93 mm)
+  run-317: 891 rows, 667 usable (224 skipped, 29 with the probe in air), 2 segments (1 time jumps, 0 spikes > 11.56 mm)
+poses from /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/repro__track-v2map-3XX-seed2/poses.npz
+camera calibration from /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/repro__track-v2map-3XX-seed2/map.json: 32.8 mm, 2.28 deg
+poses of the system (smoothed 2 s) -> /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/repro__track-v2map-3XX-seed2/poses/fold0_<sweep>_scr-track.json
+
+| method | US image median | p90 | frames with a pose | step, 2 row(s) | step, 8 rows |
+|---|---|---|---|---|---|
+| raw | **2.41** | 5.03 | 100 % | 1.325 | 1.62 |
+| smoothed 0.25 s | **2.27** | 4.87 | 100 % | 0.564 | 1.21 |
+| smoothed 0.5 s | **2.28** | 4.89 | 100 % | 0.569 | 1.28 |
+| smoothed 1 s | **2.25** | 4.85 | 100 % | 0.370 | 1.00 |
+| smoothed 2 s | **2.19** | 4.92 | 100 % | 0.354 | 0.92 |
+
+Per sweep (US image median, step 8 rows):
+
+| sweep | raw | smoothed 0.25 s | smoothed 0.5 s | smoothed 1 s | smoothed 2 s |
+|---|---|---|---|---|---|
+| run-313 | 2.0 (1.29) | 1.8 (0.95) | 1.8 (0.99) | 1.8 (0.76) | 1.8 (0.71) |
+| run-314 | 2.1 (1.52) | 2.0 (1.05) | 2.0 (1.12) | 2.0 (0.81) | 2.0 (0.62) |
+| run-315 | 2.5 (1.86) | 2.3 (1.45) | 2.3 (1.53) | 2.3 (1.25) | 2.2 (1.18) |
+| run-316 | 1.8 (1.51) | 1.6 (1.14) | 1.7 (1.20) | 1.6 (0.92) | 1.6 (0.90) |
+| run-317 | 3.6 (1.93) | 3.5 (1.48) | 3.5 (1.56) | 3.5 (1.26) | 3.3 (1.20) |
+-> /data2/u0137815/US_SCR/runs/paper_final/refit_correction/tracks/new-robust/repro__track-v2map-3XX-seed2/scr_track.md
+/data2/u0137815/US_SCR/dataloader.py:130: UserWarning: run-317: only 78.2% of frames have a tracker pose. Check line of sight, and check that the probe stayed inside the Polaris measurement volume.
+  T_world_marker, valid, df = load_marker_poses(d / "frames.csv", cfg.pose_units)
