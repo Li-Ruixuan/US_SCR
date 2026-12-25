@@ -1,0 +1,30 @@
+$ /data2/u0137815/conda/envs/free/bin/python scr_anchor.py track --ckpt runs/repro/v2map-3XX/best.pt --test-root /data2/u0137815/rgbd-us/data/train_3XX --every 2 --gate 0 --windows 2 --calib /data2/u0137815/US_SCR/calib_matrix.csv --export-window 0 --out /data2/u0137815/US_SCR/runs/paper_final/gate_sensitivity/tracks/repro__track-v2map-3XX --cam-calib /data2/u0137815/US_SCR/runs/repro/map-3XX/map.json
+/data2/u0137815/US_SCR/dataloader.py:130: UserWarning: run-317: only 78.2% of frames have a tracker pose. Check line of sight, and check that the probe stayed inside the Polaris measurement volume.
+  T_world_marker, valid, df = load_marker_poses(d / "frames.csv", cfg.pose_units)
+  run-313: 890 rows, 857 usable (33 skipped, 31 with the probe in air), 1 segments (0 time jumps, 0 spikes > 5.48 mm)
+  run-314: 894 rows, 863 usable (31 skipped, 28 with the probe in air), 1 segments (0 time jumps, 0 spikes > 3.97 mm)
+  run-315: 891 rows, 845 usable (46 skipped, 32 with the probe in air), 1 segments (0 time jumps, 0 spikes > 8.48 mm)
+  run-316: 887 rows, 872 usable (15 skipped, 12 with the probe in air), 1 segments (0 time jumps, 0 spikes > 7.93 mm)
+  run-317: 891 rows, 667 usable (224 skipped, 29 with the probe in air), 2 segments (1 time jumps, 0 spikes > 11.56 mm)
+track run-313:   0%|          | 0/429 [00:00<?, ?it/s]track run-313:  18%|█▊        | 78/429 [00:10<00:45,  7.80it/s]track run-313:  38%|███▊      | 163/429 [00:20<00:32,  8.18it/s]track run-313:  58%|█████▊    | 248/429 [00:30<00:22,  8.21it/s]track run-313:  77%|███████▋  | 331/429 [00:40<00:12,  8.16it/s]track run-313:  97%|█████████▋| 414/429 [00:50<00:01,  8.19it/s]                                                                  run-313: 429 frames, 100 % passed the gate
+track run-314:   0%|          | 0/432 [00:00<?, ?it/s]track run-314:  20%|█▉        | 85/432 [00:10<00:40,  8.48it/s]track run-314:  40%|████      | 173/432 [00:20<00:29,  8.64it/s]track run-314:  61%|██████▏   | 265/432 [00:30<00:18,  8.86it/s]track run-314:  83%|████████▎ | 357/432 [00:41<00:08,  8.65it/s]                                                                  run-314: 432 frames, 100 % passed the gate
+track run-315:   0%|          | 0/423 [00:00<?, ?it/s]track run-315:  19%|█▉        | 81/423 [00:10<00:42,  8.04it/s]track run-315:  40%|███▉      | 168/423 [00:20<00:30,  8.39it/s]track run-315:  60%|██████    | 255/423 [00:30<00:20,  8.37it/s]track run-315:  80%|████████  | 339/423 [00:40<00:10,  8.35it/s]track run-315: 100%|██████████| 423/423 [00:50<00:00,  8.36it/s]                                                                  run-315: 423 frames, 100 % passed the gate
+track run-316:   0%|          | 0/436 [00:00<?, ?it/s]track run-316:  19%|█▉        | 84/436 [00:10<00:42,  8.35it/s]track run-316:  40%|███▉      | 174/436 [00:20<00:30,  8.69it/s]track run-316:  61%|██████    | 264/436 [00:30<00:20,  8.54it/s]track run-316:  80%|████████  | 349/436 [00:40<00:10,  8.50it/s]                                                                  run-316: 436 frames, 100 % passed the gate
+track run-317:   0%|          | 0/334 [00:00<?, ?it/s]track run-317:  25%|██▌       | 84/334 [00:10<00:29,  8.38it/s]track run-317:  52%|█████▏    | 173/334 [00:20<00:18,  8.65it/s]track run-317:  78%|███████▊  | 262/334 [00:30<00:08,  8.67it/s]                                                                  run-317: 334 frames, 100 % passed the gate
+camera calibration from /data2/u0137815/US_SCR/runs/repro/map-3XX/map.json: 31.7 mm, 1.51 deg
+
+| method | US image median | p90 | frames with a pose | step, 2 row(s) | step, 8 rows |
+|---|---|---|---|---|---|
+| raw | **2.50** | 4.51 | 100 % | 1.316 | 1.60 |
+| smoothed 2 s | **2.34** | 4.23 | 100 % | 0.349 | 0.90 |
+
+Per sweep (US image median, step 8 rows):
+
+| sweep | raw | smoothed 2 s |
+|---|---|---|
+| run-313 | 3.0 (1.26) | 3.0 (0.68) |
+| run-314 | 2.5 (1.53) | 2.5 (0.63) |
+| run-315 | 2.3 (1.82) | 2.1 (1.10) |
+| run-316 | 1.9 (1.53) | 1.7 (0.90) |
+| run-317 | 2.8 (1.88) | 2.4 (1.18) |
+-> /data2/u0137815/US_SCR/runs/paper_final/gate_sensitivity/tracks/repro__track-v2map-3XX/scr_track.md

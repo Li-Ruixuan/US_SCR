@@ -1,0 +1,37 @@
+$ /data2/u0137815/conda/envs/free/bin/python scr_anchor.py track --ckpt runs/v2map-5XXA-exam/best.pt --test-root /data2/u0137815/rgbd-us/data/test_5XXA --every 2 --gate 0 --windows 2 --calib /data2/u0137815/US_SCR/calib_matrix.csv --export-window 0 --out /data2/u0137815/US_SCR/runs/paper_final/gate_sensitivity/tracks/track-v2map-5XXA-exam --cam-calib /data2/u0137815/US_SCR/runs/map-5XXA-exam/map.json
+  run-501: 1792 rows, 1790 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 4.39 mm)
+  run-502: 1788 rows, 1785 usable (3 skipped), 1 segments (0 time jumps, 0 spikes > 5.30 mm)
+  run-503: 1794 rows, 1792 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 4.13 mm)
+  run-504: 1781 rows, 1778 usable (3 skipped), 1 segments (0 time jumps, 0 spikes > 5.96 mm)
+  run-505: 1784 rows, 1782 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 6.88 mm)
+  run-506: 1785 rows, 1783 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 5.43 mm)
+  run-507: 1791 rows, 1785 usable (6 skipped), 1 segments (0 time jumps, 0 spikes > 3.58 mm)
+  run-508: 1793 rows, 1791 usable (2 skipped), 2 segments (0 time jumps, 1 spikes > 3.83 mm)
+track run-501:   0%|          | 0/895 [00:00<?, ?it/s]track run-501:  11%|█▏        | 102/895 [00:10<01:18, 10.13it/s]track run-501:  23%|██▎       | 205/895 [00:20<01:07, 10.22it/s]track run-501:  36%|███▌      | 318/895 [00:30<00:54, 10.67it/s]track run-501:  48%|████▊     | 431/895 [00:40<00:43, 10.74it/s]track run-501:  60%|██████    | 541/895 [00:50<00:32, 10.80it/s]track run-501:  73%|███████▎  | 651/895 [01:01<00:22, 10.72it/s]track run-501:  85%|████████▍ | 760/895 [01:11<00:12, 10.76it/s]track run-501:  97%|█████████▋| 869/895 [01:21<00:02, 10.80it/s]                                                                  run-501: 895 frames, 100 % passed the gate
+track run-502:   0%|          | 0/893 [00:00<?, ?it/s]track run-502:  11%|█         | 99/893 [00:10<01:20,  9.87it/s]track run-502:  23%|██▎       | 202/893 [00:20<01:08, 10.08it/s]track run-502:  34%|███▍      | 305/893 [00:30<00:58, 10.12it/s]track run-502:  46%|████▋     | 414/893 [00:40<00:45, 10.42it/s]track run-502:  59%|█████▊    | 523/893 [00:50<00:35, 10.38it/s]track run-502:  70%|███████   | 628/893 [01:00<00:25, 10.39it/s]track run-502:  82%|████████▏ | 733/893 [01:11<00:15, 10.19it/s]track run-502:  94%|█████████▍| 838/893 [01:21<00:05, 10.29it/s]                                                                  run-502: 893 frames, 100 % passed the gate
+track run-503:   0%|          | 0/896 [00:00<?, ?it/s]track run-503:  11%|█         | 100/896 [00:10<01:19,  9.99it/s]track run-503:  23%|██▎       | 206/896 [00:20<01:06, 10.35it/s]track run-503:  35%|███▍      | 312/896 [00:30<00:56, 10.27it/s]track run-503:  46%|████▌     | 414/896 [00:40<00:47, 10.13it/s]track run-503:  57%|█████▋    | 514/896 [00:51<00:38,  9.85it/s]track run-503:  70%|███████   | 629/896 [01:01<00:25, 10.39it/s]track run-503:  83%|████████▎ | 744/896 [01:12<00:14, 10.45it/s]track run-503:  95%|█████████▌| 852/896 [01:22<00:04, 10.54it/s]                                                                  run-503: 896 frames, 100 % passed the gate
+track run-504:   0%|          | 0/889 [00:00<?, ?it/s]track run-504:  11%|█▏        | 102/889 [00:10<01:17, 10.14it/s]track run-504:  24%|██▍       | 213/889 [00:20<01:03, 10.66it/s]track run-504:  37%|███▋      | 325/889 [00:30<00:51, 10.89it/s]track run-504:  50%|████▉     | 441/889 [00:40<00:40, 11.15it/s]track run-504:  63%|██████▎   | 557/889 [00:50<00:29, 11.28it/s]track run-504:  76%|███████▌  | 674/889 [01:00<00:18, 11.41it/s]track run-504:  89%|████████▉ | 791/889 [01:10<00:08, 11.49it/s]                                                                  run-504: 889 frames, 100 % passed the gate
+track run-505:   0%|          | 0/891 [00:00<?, ?it/s]track run-505:  13%|█▎        | 116/891 [00:10<01:07, 11.52it/s]track run-505:  26%|██▌       | 232/891 [00:20<00:59, 11.04it/s]track run-505:  39%|███▊      | 345/891 [00:30<00:49, 11.14it/s]track run-505:  51%|█████▏    | 458/891 [00:41<00:39, 10.92it/s]track run-505:  65%|██████▍   | 576/891 [00:51<00:28, 11.19it/s]track run-505:  78%|███████▊  | 693/891 [01:02<00:17, 11.01it/s]track run-505:  90%|█████████ | 806/891 [01:12<00:07, 11.07it/s]                                                                  run-505: 891 frames, 100 % passed the gate
+track run-506:   0%|          | 0/892 [00:00<?, ?it/s]track run-506:  12%|█▏        | 109/892 [00:10<01:12, 10.79it/s]track run-506:  25%|██▍       | 221/892 [00:20<01:01, 10.98it/s]track run-506:  37%|███▋      | 333/892 [00:30<00:51, 10.95it/s]track run-506:  50%|████▉     | 443/892 [00:40<00:41, 10.83it/s]track run-506:  62%|██████▏   | 553/892 [00:50<00:31, 10.86it/s]track run-506:  75%|███████▍  | 668/892 [01:00<00:20, 11.06it/s]track run-506:  88%|████████▊ | 783/892 [01:11<00:09, 11.14it/s]                                                                  run-506: 892 frames, 100 % passed the gate
+track run-507:   0%|          | 0/893 [00:00<?, ?it/s]track run-507:  13%|█▎        | 115/893 [00:10<01:08, 11.43it/s]track run-507:  26%|██▌       | 231/893 [00:20<00:57, 11.53it/s]track run-507:  39%|███▉      | 350/893 [00:30<00:46, 11.69it/s]track run-507:  53%|█████▎    | 469/893 [00:40<00:36, 11.74it/s]track run-507:  66%|██████▌   | 588/893 [00:50<00:26, 11.68it/s]track run-507:  79%|███████▉  | 704/893 [01:00<00:16, 11.58it/s]track run-507:  92%|█████████▏| 818/893 [01:10<00:06, 11.40it/s]                                                                  run-507: 893 frames, 100 % passed the gate
+track run-508:   0%|          | 0/896 [00:00<?, ?it/s]track run-508:  12%|█▏        | 109/896 [00:10<01:12, 10.83it/s]track run-508:  24%|██▍       | 218/896 [00:20<01:02, 10.78it/s]track run-508:  37%|███▋      | 332/896 [00:30<00:51, 11.05it/s]track run-508:  50%|█████     | 451/896 [00:40<00:39, 11.37it/s]track run-508:  64%|██████▎   | 570/896 [00:50<00:28, 11.35it/s]track run-508:  76%|███████▋  | 684/896 [01:01<00:18, 11.23it/s]track run-508:  89%|████████▊ | 795/896 [01:11<00:09, 11.10it/s]                                                                  run-508: 896 frames, 100 % passed the gate
+camera calibration from /data2/u0137815/US_SCR/runs/map-5XXA-exam/map.json: 31.7 mm, 1.51 deg
+
+| method | US image median | p90 | frames with a pose | step, 2 row(s) | step, 8 rows |
+|---|---|---|---|---|---|
+| raw | **2.43** | 4.98 | 100 % | 1.266 | 1.52 |
+| smoothed 2 s | **2.26** | 4.75 | 100 % | 0.229 | 0.65 |
+
+Per sweep (US image median, step 8 rows):
+
+| sweep | raw | smoothed 2 s |
+|---|---|---|
+| run-501 | 2.4 (1.42) | 2.2 (0.55) |
+| run-502 | 2.0 (1.25) | 2.0 (0.64) |
+| run-503 | 2.4 (1.43) | 2.2 (0.63) |
+| run-504 | 2.9 (2.09) | 2.7 (0.97) |
+| run-505 | 3.0 (1.78) | 2.8 (0.85) |
+| run-506 | 2.4 (1.47) | 2.3 (0.60) |
+| run-507 | 2.5 (1.43) | 2.2 (0.48) |
+| run-508 | 1.8 (1.29) | 1.6 (0.47) |
+-> /data2/u0137815/US_SCR/runs/paper_final/gate_sensitivity/tracks/track-v2map-5XXA-exam/scr_track.md

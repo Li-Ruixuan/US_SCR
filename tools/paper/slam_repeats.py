@@ -68,7 +68,7 @@ MIN_FREE_GB = 20
 STOP = RUNS / "paper_final" / "slam_repeats" / "STOP"    # touch this file to stop after the current run
 MIN_PER_RUN = {"loc": 22.0, "reloc": 28.0, "online": 22.0}   # measured on the earlier runs (slower than real time):
                                                              # localisation 20-23 min, relocalisation 20-35 min
-MAX_LOAD = 6.0
+MAX_LOAD_PER_CORE = 0.25                            # 1-min load average above 25 % of the cores = another heavy job
 EXTRA_RUNS = 5                                       # at most this many replacement runs per setting
 
 
@@ -186,11 +186,16 @@ def check_setup(ck, blocks, dry):
     say(f"free disk space on {RUNS}: {free:.0f} GB (a run writes about 20 MB; the seq/ folders are reused)")
     ok &= free > MIN_FREE_GB
     load = os.getloadavg()[0]
+    max_load = MAX_LOAD_PER_CORE * (os.cpu_count() or 1)
     gpu = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,process_name", "--format=csv,noheader"],
                          capture_output=True, text=True).stdout.strip()
-    say(f"load average (1 min) {load:.1f}; GPU compute processes: {gpu or 'none'}")
-    if not dry and (load > MAX_LOAD or gpu):
-        say(f"  CHECK FAILED: another heavy job seems to run (rule 5: load <= {MAX_LOAD}, no GPU job)")
+    say(f"load average (1 min) {load:.1f} of {os.cpu_count()} cores (limit {max_load:.0f}); GPU compute processes: "
+        f"{gpu or 'none'}")
+    if not dry and (load > max_load or gpu):
+        top = subprocess.run(["ps", "-eo", "pcpu,args", "--sort=-pcpu"], capture_output=True, text=True).stdout
+        say(f"  CHECK FAILED: another heavy job seems to run (rule 5: load <= {max_load:.0f}, no GPU job). Busiest:")
+        for line in top.splitlines()[1:6]:
+            say("    " + line[:120])
         ok = False
     return ok
 

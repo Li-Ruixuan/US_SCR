@@ -1,0 +1,17 @@
+{
+ "status": "COMPLETE",
+ "started": "2026-12-25T16:03:28",
+ "finished": "2026-12-25T16:23:24",
+ "minutes": 19.9,
+ "exit_code": 0,
+ "frames": 16880,
+ "frames_expected": 16880,
+ "last_t": 578.911457,
+ "end_t": 578.911457,
+ "template": "slam-5XXC-exam-occ30-loc",
+ "command": "/data2/u0137815/ORB_SLAM3/Examples/RGB-D/rgbd_online /data2/u0137815/ORB_SLAM3/Vocabulary/ORBvoc.txt /data2/u0137815/US_SCR/runs/slam-5XXC-exam-occ30/seq/camera.yaml /data2/u0137815/US_SCR/runs/slam-5XXC-exam-occ30/seq /data2/u0137815/US_SCR/runs/slam-5XXC-exam-occ30/seq/associations.txt /data2/u0137815/US_SCR/runs/slam-5XXC-exam-occ30-loc-rep3 localize 2649",
+ "evaluate_exit_code": 0,
+ "evaluate_command": "/data2/u0137815/conda/envs/usrgbd/bin/python tools/slam_baseline.py evaluate --root /data2/u0137815/rgbd-us/data/test_5XXC --scan-runs room-507 --seq runs/slam-5XXC-exam-occ30/seq --traj runs/slam-5XXC-exam-occ30-loc-rep3/online.txt --cam-calib-from runs/slam-3XX/slam_eval.json --smooth 2 --source orbslam3 --calib /data2/u0137815/US_SCR/calib_matrix.csv --hand-eye /data2/u0137815/US_SCR/T_marker_cam.npy --out runs/slam-5XXC-exam-occ30-loc-rep3",
+ "shape_exit_code": 0,
+ "shape_command": "/data2/u0137815/conda/envs/usrgbd/bin/python tools/us_analysis.py shape --json runs/slam-5XXC-exam-occ30-loc-rep3/poses/fold0_run-517_orbslam3.json runs/slam-5XXC-exam-occ30-loc-rep3/poses/fold0_run-518_orbslam3.json runs/slam-5XXC-exam-occ30-loc-rep3/poses/fold0_run-519_orbslam3.json runs/slam-5XXC-exam-occ30-loc-rep3/poses/fold0_run-520_orbslam3.json runs/slam-5XXC-exam-occ30-loc-rep3/poses/fold0_run-521_orbslam3.json runs/slam-5XXC-exam-occ30-loc-rep3/poses/fold0_run-522_orbslam3.json runs/slam-5XXC-exam-occ30-loc-rep3/poses/fold0_run-523_orbslam3.json runs/slam-5XXC-exam-occ30-loc-rep3/poses/fold0_run-524_orbslam3.json --out runs/slam-5XXC-exam-occ30-loc-rep3/shape.md"
+}

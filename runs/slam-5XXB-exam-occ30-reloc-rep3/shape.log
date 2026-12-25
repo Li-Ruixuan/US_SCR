@@ -1,0 +1,14 @@
+$ /data2/u0137815/conda/envs/usrgbd/bin/python tools/us_analysis.py shape --json runs/slam-5XXB-exam-occ30-reloc-rep3/poses/fold0_run-509_orbslam3.json runs/slam-5XXB-exam-occ30-reloc-rep3/poses/fold0_run-510_orbslam3.json runs/slam-5XXB-exam-occ30-reloc-rep3/poses/fold0_run-511_orbslam3.json runs/slam-5XXB-exam-occ30-reloc-rep3/poses/fold0_run-512_orbslam3.json runs/slam-5XXB-exam-occ30-reloc-rep3/poses/fold0_run-513_orbslam3.json runs/slam-5XXB-exam-occ30-reloc-rep3/poses/fold0_run-514_orbslam3.json runs/slam-5XXB-exam-occ30-reloc-rep3/poses/fold0_run-515_orbslam3.json runs/slam-5XXB-exam-occ30-reloc-rep3/poses/fold0_run-516_orbslam3.json --out runs/slam-5XXB-exam-occ30-reloc-rep3/shape.md
+slam-5XXB-exam-occ30-reloc-rep3 run-509 orbslam3: absolute 1.49, shape 1.22, in_1 0.05, out_1 0.07, true_out_1 0.20, in_8 0.23, out_8 0.29, true_out_8 1.60, in_30 0.54, out_30 0.46, true_out_30 6.15
+slam-5XXB-exam-occ30-reloc-rep3 run-510 orbslam3: absolute 1.69, shape 1.39, in_1 0.04, out_1 0.06, true_out_1 0.21, in_8 0.17, out_8 0.22, true_out_8 1.70, in_30 0.42, out_30 0.43, true_out_30 6.52
+slam-5XXB-exam-occ30-reloc-rep3 run-511 orbslam3: absolute 1.59, shape 1.32, in_1 0.04, out_1 0.06, true_out_1 0.23, in_8 0.18, out_8 0.21, true_out_8 1.97, in_30 0.44, out_30 0.46, true_out_30 7.29
+slam-5XXB-exam-occ30-reloc-rep3 run-512 orbslam3: absolute 2.72, shape 2.81, in_1 0.04, out_1 0.07, true_out_1 0.16, in_8 0.22, out_8 0.29, true_out_8 1.32, in_30 0.55, out_30 0.70, true_out_30 5.18
+slam-5XXB-exam-occ30-reloc-rep3 run-513 orbslam3: absolute 1.37, shape 1.05, in_1 0.04, out_1 0.07, true_out_1 0.23, in_8 0.19, out_8 0.24, true_out_8 1.88, in_30 0.42, out_30 0.42, true_out_30 7.36
+slam-5XXB-exam-occ30-reloc-rep3 run-514 orbslam3: absolute 1.53, shape 1.43, in_1 0.06, out_1 0.08, true_out_1 0.24, in_8 0.32, out_8 0.34, true_out_8 1.94, in_30 0.74, out_30 0.66, true_out_30 7.19
+slam-5XXB-exam-occ30-reloc-rep3 run-515 orbslam3: absolute 1.77, shape 1.53, in_1 0.05, out_1 0.07, true_out_1 0.24, in_8 0.27, out_8 0.24, true_out_8 1.90, in_30 0.72, out_30 0.55, true_out_30 7.31
+slam-5XXB-exam-occ30-reloc-rep3 run-516 orbslam3: absolute 1.73, shape 1.38, in_1 0.05, out_1 0.07, true_out_1 0.26, in_8 0.24, out_8 0.30, true_out_8 2.10, in_30 0.60, out_30 0.67, true_out_30 7.77
+
+| split | source | sweeps | absolute | **shape** | k = 1: in / **out** (true) | k = 8: in / **out** (true) | k = 30: in / **out** (true) |
+|---|---|---|---|---|---|---|---|
+| slam-5XXB-exam-occ30-reloc-rep3 | orbslam3 | 8 | 1.74 | **1.51** | 0.04 / **0.07** (0.2) | 0.23 / **0.27** (1.8) | 0.55 / **0.54** (6.8) |
+-> runs/slam-5XXB-exam-occ30-reloc-rep3/shape.md

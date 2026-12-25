@@ -54,6 +54,14 @@ EXPECTED = {("5XXB", "none"): ("1.70 (2.76)", "1.62 (2.69)"),
             ("5XXC", "none"): ("2.04 (2.22)", "2.27 (2.66)"),
             ("5XXC", "30 %"): ("2.46 (2.90)", "2.00 (2.24)"),
             ("5XXC", "60 %"): ("2.40 (2.74)", "1.81 (2.20)")}
+EXPECTED_NEW = {("5XXB", "none"): ("1.55 (2.64)", "1.51 (2.62)"),
+                ("5XXB", "30 %"): ("17.81 (132.06)", "1.70 (2.86)"),
+                ("5XXB", "60 %"): ("3.31 (12.89)", "1.80 (2.95)"),
+                ("5XXC", "none"): ("2.12 (2.57)", "2.25 (2.56)"),
+                ("5XXC", "30 %"): ("2.27 (2.56)", "2.04 (2.72)"),
+                ("5XXC", "60 %"): ("2.41 (2.74)", "1.95 (2.80)")}
+EXPECTED_PROP_NEW = {("5XXB", "30 %"): "5.78 (8.68)", ("5XXB", "60 %"): "6.04 (9.85)",
+                     ("5XXC", "30 %"): "2.97 (5.82)", ("5XXC", "60 %"): "3.45 (7.16)"}
 EXPECTED_PROP = {("5XXB", "30 %"): "5.15 (7.46)", ("5XXB", "60 %"): "5.25 (8.38)",
                  ("5XXC", "30 %"): "3.53 (6.03)", ("5XXC", "60 %"): "3.86 (6.58)"}
 F2ARM = ("4XXE", "Arm-F")
@@ -111,26 +119,42 @@ def orb_shares(seq, traj):
     return {k: 100.0 * got[k] / tot[k] for k in tot}
 
 
+NEW = True        # tasks_tomorrow.md rule 5: room-503 correction and robust alignment (--old-correction: as stored)
+
+
 def orb_run(folder, with_shape=True):
-    """{sweep: (absolute, shape, share posed)} of one ORB-SLAM3 run folder."""
+    """{sweep: (absolute, shape, share posed, share of images above 10 mm)} of one ORB-SLAM3 run folder."""
     j = json.load(open(folder / "slam_eval.json"))
     a = j["args"]
     if float(a["smooth"]) != 2.0:
         raise ValueError(f"{folder}/slam_eval.json: smoothing {a['smooth']} s, expected 2 s")
+    if NEW:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import refit_step2 as s2
+        X = np.asarray(json.load(open(s2.NEW_ORB_X))["cam_calib"], float)
+        sc = s2.orb_score(folder, X, robust=True)
+        share = orb_shares(REPO / a["seq"], REPO / a["traj"]) if with_shape else {}
+        return {s: (v[0], v[1], share.get(s, np.nan), v[2]) for s, v in sc.items()}
     absv = {s: float(v["us_median"]) for s, v in j["sweeps"].items()}
     if not with_shape:
-        return {s: (v, np.nan, np.nan) for s, v in absv.items()}
+        return {s: (v, np.nan, np.nan, np.nan) for s, v in absv.items()}
     sh = shapes(folder)
     share = orb_shares(REPO / a["seq"], REPO / a["traj"])
-    return {s: (v, sh.get(s, np.nan), share.get(s, np.nan)) for s, v in absv.items()}
+    return {s: (v, sh.get(s, np.nan), share.get(s, np.nan), np.nan) for s, v in absv.items()}
 
 
 def prop_run(folder, with_shape=True):
     j = json.load(open(folder / "scr_track.json"))["per_sweep"]
-    absv = {s: float(v["us_median"]) for s, v in j["smoothed 2 s"].items()}
     raw = {s: float(v["coverage_pct"]) for s, v in j["raw"].items()}
-    sh = shapes(folder) if with_shape else {}
-    return {s: (v, sh.get(s, np.nan), raw.get(s, np.nan)) for s, v in absv.items()}
+    if NEW:                                       # the re-scored track (refit_correction.py, new-robust)
+        nf = PF / "refit_correction" / "tracks" / "new-robust" / str(folder.relative_to(RUNS)).replace("/", "__")
+        jn = json.load(open(nf / "scr_track.json"))["per_sweep"]
+        absv = {s: float(v["us_median"]) for s, v in jn["smoothed 2 s"].items()}
+        sh = shapes(nf) if with_shape else {}
+    else:
+        absv = {s: float(v["us_median"]) for s, v in j["smoothed 2 s"].items()}
+        sh = shapes(folder) if with_shape else {}
+    return {s: (v, sh.get(s, np.nan), raw.get(s, np.nan), np.nan) for s, v in absv.items()}
 
 
 def fmt(v):
@@ -140,13 +164,14 @@ def fmt(v):
 # ------------------------------------------------------------------------------------------------ section 1
 def reproduction(lines, failed):
     lines += ["## Reproduction check (section 1)", "",
-              "The paper's single runs, re-scored here: mean (worst sweep) of the absolute error, mm, 2 s smoothing.", "",
+              ("The paper's single runs, re-scored here: mean (worst sweep) of the absolute error, mm, 2 s smoothing"
+               + (", room-503 correction and robust alignment (tasks_tomorrow.md, rule 5)." if NEW else ", stored correction.")), "",
               "| Set | Occluder | Loc. only | Each image relocalised | Proposed |",
               "|---|---|---|---|---|"]
     for code, name in SETS:
         for occ, suf in OCCS:
             split, cells = split_of(code, suf), []
-            for (mode, _), exp in zip(MODES, EXPECTED[(code, occ)]):
+            for (mode, _), exp in zip(MODES, (EXPECTED_NEW if NEW else EXPECTED)[(code, occ)]):
                 folder = REPLACED.get((split, mode), PF / f"slam-{split}-{mode}")
                 v = [x[0] for x in orb_run(folder, with_shape=False).values()]
                 got = fmt(v)
@@ -156,7 +181,7 @@ def reproduction(lines, failed):
                 cells.append(f"{got}{'' if ok else ' CHECK FAILED (expected ' + exp + ')'}<br>`{folder.relative_to(REPO)}`")
             pf = RUNS / f"track-v2map-{split}"
             v = [x[0] for x in prop_run(pf, with_shape=False).values()]
-            got, exp = fmt(v), EXPECTED_PROP.get((code, occ))
+            got, exp = fmt(v), (EXPECTED_PROP_NEW if NEW else EXPECTED_PROP).get((code, occ))
             if exp is not None and got != exp:
                 failed.append(f"{name} {occ} proposed: got {got}, expected {exp}")
             cells.append(f"{got}" + ("" if exp is None or got == exp else f" CHECK FAILED (expected {exp})")
@@ -198,9 +223,13 @@ def bootstrap(fails, rng, n=10000):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check-only", action="store_true", help="section 1 only: the paper's values from the existing runs")
+    ap.add_argument("--old-correction", action="store_true",
+                    help="score with the stored correction (Ref-F1) and alignment instead of room-503 + robust")
     ap.add_argument("--count-existing", action="store_true",
                     help="count the earlier complete runs of the current ORB-SLAM3 build as repeats (before rep1, ...)")
     args = ap.parse_args()
+    global NEW
+    NEW = not args.old_correction
     failed, lines = [], []
     reproduction(lines, failed)
     if args.check_only:
@@ -225,14 +254,14 @@ def main():
                     continue
                 if code != F2ARM[0] and len(res) != 8:
                     failed.append(f"{f.relative_to(REPO)}: {len(res)} sweeps, expected 8")
-                for sw, (a, s, sh) in res.items():
+                for sw, (a, s, sh, p10) in res.items():
                     rows.append(dict(system=label, mode=mode, set=name, occluder=occ, run=k, folder=str(f.relative_to(REPO)), sweep=sw,
-                                     absolute=a, shape=s, share=sh))
+                                     absolute=a, shape=s, share=sh, share_above_10mm=p10))
         pf = RUNS / f"track-v2map-{split}"
         if pf.exists():
-            for sw, (a, s, sh) in prop_run(pf).items():
+            for sw, (a, s, sh, p10) in prop_run(pf).items():
                 rows.append(dict(system=PROPOSED, mode="track", set=name, occluder=occ, run=1, folder=pf.name, sweep=sw,
-                                 absolute=a, shape=s, share=sh))
+                                 absolute=a, shape=s, share=sh, share_above_10mm=p10))
     for r in rows:
         a = r["absolute"]
         for t in THR:
@@ -241,7 +270,8 @@ def main():
         r["silent"] = bool(r[f"failed_{MAIN_THR:g}mm"] and r["share"] >= SILENT_SHARE)
 
     OUT.mkdir(parents=True, exist_ok=True)
-    keys = ["system", "mode", "set", "occluder", "run", "folder", "sweep", "absolute", "shape", "share"] + \
+    keys = ["system", "mode", "set", "occluder", "run", "folder", "sweep", "absolute", "shape", "share",
+            "share_above_10mm"] + \
            [f"failed_{t:g}mm" for t in THR] + ["lost", "silent"]
     with open(OUT / "per_sweep.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, keys)
@@ -335,7 +365,16 @@ def main():
                                                   f"({r['share']:.1f} %)" for r in nlost)), ""]
 
     # ---- incomplete runs
-    lines += ["## Incomplete runs and their replacements", ""]
+    lines += ["## Largest share of images above 10 mm in a sweep, per ORB-SLAM3 run", "",
+              "The median of a sweep can hide a partial failure; this is the largest share over the sweeps of each run.", "",
+              "| Set | Occluder | Mode | Run | folder | largest share above 10 mm | its sweep |", "|---|---|---|---|---|---|---|"]
+    for key in dict.fromkeys((r["set"], r["occluder"], r["system"], r["run"], r["folder"]) for r in rows if r["system"] != PROPOSED):
+        v = [r for r in rows if (r["set"], r["occluder"], r["system"], r["run"], r["folder"]) == key
+             and np.isfinite(r.get("share_above_10mm", np.nan))]
+        if v:
+            top = max(v, key=lambda r: r["share_above_10mm"])
+            lines.append(f"| {key[0]} | {key[1]} | {key[2]} | {key[3]} | `{key[4]}` | {top['share_above_10mm']:.0f} % | {top['sweep']} |")
+    lines += ["", "## Incomplete runs and their replacements", ""]
     if not incomplete:
         lines.append("none")
     for f, d in incomplete:

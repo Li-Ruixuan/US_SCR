@@ -1,0 +1,24 @@
+$ /data2/u0137815/conda/envs/free/bin/python scr_anchor.py track --ckpt runs/v2map-5XXC-exam/best.pt --test-root /data2/u0137815/rgbd-us/data/test_5XXC --every 2 --gate 0 --windows 2 --calib /data2/u0137815/US_SCR/calib_matrix.csv --export-window 0 --out /data2/u0137815/US_SCR/runs/paper_final/gate_sensitivity/tracks/track-v2map-5XXC-exam --cam-calib /data2/u0137815/US_SCR/runs/map-5XXC-exam/map.json
+  run-517: 1773 rows, 1771 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 4.12 mm)
+  run-518: 1782 rows, 1780 usable (2 skipped), 1 segments (0 time jumps, 0 spikes > 2.94 mm)
+  run-519: 1782 rows, 1771 usable (11 skipped), 1 segments (0 time jumps, 0 spikes > 3.31 mm)
+  run-520: 1779 rows, 1773 usable (6 skipped), 1 segments (0 time jumps, 0 spikes > 4.58 mm)
+  run-521: 1782 rows, 1773 usable (9 skipped), 1 segments (0 time jumps, 0 spikes > 4.65 mm)
+  run-522: 1775 rows, 1769 usable (6 skipped), 1 segments (0 time jumps, 0 spikes > 3.40 mm)
+  run-523: 1781 rows, 1774 usable (7 skipped), 2 segments (1 time jumps, 0 spikes > 8.22 mm)
+  run-524: 1777 rows, 1771 usable (6 skipped), 1 segments (0 time jumps, 0 spikes > 5.00 mm)
+track run-517:   0%|          | 0/886 [00:00<?, ?it/s]track run-517:  11%|█         | 97/886 [00:10<01:22,  9.61it/s]track run-517:  22%|██▏       | 196/886 [00:20<01:10,  9.77it/s]track run-517:  33%|███▎      | 296/886 [00:30<00:59,  9.87it/s]track run-517:  33%|███▎      | 296/886 [00:50<00:59,  9.87it/s]track run-517:  40%|████      | 355/886 [00:50<01:29,  5.93it/s]track run-517:  43%|████▎     | 385/886 [01:08<02:01,  4.11it/s]track run-517:  46%|████▌     | 406/886 [01:19<02:14,  3.57it/s]track run-517:  48%|████▊     | 427/886 [01:29<02:24,  3.17it/s]track run-517:  48%|████▊     | 427/886 [01:40<02:24,  3.17it/s]track run-517:  51%|█████     | 448/886 [01:40<02:35,  2.81it/s]track run-517:  53%|█████▎    | 468/886 [01:51<02:45,  2.53it/s]track run-517:  55%|█████▍    | 487/886 [02:03<02:59,  2.22it/s]track run-517:  57%|█████▋    | 508/886 [02:13<02:55,  2.16it/s]track run-517:  60%|██████    | 532/886 [02:23<02:39,  2.22it/s]track run-517:  63%|██████▎   | 559/886 [02:34<02:19,  2.34it/s]track run-517:  66%|██████▋   | 587/886 [02:44<02:01,  2.47it/s]track run-517:  70%|██████▉   | 616/886 [02:54<01:45,  2.55it/s]track run-517:  73%|███████▎  | 644/886 [03:05<01:34,  2.57it/s]track run-517:  76%|███████▌  | 671/886 [03:16<01:24,  2.54it/s]track run-517:  79%|███████▉  | 703/886 [03:26<01:07,  2.70it/s]track run-517:  83%|████████▎ | 734/886 [03:37<00:55,  2.76it/s]                                                                Traceback (most recent call last):
+  File "/data2/u0137815/US_SCR/scr_anchor.py", line 928, in <module>
+    main()
+  File "/data2/u0137815/US_SCR/scr_anchor.py", line 924, in main
+    {"train": train, "eval": evaluate, "track": track}[args.cmd](args)
+  File "/data2/u0137815/US_SCR/scr_anchor.py", line 751, in track
+    raw = track_poses(args, ds, sweeps, net, ck, device)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data2/u0137815/US_SCR/scr_anchor.py", line 608, in track_poses
+    depth = load_depth_mm(ds, args.test_root, sw, int(row))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data2/u0137815/US_SCR/scr.py", line 70, in load_depth_mm
+    d = cv2.imread(str(Path(root) / name / r["df"]["depth"].iloc[row]), cv2.IMREAD_UNCHANGED)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

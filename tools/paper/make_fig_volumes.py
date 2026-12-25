@@ -485,10 +485,62 @@ def fig5(args):
     save(fig, "fig_volume_outdated", ck, args)
 
 
+def fig5_panels(args):
+    """Fig. 4 (fig_volume_outdated) as separate files: fig4a (own map) and fig4b (outdated map), 43 mm wide, same crop
+    box, view and mm per pixel, only the 10 mm bar; fig4_inliers.pdf (the two inlier strips, 400 gate dashed);
+    fig4_legend.pdf."""
+    global args_depth_down_global
+    args_depth_down_global = args.depth_down
+    ck = Checks(args.report_name or "fig_volume_outdated_panels", script="make_fig_volumes.py")
+    plt = style()
+    run = FIG5["run"]
+    sw = Sweep([export(FIG5["current"], run), export(FIG5["outdated"], run)], args.root)
+    W = sweep_frame(sw)
+    ac, ao = track_abs(FIG5["current"])[run], track_abs(FIG5["outdated"])[run]
+    Tc, To = sw.est(0), sw.est(1)
+    axis = pick_axis(args.view, [sw.offset(Tc, W)])
+    lo, hi, voxel, vols = compound(sw, [sw.T_gt, Tc, To], W, args)
+    pr = [project(v, n, axis, lo, voxel, args.slab) for v, n, _ in vols]
+    vmax = float(np.percentile(vols[0][0][vols[0][1] > 0], 99.5)) or 1.0
+    box = footprint_box(pr, axis, lo, voxel)
+    wmm, hmm = box[1] - box[0], box[3] - box[2]
+    w_in = PANEL_W_MM / 25.4
+    h_in = w_in * hmm / wmm
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    fs, figs = plt.subplots(1, 2, figsize=(3.5, 0.75)), []
+    stats = [inlier_strip(fs[1][0], base(FIG5["current"]) / "poses.npz", run, BLUE),
+             inlier_strip(fs[1][1], base(FIG5["outdated"]) / "poses.npz", run, RED)]
+    fs[1][0].set_ylabel("Inliers", fontsize=6, labelpad=1)
+    fs[0].tight_layout()
+    for k, (est, colour, a, (med, passed), name) in enumerate(((pr[1], BLUE, ac, stats[0], "fig4a"),
+                                                               (pr[2], RED, ao, stats[1], "fig4b"))):
+        fig = plt.figure(figsize=(w_in, h_in))
+        ax = fig.add_axes([0, 0, 1, 1])
+        panel(ax, pr[0], est, axis, lo, hi, voxel, vmax, colour, args, label=None, note=None, bar=True, box=box)
+        figs.append((fig, name))
+        ck.say(f"{name}: Rearr-P2 {run}, {'own map' if k == 0 else 'outdated map of Rearr-P1'}: absolute {a:.2f} mm, "
+               f"{passed:.0f} % pass the gate, median {med:.0f} inliers; view {VIEW[axis][1]}; {wmm:.1f} x {hmm:.1f} mm, "
+               f"{w_in * args.dpi:.0f} x {h_in * args.dpi:.0f} px")
+    from matplotlib.patches import Patch
+    lf = plt.figure(figsize=(PANEL_W_MM / 25.4 * 2, 0.3))
+    lf.legend(handles=[Patch(facecolor=c, edgecolor=c, label=l) for c, l in
+                       [(GREY, "tracker (reference)"), (BLUE, "proposed system, own map"),
+                        (RED, "proposed system, outdated map")]],
+              loc="center", ncol=3, frameon=False, fontsize=7, handlelength=1.0, columnspacing=1.2)
+    ck.write()
+    for fig, name in figs:
+        for ext in ("png", "pdf"):
+            fig.savefig(out / f"{name}.{ext}", dpi=args.dpi, facecolor="white")
+    fs[0].savefig(out / "fig4_inliers.pdf", facecolor="white", bbox_inches="tight", pad_inches=0.01)
+    lf.savefig(out / "fig4_legend.pdf", facecolor="white", bbox_inches="tight", pad_inches=0.01)
+    print(f"written: {out}/fig4a, fig4b (.png, .pdf), fig4_inliers.pdf, fig4_legend.pdf")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("fig3", "fig4", "fig4-panels", "fig5"):
+    for name in ("fig3", "fig4", "fig4-panels", "fig5", "fig5-panels"):
         p = sub.add_parser(name)
         p.add_argument("--out", default="paper", help="folder of the PNG (main.tex reads it from paper/)")
         p.add_argument("--force", action="store_true", help="write the PNG even if a check failed")
@@ -524,7 +576,7 @@ def main():
             self.say(f"  [{'yes' if cond else 'no'}] {what}{': ' + detail if detail else ''}")
             return True
         Checks.eq, Checks.true = eq, true
-    {"fig3": fig3, "fig4": fig4, "fig4-panels": fig4_panels, "fig5": fig5}[args.cmd](args)
+    {"fig3": fig3, "fig4": fig4, "fig4-panels": fig4_panels, "fig5": fig5, "fig5-panels": fig5_panels}[args.cmd](args)
 
 
 if __name__ == "__main__":

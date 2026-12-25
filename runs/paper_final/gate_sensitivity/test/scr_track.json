@@ -1,0 +1,46 @@
+{
+ "args": {
+  "cmd": "track",
+  "ckpt": "runs/v2map-5XXB-exam/best.pt",
+  "test_root": "/data2/u0137815/rgbd-us/data/test_5XXB",
+  "test_runs": [
+   "run-509"
+  ],
+  "every": 2,
+  "gate": 0,
+  "windows": [
+   2.0
+  ],
+  "lags": [],
+  "weighted": false,
+  "calib": "/data2/u0137815/US_SCR/calib_matrix.csv",
+  "cam_calib": "/data2/u0137815/US_SCR/runs/map-5XXB-exam/map.json",
+  "smooth_across_gaps": false,
+  "occlude": 0.0,
+  "occlude_dur": 3.0,
+  "occlude_period": 10.0,
+  "occlude_depth": 400.0,
+  "export_window": 0.0,
+  "out": "/data2/u0137815/US_SCR/runs/paper_final/gate_sensitivity/test"
+ },
+ "per_sweep": {
+  "raw": {
+   "run-509": {
+    "us_median": 4.355246485186834,
+    "us_p90": 6.384913376489131,
+    "coverage_pct": 100.0,
+    "step_row": 1.002381583664927,
+    "step_8rows": 1.285138238510382
+   }
+  },
+  "smoothed 2 s": {
+   "run-509": {
+    "us_median": 4.27602647466313,
+    "us_p90": 6.358254720253222,
+    "coverage_pct": 99.77064220183486,
+    "step_row": 0.2441300428826999,
+    "step_8rows": 0.6938748683732474
+   }
+  }
+ }
+}
